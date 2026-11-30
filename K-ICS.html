@@ -391,6 +391,7 @@
     let sensChart = null;
     let tier1UtilData = [];
     let tier2UtilData = [];
+    let utilQuarter = null;   // 소진율 패널의 기준 분기(패널 데이터가 알려 주는 값)
     let forwardSimData = [];
     let capsecTimelineData = null; // kics_capital_securities_timeline.json (증권 단위; 없음/실패 → null → 차트 숨김)
     let sensData = []; // 금리 민감도 (kics_rate_sensitivity.json)
@@ -530,6 +531,26 @@
       return allQuarters.slice(0, nQuarter).reverse();
     }
 
+    // 이번 분기(마스터에서 가장 늦은 분기)를 올리지 않은 회사: 직전 분기 행은 있는데 이번 분기 행이 하나도 없으면
+    // 그 분기 이름, 아니면 null. 직전 분기도 없는 회사(공시가 오래전에 끊긴 회사)는 해당하지 않는다.
+    // 직전 분기 회사의 80% 이상이 이번 분기를 올린 뒤에만 적용한다 — 분기 초에 몇 곳만 먼저 실린 상태를 나머지의 「미공시」로 읽지 않게.
+    // 회사 이름·분기를 박지 않고 데이터에서 판정한다. 화면은 이 분기를 「미공시」로 찍는다(옛 분기가 최신처럼 보이지 않게).
+    let _notPosted = null;
+    function notPostedQuarter(company) {
+      if (!company || !allData.length) return null;
+      if (!_notPosted || _notPosted.rows !== allData) {
+        const key = q => { const m = String(q).match(/^(\d{4})\.(\d)Q$/); return m ? (+m[1]) * 10 + (+m[2]) : 0; };
+        let max = 0, latest = null;
+        allData.forEach(r => { const k = key(r['공시분기']); if (k > max) { max = k; latest = r['공시분기']; } });
+        const prev = max % 10 === 1 ? max - 7 : max - 1, posted = new Set(), before = new Set();
+        allData.forEach(r => { const k = key(r['공시분기']); if (k === max) posted.add(r['원수사명']); else if (k === prev) before.add(r['원수사명']); });
+        const miss = Array.from(before).filter(n => !posted.has(n));
+        const enough = before.size - miss.length >= Math.ceil(before.size * 0.8);
+        _notPosted = { rows: allData, q: latest, names: new Set(enough ? miss : []) };
+      }
+      return _notPosted.names.has(company) ? _notPosted.q : null;
+    }
+
     // 보험사/기간 모두 지정되어야만 테이블 출력
     function canShowTable() {
       const company = document.getElementById('company').value;
@@ -567,7 +588,7 @@
     }
 
     // 피벗 테이블 렌더링 (행: 항목번호 순, 29-35는 17번 직후)
-    function renderPivotTable(data, quarters) {
+    function renderPivotTable(data, quarters, missQ) {
       if (!Array.isArray(data) || !data.length) {
         document.getElementById('table-container').innerHTML = '<p>데이터가 없습니다.</p>';
         return;
@@ -592,6 +613,8 @@
           const value = found ? getRowValue(found) : null;
           if (value !== null && value !== undefined && value !== '') {
             table += `<td>${durEsc(formatNumber(value, isRatio))}</td>`;
+          } else if (q === missQ) {
+            table += `<td class="no-disclosure" title="${durEsc(q)} 정기경영공시 미공시">미공시</td>`;
           } else if (getTransitionMode() === '적용후' && NO_POST_TRANSITION_DISCLOSURE.has(item.num)) {
             table += '<td class="no-disclosure" title="정기경영공시 양식상 적용후 세부 미공시">미공시</td>';
           } else {
@@ -677,7 +700,13 @@
       }
       
       filtered = filtered.filter(row => selectedQuarters.includes(row['공시분기']));
-      return {filtered, recentQuarters: selectedQuarters};
+      // 이번 분기 미공시 회사는 그 분기 열을 붙여 「미공시」로 찍는다. 분기 모드는 다른 회사와 같은 5칸을 유지한다.
+      const missQ = notPostedQuarter(company);
+      if (missQ && selectedQuarters.length) {
+        if (period === 'quarter' && selectedQuarters.length >= 5) selectedQuarters = selectedQuarters.slice(1);
+        selectedQuarters = selectedQuarters.concat(missQ);
+      }
+      return {filtered, recentQuarters: selectedQuarters, missQ};
     }
 
     function updateTable() {
@@ -686,12 +715,12 @@
         updateChart([], []); // 안내 문구 표시를 위해 호출
         return;
       }
-      const {filtered, recentQuarters} = getFilteredData();
-      renderPivotTable(filtered, recentQuarters);
-      updateChart(filtered, recentQuarters);
+      const {filtered, recentQuarters, missQ} = getFilteredData();
+      renderPivotTable(filtered, recentQuarters, missQ);
+      updateChart(filtered, recentQuarters, missQ);
     }
 
-    function updateChart(data, quarters) {
+    function updateChart(data, quarters, missQ) {
       const placeholder = document.getElementById('chart-placeholder');
       const ctx = document.getElementById('chart');
       
@@ -848,7 +877,7 @@
       chart = new Chart(chartCtx, {
         type: 'line',
         data: {
-          labels: reversedQuarters,
+          labels: reversedQuarters.map(q => q === missQ ? [q, '미공시'] : q),
           datasets: [
             {
               label: '다. 지급여력비율',
@@ -1136,6 +1165,15 @@
         note.innerHTML = '';
         return;
       }
+      // 패널 분기(데이터의 quarter)를 올리지 않은 회사는 값 대신 「미공시」. 행이 남아 있어도 옛 분기 값을 이 분기 머리글 아래에 그리지 않는다.
+      const missQ = notPostedQuarter(company);
+      if (missQ && missQ === utilQuarter) {
+        placeholder.style.display = 'block';
+        placeholder.textContent = `${company}: ${missQ} 정기경영공시 미공시`;
+        row.style.display = 'none';
+        note.innerHTML = '';
+        return;
+      }
       placeholder.style.display = 'none';
       row.style.display = 'flex';
       const t1 = findUtilRow(tier1UtilData, company);
@@ -1217,7 +1255,10 @@
       // 회사마다 기준일이 달라(반기보고서를 안 내는 회사는 직전 연간) 분모와 어긋나는 사실을
       // 밝혀야 했지만, 이제 분자·분모가 **같은 분기말 경영공시 항목**이라 항상 같은 날짜만
       // 찍힌다 — 정보가 없는 줄이 된다. 채권 잔액의 기준일은 위 '참고' 줄이 회사별로 말한다.
-      note.innerHTML = notes.join(' &nbsp;|&nbsp; ');
+      // 회사별로 뺀 금액이 발행잔액과 다른 사유(데이터의 screen_note)는 아래 한 줄 보조 글씨. 필드가 없으면 아무것도 안 붙는다.
+      // .capsec-gf(옅게)는 안 씌운다 — 밝은 화면에서 대비 3.9:1. 주석 칸 기본 보조 글씨(5.3:1)를 그대로 쓴다.
+      const t2Note = t2 && t2.screen_note ? `<br><span id="capsec-t2-note">${durEsc(t2.screen_note)}</span>` : '';
+      note.innerHTML = notes.join(' &nbsp;|&nbsp; ') + t2Note;
     }
 
     // 전망 패널이 비는 이유를 사실대로 말한다. 모집단과 제외 사유는 `kics_forward_capital.json` 이 정한다 — 이름으로 분기하지 않고
@@ -1225,6 +1266,8 @@
     // 서울보증은 이름 분기로 처리했다가 데이터가 사유를 담게 되면서 걷어냈다).
     function forwardEmptyText(company, row) {
       if (row && row.status === 'excluded' && row.exclusion_reason) return `${company}: ${row.exclusion_reason}`;
+      const missQ = notPostedQuarter(company);   // 이번 분기 미공시는 「대상 아님」이 아니다
+      if (missQ) return `${company}: ${missQ} 정기경영공시 미공시`;
       if (row) return `${company}: 자본비율 전망을 산출하지 못했습니다 (기준이 되는 지급여력 공시 값이 부족합니다).`;
       return `${company}: 자본비율 전망 대상이 아닙니다.`;
     }
@@ -1463,7 +1506,15 @@
       const dropBasic = (!exB[lastIdx] && baseline.basic_ratio_post_pct != null && lastProj.basic_ratio_pct != null)
         ? fmtDrop(lastProj.basic_ratio_pct - baseline.basic_ratio_post_pct) + '%p' : '—';
       const baseOf = v => v != null ? fmtTriPct(v, 1) : '-';
-      let noteHtml = `Baseline (${durEsc(row.baseline_quarter || '최신')} 적용후): 지급여력 <b>${baseOf(baseline.ratio_post_pct)}</b>, 기본자본 <b>${baseOf(baseline.basic_ratio_post_pct)}</b> &nbsp;|&nbsp; 2030 변화: 지급여력 ${dropRatio}, 기본자본 ${dropBasic} &nbsp;|&nbsp; 잔액(콜 차감 대상): ${fmtEokInt(row.outstanding_bonds_total_eok)}억원`;
+      // 전망에서 실제로 빼는 금액이 채권 잔액과 다른 행은 call_deduction_eok 를 갖는다 — 그 금액을 적고 사유는 「?」 안에. 필드가 없으면 잔액.
+      const callEok = row.call_deduction_eok != null && isFinite(Number(row.call_deduction_eok)) ? Number(row.call_deduction_eok) : null;
+      const callText = callEok == null
+        ? `잔액(콜 차감 대상): ${fmtEokInt(row.outstanding_bonds_total_eok)}억원`
+        : `콜 차감 금액: ${fmtEokInt(callEok)}억원`;
+      const callHelp = callEok != null && row.call_deduction_note
+        ? `<span class="iq-help"><button type="button" class="iq-help-btn" aria-label="콜 차감 금액 설명" aria-describedby="help-forward-call">?</button><span class="iq-help-pop iq-help-pop--right" role="tooltip" id="help-forward-call">${durEsc(row.call_deduction_note)}</span></span>`
+        : '';
+      let noteHtml = `Baseline (${durEsc(row.baseline_quarter || '최신')} 적용후): 지급여력 <b>${baseOf(baseline.ratio_post_pct)}</b>, 기본자본 <b>${baseOf(baseline.basic_ratio_post_pct)}</b> &nbsp;|&nbsp; 2030 변화: 지급여력 ${dropRatio}, 기본자본 ${dropBasic} &nbsp;|&nbsp; ${callText}${callHelp}`;
       // 자본잠식 해가 있으면 한 줄 안내(공개 시트 비고와 같은 표기: 자본잠식(가용자본<=0) / 기본자본 잠식(가용 기본자본<=0)).
       const clipped = [];
       if (exR.some(Boolean)) clipped.push('자본잠식(가용자본&lt;=0)');
@@ -1484,28 +1535,37 @@
     // 명세: { generated, unit:'억원', source, securities: { '<회사코드>': [ { tier:'hybrid'|'subordinated', issue_date:'YYYY-MM-DD',
     //   call_date, coupon_pct, face_eok, outstanding_eok, as_of } ] } }. 가로 = 발행연도(첫 해~마지막 해, 발행 없는 해는 0),
     // 세로 = 그 해 발행한 증권의 face_eok 합. 누적 = 신종자본증권 위에 후순위채를 쌓는다(시간 누적 아님).
+    // 발행일 미공시·발행 연도만 공시: issue_date null, issue_year, issue_date_undisclosed:true (콜일도 미공시면 call_date null, call_year).
+    //  화면은 연도만 쓰고 「일자 미공시」를 붙인다 — 날짜를 만들지 않는다.
+    const CAPSEC_UNDATED = '일자 미공시';
+    function capsecIssueYear(b) {
+      if (b.issue_date) return parseInt(String(b.issue_date).slice(0, 4), 10);
+      return b.issue_date_undisclosed === true && Number.isInteger(b.issue_year) ? b.issue_year : NaN;
+    }
     function capsecSeries(d, code) {
       const list = d && d.securities && code ? d.securities[code] : null;
       if (!Array.isArray(list) || !list.length) return null;
       const by = new Map();
       list.forEach(b => {
-        const y = parseInt(String(b.issue_date || '').slice(0, 4), 10);
+        const y = capsecIssueYear(b);
         const v = Number(b.face_eok);
         if (!isFinite(y) || !isFinite(v)) return;
-        const e = by.get(y) || { h: 0, s: 0, est: false };
+        const e = by.get(y) || { h: 0, s: 0, est: false, n: 0, u: 0 };
         if (b.tier === 'hybrid') e.h += v; else if (b.tier === 'subordinated') e.s += v; else return;
         if (b.estimated === true) e.est = true;   // 원장 미갱신으로 채운 추정 행(툴팁에만 표시)
+        e.n += 1; if (!b.issue_date) e.u += 1;
         by.set(y, e);
       });
       if (!by.size) return null;
       const ys = Array.from(by.keys());
       const y0 = Math.min.apply(null, ys), y1 = Math.max.apply(null, ys);
-      const years = [], hybrid = [], sub = [], est = [];
+      const years = [], hybrid = [], sub = [], est = [], undated = [];
       for (let y = y0; y <= y1; y++) {
-        const e = by.get(y) || { h: 0, s: 0, est: false };
+        const e = by.get(y) || { h: 0, s: 0, est: false, n: 0, u: 0 };
         years.push(String(y)); hybrid.push(e.h); sub.push(e.s); est.push(!!e.est);
+        undated.push(!e.u ? '' : (e.u === e.n ? 'all' : 'some'));   // 그 해 증권의 발행일 미공시 여부
       }
-      return { years, hybrid, sub, est };
+      return { years, hybrid, sub, est, undated };
     }
 
     function renderCapsecChart(series) {
@@ -1518,7 +1578,7 @@
       capsecChart = new Chart(ctx.getContext('2d'), {
         type: 'bar',
         data: {
-          labels: series.years,
+          labels: series.years.map((y, i) => series.undated[i] === 'all' ? y + ' (' + CAPSEC_UNDATED + ')' : y),
           // 아래 = 신종자본증권, 위 = 후순위채(쌓기). 발행 없는 해는 0.
           datasets: [
             { label: '신종자본증권', data: series.hybrid, backgroundColor: TH.primary, borderWidth: 0, stack: 'cap' },
@@ -1539,7 +1599,11 @@
             tooltip: {
               footerFont: { size: 11, weight: '400' },
               callbacks: {
-                title: (items) => items.length ? items[0].label + '년 발행' : '',
+                title: (items) => {
+                  if (!items.length) return '';
+                  const i = items[0].dataIndex, u = series.undated[i];
+                  return series.years[i] + '년 발행' + (u ? ' (' + CAPSEC_UNDATED + (u === 'some' ? ' 증권 포함' : '') + ')' : '');
+                },
                 label: (c) => c.dataset.label + ': ' + fmtEokInt(c.parsed.y) + '억',
                 footer: (items) => (items.length && series.est && series.est[items[0].dataIndex]) ? '추정(원장 미갱신)' : []
               }
@@ -1550,9 +1614,11 @@
     }
 
     // 큼직한 셀 2개(신종자본증권 / 후순위채) 값 — 타임라인 JSON 의 증권 단위 목록에서 계산한다.
-    //  최근 발행금리: 잔액이 남은 증권 중 issue_date 가 가장 늦은 증권의 coupon_pct(같은 날 여럿이면 잔액이 큰 쪽)
+    //  최근 발행금리: 잔액이 남은 증권 중 issue_date 가 가장 늦은 증권의 coupon_pct(같은 날 여럿이면 잔액이 큰 쪽).
+    //   발행일 미공시 증권은 「그 해의 날짜 있는 증권보다 늦지 않은 것」으로 본다(연도가 더 늦으면 그 증권).
     //  총발행액: 그 tier 모든 증권의 face_eok 합(차트 막대 합계와 같다)
-    //  콜 상환 도래일: 잔액 > 0 이고 call_date >= 기준일 인 증권 중 가장 이른 콜일 한 건(같은 날 여럿이면 잔액 합)
+    //  콜 상환 도래일: 잔액 > 0 이고 call_date >= 기준일 인 증권 중 가장 이른 콜일 한 건(같은 날 여럿이면 잔액 합).
+    //   콜일 미공시(call_year 만)는 그 해 말까지 후보 — 날짜 있는 콜이 같은 해나 더 이르면 날짜 쪽을 쓴다
     //  기준일 = 파일 전체 as_of 의 최댓값(분기말). tier 에 증권이 하나도 없으면 null.
     function capsecCells(d, code) {
       const list = d && d.securities && code ? d.securities[code] : null;
@@ -1563,11 +1629,13 @@
         const all = list.filter(b => b.tier === tier);
         if (!all.length) return null;
         const bs = all.filter(b => Number(b.outstanding_eok) > 0);   // 금리·콜은 잔액이 남은 증권 기준
-        const dated = bs.filter(b => b.issue_date);
+        // 정렬 키 = 발행일. 발행일 미공시(연도만)는 「연도-00-00」 — 같은 해의 날짜 있는 증권보다 앞에 둔다.
+        const issueKey = b => b.issue_date || (isFinite(capsecIssueYear(b)) ? capsecIssueYear(b) + '-00-00' : '');
+        const dated = bs.filter(b => issueKey(b));
         let latest = null;
         dated.forEach(b => {
-          if (!latest || b.issue_date > latest.issue_date ||
-              (b.issue_date === latest.issue_date && Number(b.outstanding_eok) > Number(latest.outstanding_eok))) latest = b;
+          if (!latest || issueKey(b) > issueKey(latest) ||
+              (issueKey(b) === issueKey(latest) && Number(b.outstanding_eok) > Number(latest.outstanding_eok))) latest = b;
         });
         const total = all.reduce((a, b) => a + (isFinite(Number(b.face_eok)) ? Number(b.face_eok) : 0), 0);
         // 잔액이 비어 있는(null·빈 칸·숫자가 아닌 표식, 예: 원장 미갱신) 증권도 콜일은 후보로 둔다 — 날짜만 보이고 금액은 생략.
@@ -1575,18 +1643,26 @@
         const amtOf = b => (b.outstanding_eok == null || b.outstanding_eok === '' || !isFinite(Number(b.outstanding_eok))) ? null : Number(b.outstanding_eok);
         const isDate = x => typeof x === 'string' && /^\d{4}-\d{2}-\d{2}/.test(x);
         const calls = all.filter(b => isDate(b.call_date) && b.call_date >= ref && (amtOf(b) == null || amtOf(b) > 0));
-        let nextDate = null, nextEok = null;
-        if (calls.length) {
-          nextDate = calls.map(b => b.call_date).sort()[0];
-          const same = calls.filter(b => b.call_date === nextDate);
-          nextEok = same.some(b => amtOf(b) == null) ? null : same.reduce((a, b) => a + amtOf(b), 0);
+        // 콜일 미공시(연도만) 증권: 그 해 12월 31일까지 후보
+        const yearCalls = all.filter(b => !isDate(b.call_date) && Number.isInteger(b.call_year) && (b.call_year + '-12-31') >= ref &&
+                                          (amtOf(b) == null || amtOf(b) > 0));
+        const sumOf = same => same.some(b => amtOf(b) == null) ? null : same.reduce((a, b) => a + amtOf(b), 0);
+        const firstDate = calls.length ? calls.map(b => b.call_date).sort()[0] : null;
+        const firstYear = yearCalls.length ? Math.min.apply(null, yearCalls.map(b => b.call_year)) : null;
+        let nextDate = null, nextYear = null, nextEok = null;
+        if (firstDate && (firstYear == null || Number(firstDate.slice(0, 4)) <= firstYear)) {
+          nextDate = firstDate;
+          nextEok = sumOf(calls.filter(b => b.call_date === nextDate));
+        } else if (firstYear != null) {
+          nextYear = firstYear;
+          nextEok = sumOf(yearCalls.filter(b => b.call_year === nextYear));
         }
         const asOfs = bs.map(b => b.as_of).filter(Boolean).sort();
         return {
           latest_coupon_pct: latest && latest.coupon_pct != null ? latest.coupon_pct : null,
-          latest_issue_date: latest ? latest.issue_date : null,
+          latest_issue_date: latest ? (latest.issue_date || latest.issue_year + '년 (' + CAPSEC_UNDATED + ')') : null,
           issued_total_eok: Math.round(total),
-          next_call_date: nextDate, next_call_eok: nextEok == null ? null : Math.round(nextEok),
+          next_call_date: nextDate, next_call_year: nextYear, next_call_eok: nextEok == null ? null : Math.round(nextEok),
           balance_as_of: asOfs.length ? asOfs[0] : null
         };
       };
@@ -1611,9 +1687,13 @@
         // 콜일만 있고 금액이 없거나(null·빈 칸·표식) 날짜 모양이 아니면 날짜만 / 대시로 그린다.
         const callOk = typeof t.next_call_date === 'string' && /^\d{4}-\d{2}-\d{2}/.test(t.next_call_date);
         const callAmt = (t.next_call_eok != null && t.next_call_eok !== '' && isFinite(Number(t.next_call_eok))) ? Number(t.next_call_eok) : null;
+        // 콜일 미공시(연도만)는 「2027년 (일자 미공시 · 459억)」
+        const callYear = !callOk && Number.isInteger(t.next_call_year) ? t.next_call_year : null;
         const call = callOk
           ? esc(t.next_call_date) + (callAmt == null ? '' : ' (' + fmtEokInt(callAmt) + '억)')
-          : '—';
+          : callYear != null
+            ? callYear + '년 (' + CAPSEC_UNDATED + (callAmt == null ? '' : ' · ' + fmtEokInt(callAmt) + '억') + ')'
+            : '—';
         const tip = [];
         if (t.latest_issue_date) tip.push('최근 발행일 ' + esc(t.latest_issue_date));
         const asOf = t.balance_as_of || sum.as_of;   // 그 증권 잔액의 가장 오래된 기준일(없으면 파일 기준일)
@@ -2341,6 +2421,7 @@
       .then(r => r.json())
       .then(d => {
         tier1UtilData = Array.isArray(d && d.results) ? d.results : [];
+        utilQuarter = (d && d.quarter) || null;
         // 패널 분기는 데이터에서 읽는다. 2026-09-01 이전에는 `(2025.4Q)` 가 마크업에
         // 리터럴로 박혀 있어 배포본을 2026.1Q·2026.2Q 로 갈아도 화면 라벨만 옛 분기에
         // 머물렀다(owner 지적). 분모(SCR·한도) 기준분기다 — 분자 기준일은 회사마다

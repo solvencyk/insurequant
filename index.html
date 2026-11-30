@@ -196,6 +196,7 @@
         <div id="reference-period" class="reference-period" style="display:none;">기준시점: </div>
       </div>
       <div id="map-list" class="map-list" aria-label="K-ICS ratio list (mobile)"></div>
+      <p id="map-nonposted" class="section-desc" style="margin:8px 0 0" hidden></p>
       <div id="ratio-sr-list" class="sr-only"></div>
     </div>
     <div class="panel" style="margin-top:16px">
@@ -414,6 +415,35 @@
       return grouped;
     }
     
+    // 최신 분기를 올리지 않은 회사: 직전 분기 행은 있는데 최신 분기 행이 하나도 없는 회사(이름을 박지 않고 데이터에서 판정).
+    // 직전 분기 회사의 80% 이상이 최신 분기를 올린 뒤에만 센다(K-ICS.html 과 같은 규칙).
+    // 지도는 최신 분기 값만 그리므로, 표시가 없으면 이 회사들은 말없이 사라진다. 옛 분기 값은 싣지 않고 이름만 「미공시」로 적는다.
+    let NONPOSTED = [];
+    function findNonPosted(data) {
+      const latest = getLatestQuarter(data); if (!latest) return [];
+      const k = qkey(latest), prev = k % 10 === 1 ? k - 7 : k - 1;
+      const posted = new Set(), before = new Map();
+      data.forEach(row => {
+        const name = row['원수사명']; if (!name || !row['생손보여부']) return;
+        const rk = qkey(row['공시분기']);
+        if (rk === k) posted.add(name);
+        else if (rk === prev) {
+          let c = before.get(name);
+          if (!c) { c = { company: name, code: row['원보험사코드'], sector: segOf(row['원보험사코드'], row['생손보여부']), required: 0 }; before.set(name, c); }
+          if (row['항목번호'] === 14) c.required = extractNumericValue(row['값']) || 0;
+        }
+      });
+      const miss = [...before.values()].filter(c => !posted.has(c.company));
+      if (before.size - miss.length < Math.ceil(before.size * 0.8)) return [];
+      return miss.sort((a, b) => SEG_ORDER.indexOf(a.sector) - SEG_ORDER.indexOf(b.sector) || b.required - a.required);
+    }
+    function renderNonPosted(sector) {
+      const el = document.getElementById('map-nonposted'); if (!el) return;
+      const list = NONPOSTED.filter(c => sector === 'ALL' || c.sector === sector);
+      el.hidden = !list.length;
+      el.textContent = list.length ? `${getLatestQuarter(allData)} 미공시: ${list.map(c => shortName(c.company)).join(' · ')}` : '';
+    }
+
     // 기준시점 업데이트
     function updateReferencePeriod() {
       if (allData.length === 0) return;
@@ -456,7 +486,8 @@
     // 재보사(isReinsurer)는 합에서 뺀다 — 원수 CSM 과 재보사 CSM 을 더하면 같은 계약이 두 번 잡히는 중복계상이다(owner 2026-11-16). 서울보증은 남긴다(CSM 0).
     // 연 1회 공시사도 분기별 잔액이 있어 패널은 **전 회사를 같은 기준 분기로** 맞춘다. 그 위에 owner 결정(2026-11-16): DART 에 기준 분기보다 늦은 분기가
     // 이미 올라온 회사는 CSM 워터폴(항목6)의 그 최신 값으로 바꿔 합한다 — 아직 안 올라온 회사는 패널의 기준 분기 값 그대로라 **분기가 섞인다**(owner 승인, updateCsmKpi).
-    // 모집단 = 시장지도 KPI 「수록 보험사」와 같은 회사(최신 K-ICS 분기에 지급여력비율이 있는 회사, GROUPED)와 패널의 교집합.
+    // 모집단 = 시장지도 KPI 「수록 보험사」와 같은 회사(최신 K-ICS 분기에 지급여력비율이 있는 회사 GROUPED + 최신 분기 미공시 회사 NONPOSTED)와 패널의 교집합.
+    //  미공시 회사는 아래 직전값 폴백으로 합에 남는다 — 지도에서 빠졌다고 합계에서 말없이 빠지지 않는다.
     //  패널에만 있는 회사(예: 재흡수돼 K-ICS·CSM 마스터에 없는 캐롯손해보험)는 자동으로 빠진다. 모집단이 비어 있으면(K-ICS 로딩 실패) 패널 전체.
     // 기준 분기 = meta.quarters 중 가장 늦은 분기 가운데, 그 분기에 값이 있는 모집단 회사 수가 「패널에 값이 한 번이라도 있는 모집단 회사」의 80%(올림) 이상인 첫 분기
     //  (한두 곳만 새 분기를 먼저 올린 경우 그 분기를 기준으로 삼아 합이 급락해 보이는 것을 막는다).
@@ -496,7 +527,7 @@
       const fmt=v=>samoNum(v,0)+'<span class="u">조</span>';
       // 모집단은 시장지도 KPI(수록 보험사)와 같은 회사다 — K-ICS 데이터가 아직 안 왔으면 기다린다(updateKpis 가 K-ICS 로딩 뒤 다시 부른다).
       if(!(allData&&allData.length)) return;
-      const comps=SEG_ORDER.flatMap(sg=>GROUPED[sg]||[]), uni=comps.length?new Set(comps.map(c=>c.code).filter(Boolean)):null;
+      const comps=SEG_ORDER.flatMap(sg=>GROUPED[sg]||[]), uni=comps.length?new Set(comps.concat(NONPOSTED).map(c=>c.code).filter(Boolean)):null;
       const hit=csmPanel?industryCsmFromPanel(csmPanel, uni&&uni.size?uni:null):null;
       if(hit){
         let eok=hit.eok;
@@ -527,7 +558,7 @@
       const comps = SEG_ORDER.flatMap(s => GROUPED[s] || []);
       const med = _median(comps.map(c=>c.ratio));
       if(med!=null) countUp(document.getElementById('kpiRatio'), med, v=>samoNum(v,0)+'<span class="u">%</span>');
-      if(comps.length) countUp(document.getElementById('kpiCount'), comps.length, v=>Math.round(v)+'<span class="u">社</span>');
+      if(comps.length) countUp(document.getElementById('kpiCount'), comps.length+NONPOSTED.length, v=>Math.round(v)+'<span class="u">社</span>');
       // 기준 분기 = K-ICS 와 CSM 워터폴 중 더 늦은 분기 — 푸터(refreshFooterQuarter)와 같은 규칙. owner 2026-11-17: 홈 CSM 합계가 3Q 기준이라 기준 분기도 2026.3Q.
       // 워터폴 로딩이 끝나기 전에는 쓰지 않는다(K-ICS 2Q 가 먼저 떴다가 3Q 로 바뀌는 깜빡임 방지; 워터폴 실패 시에도 kpiWfDone 이 서서 K-ICS 분기로 낸다).
       const perK = (allData&&allData.length) ? getLatestQuarter(allData) : null;
@@ -585,6 +616,7 @@
           allData = data;
           _footerKicsQ = getLatestQuarter(data); refreshFooterQuarter();
           GROUPED = processJsonData(data);
+          NONPOSTED = findNonPosted(data);
           const total = SEG_ORDER.reduce((n, s) => n + (GROUPED[s]?.length || 0), 0);
           if (total === 0) {
             setMapStatus('표시할 K-ICS 데이터가 없습니다. kics_disclosure.json 내용을 확인하세요.', true);
@@ -980,6 +1012,7 @@
       el.appendChild(periodElement);
       if (!periodVisible) updateReferencePeriod();
       renderList(sector);
+      renderNonPosted(sector);
     }
 
     // M2: mobile list mirror of the treemap — same data, color scale, and click-nav.
@@ -1206,6 +1239,7 @@
             const yNote = d.multEstimated ? `${hEsc(d.multPeriod)} 연누계 이월` : `${hEsc(d.multPeriod)} 연누계`;
             lines.push(`NB CSM 배수: ${d.multiple.toFixed(2)}× (${yNote})`);
             lines.push(`기말 CSM: ${d.closing != null ? Math.round(d.closing).toLocaleString() + '억' : '—'} (${cq})`);
+            if (d.lagQ) lines.push(`⚠ ${d.lagQ} 미공시`);
             if (d.multEstimated) lines.push(`⚠ ${NB_TARGET_Q} 미공시 — 연1회 공시사(배수)`);
             return lines.join('<br/>');
           }
@@ -1235,7 +1269,7 @@
               d: r,
               symbolSize: bubbleSize(r.closing, maxClosing),
               itemStyle: { color: SECTOR_COLOR[sec], opacity: 0.6, borderColor: TH.bg, borderWidth: 1 },
-              label: { show: true, formatter: shortName(r.name), position: 'top', fontSize: 10, color: TH.ink, textBorderColor: TH.bg, textBorderWidth: 2 },
+              label: { show: true, formatter: shortName(r.name) + (r.lagQ ? ' ' + String(r.srcQ).slice(2) : ''), position: 'top', fontSize: 10, color: TH.ink, textBorderColor: TH.bg, textBorderWidth: 2 },   // 최신 분기 미공시사는 이름 옆에 값의 분기(예: 26.2Q)
               emphasis: { focus: 'self', label: { show: true, fontWeight: 'bold' }, itemStyle: { opacity: 0.95 } }
             }))
           })),
@@ -1324,6 +1358,10 @@
         for (const k in wfNbItem[code]) { const kk = Number(k); if (kk > xGlobalMaxK) xGlobalMaxK = kk; }
       }
       bubbleEstScale = nbEstScale(xGlobalMaxK, 4);          // 연1회 공시사(원천=4Q) 추정 배율 — 캡션이 같은 값을 쓴다
+      // 「미공시」 표시는 직전 분기 값이 있는 회사의 80% 이상이 최신 분기를 올린 뒤에만(지도와 같은 규칙).
+      const xPrevK = xGlobalMaxK % 10 === 1 ? xGlobalMaxK - 7 : xGlobalMaxK - 1;
+      const xBefore = Object.values(wfNbItem).filter(w => w[xPrevK]);
+      const xMostPosted = xBefore.filter(w => w[xGlobalMaxK]).length >= Math.ceil(xBefore.length * 0.8);
 
       for (const code in wfClosing) {                       // census = CSM_waterfall 기말(6) 보유 전사
         let closing = null, closingK = null;               // 기말은 stock → 최신 분기 잔액
@@ -1332,7 +1370,7 @@
 
         // X축: 회사별 CSM_waterfall 최신 신계약CSM(항목2).
         const wn = wfNbItem[code];
-        let nbCsmRaw = null, xSrcQ = null, xEstimated = false, estScale = 1;
+        let nbCsmRaw = null, xSrcQ = null, xEstimated = false, estScale = 1, lagQ = null;
         if (wn) {
           const ks = Object.keys(wn).map(Number).sort((a, b) => b - a);
           if (ks.length) {
@@ -1342,6 +1380,7 @@
             // 추정 취급도 안 한다(owner 2026-11-16 결정 7 A; 툴팁·표의 기준분기 칸이 자기 분기를 그대로 보여 준다). 추정은 원천이 직전 연도일 때만.
             const sameYearLag = kBest !== xGlobalMaxK && Math.floor(kBest / 10) === Math.floor(xGlobalMaxK / 10);
             xEstimated = kBest !== xGlobalMaxK && !sameYearLag;   // 전사 최신 분기가 아니고 직전 연도 값이면 대용
+            if (sameYearLag && xMostPosted) lagQ = qlabel(xGlobalMaxK);   // 올해 값은 있는데 최신 분기가 없는 회사 — 툴팁·이름표에 표시
             if (xEstimated) estScale = nbEstScale(xGlobalMaxK, kBest);
           }
         }
@@ -1371,7 +1410,7 @@
           period: xSrcQ, srcQ: xSrcQ,           // X축(신계약CSM) 기준 분기 — 캡션/커버리지표가 참조
           multPeriod, multEstimated,            // Y축(배수) 기준 분기/추정여부 — X와 분리 표기용
           nbCsmRaw, nbCsm, multiple,
-          closing, closingK, estimated: xEstimated, estScale,
+          closing, closingK, estimated: xEstimated, estScale, lagQ,
         });
       }
       return out;

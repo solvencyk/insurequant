@@ -127,7 +127,7 @@
   .bs-l2-row{grid-template-columns:1fr;gap:2px}
   .bs-l2-val{text-align:left}
 }
-/* 섹션 8·9 (손해율 가정 · 판매채널별 유지율): 컨트롤 줄 + 첫 열 고정 가로 스크롤 표 */
+/* 섹션 8·9·11 (손해율 가정 · 유지비 가정 · 판매채널별 유지율): 컨트롤 줄 + 첫 열 고정 가로 스크롤 표 */
 .lrps-ctl{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:10px}
 .lrps-ctl label{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--muted)}
 .lrps-ctl label[hidden]{display:none}
@@ -141,11 +141,11 @@
 .lrps-table td.num{white-space:nowrap}
 .lrps-table td.empty{color:var(--muted)}
 .lrps-desc{margin:-4px 0 12px}
-#lrCap,#psCap,#histTableCap,#histCap,#histComboNote,.cap-fold{position:relative}
-#lrCap .iq-help,#psCap .iq-help,#histTableCap .iq-help,#histCap .iq-help,#histComboNote .iq-help,.cap-fold .iq-help{position:static}
-#lrCap .iq-help-pop,#psCap .iq-help-pop,#histTableCap .iq-help-pop,#histCap .iq-help-pop,#histComboNote .iq-help-pop,.cap-fold .iq-help-pop{max-width:min(340px,calc(100vw - 64px))}
+#lrCap,#mtCap,#psCap,#histTableCap,#histCap,#histComboNote,.cap-fold{position:relative}
+#lrCap .iq-help,#mtCap .iq-help,#psCap .iq-help,#histTableCap .iq-help,#histCap .iq-help,#histComboNote .iq-help,.cap-fold .iq-help{position:static}
+#lrCap .iq-help-pop,#mtCap .iq-help-pop,#psCap .iq-help-pop,#histTableCap .iq-help-pop,#histCap .iq-help-pop,#histComboNote .iq-help-pop,.cap-fold .iq-help-pop{max-width:min(340px,calc(100vw - 64px))}
 #histTableCap .iq-help-pop,#histComboNote .iq-help-pop,.cap-fold .iq-help-pop{max-width:min(520px,calc(100vw - 64px))}
-/* 섹션 9 (보험금 예실차비율): 제목 옆 ? 팝오버 + 묶음 막대 + 표 */
+/* 섹션 10 (보험금 예실차비율): 제목 옆 ? 팝오버 + 묶음 막대 + 표 */
 .ae-head{position:relative;display:flex;align-items:center;margin:0 0 16px}
 .ae-head h2{margin:0}
 .ae-head .iq-help{position:static}
@@ -175,7 +175,7 @@
   .lrps-tg{width:32px;height:32px}
   .lrps-sp{width:32px}
   .lrps-bar-btn{min-height:32px}
-  #lrWrap .chart-container{height:380px}
+  #lrWrap .chart-container,#mtWrap .chart-container{height:380px}
   #aeCharts .chart-container{height:340px}
   .iq-help{position:static}
   .iq-help-pop{left:8px;right:8px;top:auto;margin-top:28px;width:auto;max-width:none}
@@ -213,6 +213,7 @@
         <li><a href="#sec-nb">신계약·배수</a></li>
         <li><a href="#sec-sens">민감도</a></li>
         <li><a href="#sec-lr">손해율 가정</a></li>
+        <li><a href="#sec-mt">유지비 가정</a></li>
         <li><a href="#sec-ae">보험금 예실차비율</a></li>
         <li><a href="#sec-ps">유지율</a></li>
       </ul>
@@ -237,6 +238,7 @@
         </div>
       </div>
       <div id="emptyHint" class="placeholder-empty">보험사를 선택해 주세요</div>
+      <div id="coNotPosted" class="stub-msg" style="display:none;margin-bottom:10px" aria-live="polite"></div>
       <div class="kpi7-strip" id="kpi7Strip" data-pane="kpi7" style="display:none">
         <div class="kpi7-card"><div class="kpi7-val" id="kpi7Closing">—</div><div class="kpi7-lab">기말 CSM 잔액</div></div>
         <div class="kpi7-card"><div class="kpi7-val" id="kpi7Amort">—</div><div class="kpi7-lab">CSM 상각 (당기)</div></div>
@@ -366,14 +368,31 @@
         <div class="table-wrap lrps-table" id="lrTable"></div>
       </div>
     </div>
+    <div class="panel" id="sec-mt" data-pane="mt" data-share-section="유지비 가정">
+      <h2>9) 유지비 가정 (예정유지비 대비 예상유지비)</h2>
+      <div id="mtStub" class="stub-msg" style="display:none"></div>
+      <div id="mtWrap">
+        <div class="lrps-ctl" id="mtCtl">
+          <label>공시시점 <select id="mtQ" class="select"></select></label>
+          <label id="mtGrpWrap" hidden>구분 <select id="mtGrp" class="select"></select></label>
+          <span class="lrps-pv" id="mtPv" aria-live="polite"></span>
+        </div>
+        <div class="small-muted" id="mtCap">비율 = 예상유지비(A) ÷ 예정유지비(B) · 올해 실적이 아니라 경과차년별 앞으로의 가정
+          <span class="iq-help"><button type="button" class="iq-help-btn" aria-label="유지비 가정 읽는 법" aria-describedby="help-mt">?</button><span class="iq-help-pop" role="tooltip" id="help-mt"><span class="hc-pop-p">보고기간말에 가지고 있는 계약에 앞으로 경과차년마다 들 것으로 본 유지비(예상유지비)를 예정유지비로 나눈 비율입니다. 올해 실제로 쓴 유지비의 결과가 아닙니다. 100%보다 낮으면 예상유지비가 예정유지비보다 작습니다.</span><span class="hc-pop-p">예정유지비·예상유지비에 들어가는 항목과 범위(원수·수재, 간접비, 손해조사비, 투자관리비 등)는 회사마다 다를 수 있어 회사끼리 비교할 때 주의해야 합니다.</span><span class="hc-pop-p" id="mtHelpCo"></span><span class="hc-pop-p">합계는 공시 값입니다. 구분 합계는 공시에 없어, 그 구분 포트폴리오의 예상유지비 합 ÷ 예정유지비 합(비율의 평균이 아님)으로 계산했습니다.</span><span class="hc-pop-p"><span id="mtHelpLine"></span>현재가치 기준 비율은 선에 넣지 않고 숫자로 따로 적습니다. 값이 없는 칸은 '-' 이고 선이 끊깁니다. 아래 표는 [+] 로 포트폴리오와 금액을 펼칩니다.</span></span></span></div>
+        <div class="chart-container chart-sm"><canvas id="canvasMt" role="img" aria-label="경과차년별 유지비 가정 꺾은선 차트"></canvas></div>
+        <div class="lrps-treebar" id="mtBar"><button type="button" class="lrps-bar-btn" data-act="open" aria-label="유지비 표 모두 펼치기">모두 펼치기</button><button type="button" class="lrps-bar-btn" data-act="close" aria-label="유지비 표 모두 접기">모두 접기</button></div>
+        <div class="table-wrap lrps-table" id="mtTable"></div>
+        <div class="small-muted" id="mtUnit" style="margin-top:6px">비율은 %, 예상유지비·예정유지비는 억원입니다. '-' 는 공시에 '-' 로 적혔거나 값이 없는 칸입니다.</div>
+      </div>
+    </div>
     <div class="panel" id="sec-ae" data-pane="ae" data-share-section="보험금 예실차비율">
-      <div class="ae-head"><h2>9) 보험금 예실차비율</h2><span class="iq-help"><button type="button" class="iq-help-btn" aria-label="보험금 예실차비율 읽는 법" aria-describedby="help-lrae">?</button><span class="iq-help-pop" role="tooltip" id="help-lrae"><b>보험금 예실차비율</b><br>경영공시 최적가정 ① 표입니다. 예상손해율 = 예상보험금 ÷ 실제위험보험료, 실제손해율 = (발생보험금 + 발생사고요소조정) ÷ 실제위험보험료, 보험금 예실차비율 = 예상손해율 − 실제손해율(%p)이며 공시된 값을 그대로 적었습니다. 연 1회 연말 공시에만 있고 반기·분기 공시에는 없습니다. 값이 없는 칸은 막대를 그리지 않고 표에 '-' 로 적습니다. 사업 구분이 여러 개인 회사는 구분별로 차트와 표를 나눠 적었습니다.</span></span></div>
+      <div class="ae-head"><h2>10) 보험금 예실차비율</h2><span class="iq-help"><button type="button" class="iq-help-btn" aria-label="보험금 예실차비율 읽는 법" aria-describedby="help-lrae">?</button><span class="iq-help-pop" role="tooltip" id="help-lrae"><b>보험금 예실차비율</b><br>경영공시 최적가정 ① 표입니다. 예상손해율 = 예상보험금 ÷ 실제위험보험료, 실제손해율 = (발생보험금 + 발생사고요소조정) ÷ 실제위험보험료, 보험금 예실차비율 = 예상손해율 − 실제손해율(%p)이며 공시된 값을 그대로 적었습니다. 연 1회 연말 공시에만 있고 반기·분기 공시에는 없습니다. 값이 없는 칸은 막대를 그리지 않고 표에 '-' 로 적습니다. 사업 구분이 여러 개인 회사는 구분별로 차트와 표를 나눠 적었습니다.</span></span></div>
       <div class="lrps-ctl" id="aeCtl"><label id="aeQWrap">공시시점 <select id="aeQ" class="select"></select></label></div>
       <div id="aeCharts"></div>
       <div class="table-wrap lrps-table" id="aeTable"></div>
     </div>
     <div class="panel" id="sec-ps" data-pane="ps" data-share-section="판매채널별 유지율">
-      <h2>10) 판매채널별 유지율</h2>
+      <h2>11) 판매채널별 유지율</h2>
       <div class="small-muted lrps-desc" id="psDesc">해지율 가정의 근거가 되는 실적입니다.</div>
       <div id="psStub" class="stub-msg" style="display:none"></div>
       <div id="psWrap">
@@ -464,8 +483,9 @@
     한화생명: { slug: "hanwha_life", bucket: "life" },
   };
 
-  const charts = { wf: null, amort: null, pl: null, nb: null, hist: null, lr: null, ps: null, ae: null };
+  const charts = { wf: null, amort: null, pl: null, nb: null, hist: null, lr: null, mt: null, ps: null, ae: null };
   let CSM_RANGE_LABEL = "";  // D-2 20260818: 전사 wfx 최소~최대 분기, boot()에서 1회 계산 — h2/aria-label/커버리지줄 3곳이 공유
+  let CSM_LATEST_Q = null;   // 전사 wfx 최신 분기 — KPI 카드가 이보다 오래된 값에 분기를 적는다
 
   const payload = { wf:null, amort:null, pl:null, sen:null, nb:null, ni:null };
   const ix = {
@@ -589,7 +609,7 @@
     for (const k of ["wf","pl"]){ // ECharts
       if (charts[k]){ try{ charts[k].dispose(); }catch(e){} charts[k]=null; }
     }
-    for (const k of ["amort","nb","hist","lr","ps","ae"]){ // Chart.js
+    for (const k of ["amort","nb","hist","lr","mt","ps","ae"]){ // Chart.js
       try{ charts[k] && charts[k].destroy(); }catch(e){}
       charts[k]=null;
     }
@@ -1886,7 +1906,7 @@
   // 대비 검사 스크립트로 검증: 신규 팔레트 전 쌍 최소 ΔRGB 82(기존 최저 39의 2배+).
   const NB_LINE_COLORS = ["#0f6e68", "#009E73", "#D55E00", "#343a40", "#CC79A7", "#7c5c00"];
 
-  // ===== 섹션 8·9: 손해율 가정 / 판매채널별 유지율 =====
+  // ===== 섹션 8~11: 손해율 가정 / 유지비 가정 / 보험금 예실차비율 / 판매채널별 유지율 =====
   // 패널 JSON 2개를 fetch 한다 — HTML 에 인라인하지 않는다.
   // 회사 → 공시분기 중첩. 값이 null 인 칸은 '-' 로 쓰고 선은 끊는다(0 과 미공시를 섞지 않는다).
   const LRPS = { lr:null, ps:null, cat:null };
@@ -1923,7 +1943,7 @@
     const td=document.createElement("td"); td.textContent=text; if(cls) td.className=cls; tr.appendChild(td); return td;
   }
 
-  // ---- 공유 트리 표 도우미 (8·9 공통) ----
+  // ---- 공유 트리 표 도우미 (8·9·11 공통) ----
   // nodes: [{label, path, cls, cells:[{t,cls,style,title}], children:[…]}]. 루트 행은 항상 보이고, 자식은 [+] 로 펼친다.
   // 접힌 채로 시작하고, 펼침 상태는 이 호출 안(클로저)에만 있다 → 회사·공시시점이 바뀌어 다시 그리면 저절로 초기화된다.
   // 버튼은 진짜 <button aria-expanded aria-controls>. 차트만 다시 그리는 리사이즈에서는 이 표를 건드리지 않는다.
@@ -2201,7 +2221,201 @@
     }
     lrpsTree(q(host,"#lrTable"), q(host,"#lrBar"), { head:"구분 › 상품구분 › 포트폴리오", cols, nodes:roots, open:ui.open });
   }
-  // ---- 9) 보험금 예실차비율 (경영공시 최적가정 ①) ----
+  // ---- 9) 유지비 가정 (경영공시 최적가정 ③ 예정유지비 대비 예상유지비) ----
+  // 회사 → 공시분기 → 행 [구분, 포트폴리오, 비율, 예상유지비(억원), 예정유지비(억원), 원문 불일치 표시]. 합계 행과 구분 소계 행이 함께 온다.
+  // 이 블록이 없는 이전 데이터면 섹션을 숨긴다. 값이 null 인 칸은 '-' 이고 선은 끊는다(0 과 구분).
+  LRPS_UI.mt = { company:null, q:null, grp:null, open:new Set() };
+  const MT_AMOUNT_TIP = "공시 원문의 금액이 서로 맞지 않는 칸(공시 그대로)";
+  // 비교에서 뺀 회사의 안내문은 회사마다 사정이 달라 데이터(excluded.msg)에서 읽는다. 아래는 그 글이 없을 때만 쓰는 중립 문장.
+  const MT_EXCLUDED_MSG = "공시한 표의 두 금액을 유지비 비교로 보기 어려워 이 회사의 비율은 표시하지 않습니다.";
+  const mtData = ()=> (LRPS.lr && LRPS.lr.maint && LRPS.lr.maint.companies) ? LRPS.lr.maint : null;
+  function renderMaint(host, company){
+    const panel = q(host,"#sec-mt"); if (!panel) return;
+    const D = mtData();
+    if (!D){ panel.hidden = true; return; }
+    panel.hidden = false;
+    const c = D.companies[company];
+    const stubEl=q(host,"#mtStub"), wrap=q(host,"#mtWrap");
+    if (!c){
+      // 비교에서 뺀 회사는 공시는 있으므로 섹션 메뉴가 '미공시'가 되지 않게 보조 글씨로 안내한다.
+      const skip = D.excluded && D.excluded[company], none = D.absent && D.absent[company];
+      let msg = "공시 없음";
+      if (skip) msg = skip.msg || MT_EXCLUDED_MSG;
+      else if (none){
+        const dash = String(none.r||"").includes("해당사항 없음");
+        msg = (none.q||[]).join("·")+" 경영공시에 "+(dash ? "「해당사항 없음」으로 적혀 있어 " : "")+"「예정유지비 대비 예상유지비」 표가 없습니다.";
+      }
+      stubEl.className = skip ? "small-muted" : "stub-msg";
+      stub(stubEl, true, msg); wrap.style.display="none"; return;
+    }
+    stub(stubEl, false); wrap.style.display="";
+    const ui = LRPS_UI.mt;
+    if (ui.company!==company){ ui.company=company; ui.q=null; ui.grp=null; ui.open=new Set(); }
+    const qsel=q(host,"#mtQ"), gsel=q(host,"#mtGrp");
+    const qs = Object.keys(c.q).sort(wfCmpDesc);
+    lrpsFill(qsel, qs, v=>v, ui.q || qs[0]);
+    qsel.addEventListener("change", ()=>{ ui.open=new Set(); drawMaint(host, company); });
+    gsel.addEventListener("change", ()=>{ ui.grp=gsel.value; drawMaint(host, company); });
+    drawMaint(host, company);
+  }
+  // 한 공시시점의 행 목록(사업 구분 없이 한 묶음).
+  const mtRows = (qd)=> (qd && qd.s && qd.s[""]) || [];
+  const mtIsTotal = (r)=> r[0]==="합계" && r[1]==="합계";
+  // 원문 불일치 칸의 설명: 인쇄 비율이 금액으로 다시 나눈 값과 다르면 그 값을, 비율은 맞고 금액이 어긋난 칸이면 금액 안내를.
+  function mtFlagTip(r, i){
+    const f = r && r[5] && r[5][i];
+    if (!f) return "";
+    const calc = f[0], shown = r[2][i];
+    if (calc!=null && shown!=null && pct1(calc)!==pct1(shown)) return AE_BREAK_TIP+" · 예상유지비 ÷ 예정유지비 = "+pct1(calc)+"%";
+    return MT_AMOUNT_TIP;
+  }
+  // 곡선 한 줄: 합계는 공시 합계 행, 구분은 구분 소계 행(예상유지비 합 ÷ 예정유지비 합).
+  function mtCurve(qd, grp){
+    const r = mtRows(qd).find(x=> grp==="합계" ? mtIsTotal(x) : (x[0]===grp && x[1]===""));
+    if (!r) return null;
+    const out = { m:{}, amt:{}, tip:{} };
+    LRPS.lr.maint.meta.years.forEach((col,i)=>{
+      out.m[col] = r[2][i]==null ? null : r[2][i];
+      out.amt[col] = [r[3][i], r[4][i]];
+      out.tip[col] = mtFlagTip(r, i);
+    });
+    return out;
+  }
+  function drawMaint(host, company){
+    const c = LRPS.lr.maint.companies[company], cols = LRPS.lr.maint.meta.years;
+    const qsel=q(host,"#mtQ"), gsel=q(host,"#mtGrp"), ui = LRPS_UI.mt;
+    const qq = qsel.value, qd = c.q[qq]; if(!qd) return;
+    ui.q = qq;
+    const rows = mtRows(qd);
+    // 처음 화면은 섹션 8 과 같은 규칙: Non-Par, 이 시점에 없으면 합계.
+    const segs = rows.filter(r=> !mtIsTotal(r) && r[1]==="").map(r=> r[0]);
+    const opts = ["합계"].concat(segs);
+    lrpsFill(gsel, opts, v=>v, (ui.grp && opts.includes(ui.grp)) ? ui.grp : (opts.includes("Non-Par") ? "Non-Par" : "합계"));
+    q(host,"#mtGrpWrap").hidden = opts.length < 2;
+    const grp = gsel.value, prevQ = lrPriorQuarter(qq);
+    // 모바일은 선택한 공시시점만(직전 연도 선·숫자 생략).
+    const narrow = LR_MQ.matches;
+    const cur = mtCurve(qd, grp), prev = narrow ? null : mtCurve(c.q[prevQ], grp);
+
+    const pvEl = q(host,"#mtPv");
+    const pvCur = cur ? cur.m["현재가치"] : null, pvPrev = prev ? prev.m["현재가치"] : null;
+    pvEl.innerHTML = "";
+    pvEl.append("현재가치 기준 "+(grp==="합계" ? "" : grp+" "));
+    const b=document.createElement("b"); b.textContent = pvCur==null ? "-" : pct1(pvCur)+"%"; pvEl.appendChild(b);
+    if (prev) pvEl.append(" · "+prevQ+" 공시 "+(pvPrev==null ? "-" : pct1(pvPrev)+"%"));
+
+    // ? 팝오버: 선 설명(화면 폭에 따라), 이 회사의 참고 사항, 다음 해 공시의 전기 값을 쓰는 시점.
+    q(host,"#mtHelpLine").textContent = prev ? "굵은 실선은 선택한 공시시점, 옅은 점선은 직전 연도의 같은 선입니다. " : "선은 선택한 공시시점의 값입니다. ";
+    const co = q(host,"#mtHelpCo"); co.innerHTML = "";
+    const notes = (qd.nt||[]).slice();
+    for (const qk of (prev ? [qq, prevQ] : [qq])){
+      const rep = c.q[qk] && c.q[qk].rep;
+      if (rep && rep!==qk) notes.push(qk+" 값은 "+rep+" 공시에 실린 전기 값입니다.");
+    }
+    for (const t of notes){ const s=document.createElement("span"); s.className="hc-pop-p"; s.textContent=t; co.appendChild(s); }
+
+    drawMaintChart(host, company, qq, cur, prev, prevQ, grp);
+
+    // 세부 표: 합계 맨 위, 구분 › 포트폴리오 트리(기본 접힘). 각 행의 값은 비율이고, [+] 로 금액(A·B)을 펼친다.
+    const ratios = (r)=> cols.map((col,i)=>{
+      const v = r[2][i];
+      const o = { t: v==null ? "-" : pct1(v)+"%", cls:"num"+(v==null?" empty":"") };
+      const tip = mtFlagTip(r, i); if (tip) o.title = tip;
+      return o;
+    });
+    const amounts = (r, path)=> [["예상유지비(A)",3],["예정유지비(B)",4]].map(([lab,ix])=> ({
+      label: lab, path: path+" > "+lab, cls:"lrps-sub",
+      cells: cols.map((col,i)=>({ t: samoD1(r[ix][i]), cls:"num"+(r[ix][i]==null?" empty":"") })),
+    }));
+    const roots = [], gmap = {};
+    for (const r of rows){
+      if (mtIsTotal(r)){ roots.push({ label:"합계", path:"합계", cls:"lrps-total", cells:ratios(r), children:amounts(r, "합계") }); continue; }
+      if (r[1]===""){
+        const n = { label:r[0], path:r[0], cls:"lrps-grp lrps-g1", cells:ratios(r), children:amounts(r, r[0]) };
+        gmap[r[0]] = n; roots.push(n); continue;
+      }
+      const path = r[0]+" > "+r[1];
+      const leaf = { label:r[1], path, cls:"lrps-grp lrps-g2", cells:ratios(r), children:amounts(r, path) };
+      (gmap[r[0]] ? gmap[r[0]].children : roots).push(leaf);
+    }
+    lrpsTree(q(host,"#mtTable"), q(host,"#mtBar"), { head:"구분 › 포트폴리오", cols, nodes:roots, open:ui.open });
+  }
+  // drawLrChart 와 같은 모양: 선택 시점 굵은 실선(회사색) + 직전 연도 옅은 점선, 같은 x 배치·모바일 눈금.
+  function drawMaintChart(host, company, qq, cur, prev, prevQ, grp){
+    const coName = shortName(codeToName[company] || LRPS.lr.maint.companies[company].n);
+    const narrow = LR_MQ.matches;
+    const labelSet = new Set();
+    for (const s of [cur, prev]) if (s) for (const y of Object.keys(s.m)) if (y!=="현재가치") labelSet.add(y);
+    const labels = Array.from(labelSet).sort((a,b)=> (LR_RANK[a]==null?99:LR_RANK[a]) - (LR_RANK[b]==null?99:LR_RANK[b]));
+    const xs = labels.map((y,i)=> lrXPos(y, i, narrow));
+    const pts = (s)=> labels.map((y,i)=> ({ x: xs[i], y: (s && s.m[y]!=null) ? s.m[y] : null }));
+    const amt = (s)=> labels.map(y=> s.amt[y] || [null,null]);
+    const tips = (s)=> labels.map(y=> s.tip[y] || "");
+    const ds = [];
+    if (prev){
+      ds.push({ label: prevQ+" 공시 "+grp+" (직전)", data: pts(prev), amt: amt(prev), tips: tips(prev),
+        borderColor: TH.muted, backgroundColor: "transparent", pointBackgroundColor: TH.muted, pointBorderColor: TH.muted,
+        borderWidth:2, borderDash:[3,4], pointRadius: narrow?0:3, pointHoverRadius: narrow?4:5,
+        cubicInterpolationMode:"monotone", spanGaps:false, order:2 });
+    }
+    if (cur){
+      ds.push({ label: qq+" 공시 "+grp, data: pts(cur), amt: amt(cur), tips: tips(cur),
+        borderColor: currentKey.line, backgroundColor: currentKey.soft, pointBackgroundColor: currentKey.line, pointBorderColor: currentKey.line,
+        borderWidth:3.5, pointRadius: narrow?2.5:4, pointHoverRadius: narrow?5:6,
+        cubicInterpolationMode:"monotone", spanGaps:false, order:1 });
+    }
+    if (charts.mt){ try{ charts.mt.destroy(); }catch(e){} charts.mt=null; }
+    const cv = q(host,"#canvasMt");
+    if (!cv) return;
+    const vals = ds.flatMap(d=> d.data.map(p=>p.y)).filter(v=> v!=null);
+    cv.setAttribute("aria-label", coName+" "+qq+" 공시 경과차년별 유지비 가정(예정유지비 대비 예상유지비) 곡선 차트"
+      + (grp==="합계" ? "" : " · "+grp)
+      + (vals.length ? " · 범위 "+pct1(Math.min(...vals))+"%에서 "+pct1(Math.max(...vals))+"%" : " · 표시할 값 없음"));
+    const xMin = narrow ? 0.5 : 0, xMax = narrow ? labels.length+0.5 : LR_OPEN_END_X+1;
+    charts.mt = new Chart(cv.getContext("2d"), {
+      type:"line", data:{ datasets: ds },
+      options:{
+        responsive:true, maintainAspectRatio:false,
+        interaction:{ mode:"index", intersect:false },
+        plugins:{
+          legend:{ display:true, position: narrow ? "bottom" : "top" },
+          title:{ display:true, text:"유지비 가정 · "+coName+(grp==="합계" ? "" : " · "+grp) },
+          tooltip:{ callbacks:{
+            title:(items)=> items.length ? labels[items[0].dataIndex] : "",
+            label:(x)=>{
+              const head = x.dataset.label+": "+(x.parsed.y==null ? "-" : pct1(x.parsed.y)+"%");
+              const a = x.dataset.amt[x.dataIndex];
+              if (!a || (a[0]==null && a[1]==null)) return head;
+              const won = (v)=> v==null ? "-" : samoD1(v)+"억원";
+              const out = [head, "예상유지비 "+won(a[0])+" · 예정유지비 "+won(a[1])];
+              if (x.dataset.tips[x.dataIndex]) out.push(x.dataset.tips[x.dataIndex]);
+              return out;
+            },
+          } },
+        },
+        scales:{
+          x:{ type:"linear", min:xMin, max:xMax,
+              title:{ display:true, text:"경과차년" },
+              afterBuildTicks:(axis)=>{ axis.ticks = xs.map(v=>({ value:v })); },
+              ticks:{ autoSkip:false, maxRotation: narrow?60:0, minRotation: narrow?60:0, font:{ size: narrow?10:12 },
+                callback:function(v){
+                  const i = xs.indexOf(v); if (i<0) return "";
+                  const lab = labels[i];
+                  if (narrow){
+                    const ym = /^(\d+)년$/.exec(lab);
+                    const std = ym || LR_NARROW_TICKS.has(lab) || /^(16~20|26~30)년$/.test(lab);
+                    if (std && !(ym ? (Number(ym[1])%2===1) : LR_NARROW_TICKS.has(lab))) return "";
+                  }
+                  if (!narrow && /^\d+년$/.test(lab) && this.width/(xMax-xMin) < 32) return lab.replace("년","");
+                  return lab;
+                } },
+              grid:{ drawOnChartArea:true } },
+          y:{ title:{ display:true, text:"예상 ÷ 예정 (%)" }, ticks:{ callback:(v)=> fmtNum(Number(v))+"%" } },
+        },
+      },
+    });
+  }
+  // ---- 10) 보험금 예실차비율 (경영공시 최적가정 ①) ----
   // 패널 최상위 ae 블록(ae[회사].q[공시분기] = [[기준연도, 사업구분, 예상손해율, 실제손해율, 보험금 예실차비율, 플래그[]]…])을 값 그대로 쓴다.
   // 연 1회 연말 공시라 공시시점 선택지는 그 회사 ae 의 분기뿐이다. 구판 패널(ae 없음)·ae 없는 회사면 섹션 전체를 숨긴다(문구 없음).
   const AE_SERIES = [["예상손해율",2,"%"],["실제손해율",3,"%"],["보험금 예실차비율",4,"%p"]];
@@ -2414,7 +2628,7 @@
     });
   }
 
-  // ---- 9) 판매채널별 유지율 ----
+  // ---- 11) 판매채널별 유지율 ----
   function psHeat(v, lo, hi){
     if (v==null) return "";
     const m = /^#?([0-9a-f]{2})([0-9a-f]{2})([0-9a-f]{2})$/i.exec(TH.primary || "#0f6e68");
@@ -2533,12 +2747,46 @@
     if (rangeEl && CSM_RANGE_LABEL) rangeEl.textContent = CSM_RANGE_LABEL;
     const histCv = q(host, "#canvasHist");
     if (histCv) histCv.setAttribute("aria-label", "보험계약부채 시계열(" + CSM_RANGE_LABEL + ") 차트(CSM 기준)");
-    // Panel 7 원천지표 KPI 카드
+    // Panel 7 원천지표 KPI 카드. CSM 이 없는 회사도 부른다 — 안 부르면 직전에 고른 회사의 값이 카드에 그대로 남는다.
     const latestQAll = wfQuartersOf(company);
     const latestQ7 = latestQAll.length ? latestQAll[0] : null;
-    if(latestQ7) renderKpi7(host, company, latestQ7);
+    renderKpi7(host, company, latestQ7);
+    renderNotPosted(company);
     if(window._revealPanels) window._revealPanels(host);
     return host;
+  }
+
+  // 이번 분기 미공시: 그 마스터의 가장 늦은 분기 값이 없는데 직전 분기 값은 있는 항목을 맨 위에 적는다(옛 분기 값이 최신처럼
+  // 보이지 않게). 연 1회 공시 항목(직전 분기 값이 원래 없다)은 해당하지 않는다. 회사·분기는 박지 않고 데이터에서 판정한다.
+  // 그 마스터에서 직전 분기 회사의 80% 이상이 이번 분기를 올린 뒤에만 적는다(몇 곳만 먼저 실린 상태는 제외 — 다른 화면과 같은 규칙).
+  // 항목 이름은 섹션 메뉴에 적힌 그대로. CSM 이동·손익 등 각 섹션의 캡션은 이미 자기 기준 분기를 적는다.
+  function renderNotPosted(company){
+    const el=document.getElementById("coNotPosted"); if(!el) return;
+    const key=s=>{ const [y,qn]=wfParseQ(s); return y*10+qn; };
+    const has=v=>v!=null;
+    const fromMap=(m, ok)=>Array.from(m, ([c,byQ])=>[c, Array.from(byQ).filter(([,rec])=>ok(rec)).map(([qq])=>qq)]);
+    const P=(CSMC.panel && CSMC.panel.companies) || {};
+    const sources=[
+      ["재무상태표", fromMap(ix.eqx, arr=>arr.some(r=>has(r.value)))],
+      ["CSM 이동", fromMap(ix.wfx, byN=>Array.from(byN.values()).some(r=>has(r.y)))],
+      ["보험계약부채 시계열", Object.keys(P).map(c=>[c, Object.keys(P[c].q||{}).filter(qq=>(P[c].q[qq]||[]).some(has))])],
+      ["손익 워터폴", fromMap(ix.plx, byN=>Array.from(byN.values()).some(r=>has(r.y)))],
+    ];
+    const byQuarter=new Map();
+    for (const [name, rows] of sources){
+      let max=0, latest=null, mine=null;
+      for (const [c, qs] of rows){
+        if (c===company) mine=qs;
+        for (const qq of qs){ if (key(qq)>max){ max=key(qq); latest=qq; } }
+      }
+      if (!latest || !mine) continue;
+      const prev = max%10===1 ? max-7 : max-1, ks=mine.map(key);
+      if (ks.includes(max) || !ks.includes(prev)) continue;
+      const before=rows.map(([,qs])=>qs.map(key)).filter(k=>k.includes(prev));
+      if (before.filter(k=>k.includes(max)).length < Math.ceil(before.length*0.8)) continue;
+      (byQuarter.get(latest) || byQuarter.set(latest, []).get(latest)).push(name);
+    }
+    stub(el, byQuarter.size>0, Array.from(byQuarter, ([qq,names])=>qq+" 미공시: "+names.join(" · ")).join(" / "));
   }
 
   function q(host, sel){
@@ -2573,16 +2821,22 @@
     return (neg?'△':'')+s;
   }
   function renderKpi7(host, company, latestQ) {
-    const cu=(id,val,fmt)=>{ const el=document.getElementById(id); if(!el) return; val!=null ? countUp(el,val,fmt) : (el.textContent='—'); };
+    // asOf = 그 값의 공시 분기. 전사 최신 분기(CSM_LATEST_Q)보다 오래된 값에만 라벨 옆에 분기를 적는다.
+    const cu=(id,val,fmt,asOf)=>{ const el=document.getElementById(id); if(!el) return; val!=null ? countUp(el,val,fmt) : (el.textContent='—');
+      const lab=el.nextElementSibling; if(!lab) return;
+      if(lab.dataset.base==null) lab.dataset.base=lab.textContent;
+      const old = val!=null && asOf && CSM_LATEST_Q && wfCmpDesc(asOf, CSM_LATEST_Q) > 0;
+      lab.textContent = lab.dataset.base + (old ? " · "+asOf : ""); };
     const closing = wfVal(company, latestQ, 6, 'y');
     const amort   = wfVal(company, latestQ, 5, 'y');
     const nbCSM   = wfVal(company, latestQ, 2, 'y');
     const nbPts   = (ix.nbm.get(company)||[]).filter(r=>r["신계약CSM배수_연누계"]!=null);
-    const nbMult  = nbPts.length ? nbPts[nbPts.length-1]["신계약CSM배수_연누계"] : null;
-    cu('kpi7Closing', closing,                          fmtEokKR);
-    cu('kpi7Amort',   amort!=null?Math.abs(amort):null, fmtEokKR);
-    cu('kpi7NbCsm',   nbCSM,                            fmtEokKR);
-    cu('kpi7NbMult',  nbMult!=null?Number(nbMult):null, v=>fmtNum(v,2)+'×');
+    const nbLast  = nbPts.length ? nbPts[nbPts.length-1] : null;
+    const nbMult  = nbLast ? nbLast["신계약CSM배수_연누계"] : null;
+    cu('kpi7Closing', closing,                          fmtEokKR, latestQ);
+    cu('kpi7Amort',   amort!=null?Math.abs(amort):null, fmtEokKR, latestQ);
+    cu('kpi7NbCsm',   nbCSM,                            fmtEokKR, latestQ);
+    cu('kpi7NbMult',  nbMult!=null?Number(nbMult):null, v=>fmtNum(v,2)+'×', nbLast && nbLast["공시분기"]);
   }
 
     // ===== Panel 1 (was 7): 재무상태표 T자 (IFRS17_BS.json) =====
@@ -3617,8 +3871,9 @@
 
     renderBsSection(host, company);
     renderBsTable(host, company, wfMode);
-    // 섹션 8·9: 패널 하나가 죽어도 나머지 패널은 그대로 두도록 각각 격리한다.
+    // 섹션 8~11: 패널 하나가 죽어도 나머지 패널은 그대로 두도록 각각 격리한다.
     try{ renderLossRatio(host, company); }catch(e){ console.warn("loss-ratio panel", e); }
+    try{ renderMaint(host, company); }catch(e){ console.warn("maintenance-expense panel", e); }
     try{ renderAe(host, company); }catch(e){ console.warn("claims-ae panel", e); }
     try{ renderPersistency(host, company); }catch(e){ console.warn("persistency panel", e); }
   }
@@ -3634,6 +3889,7 @@
       const _cs=document.getElementById("company"); if(_cs){ _cs.style.borderColor=""; _cs.style.boxShadow=""; }
       dash.style.display="none"; hint.style.display="block"; dash.innerHTML="";
       const _k7=document.getElementById("kpi7Strip"); if(_k7) _k7.style.display="none";
+      const _np=document.getElementById("coNotPosted"); if(_np) _np.style.display="none";
       if (window.IQTheme && IQTheme.syncSectionNav) IQTheme.syncSectionNav();
       return;
     }
@@ -3658,6 +3914,8 @@
       fetchJsonSafe(PATHS.wfp), fetchJsonSafe(PATHS.wfpn),
     ]);
     LRPS.lr = (lrRaw && lrRaw.companies) ? lrRaw : null;
+    // 유지비 값이 없는 이전 데이터면 메뉴 항목도 뺀다(전 회사가 '미공시'로 보이지 않게).
+    if (!mtData()){ const a=document.querySelector('.section-nav a[href="#sec-mt"]'); if (a) a.parentElement.remove(); }
     LRPS.cat = lrCatalog(cmpRaw);
     LRPS.ps = (psRaw && psRaw.companies) ? psRaw : null;
     CSMC.panel = (ccRaw && ccRaw.companies && ccRaw.meta) ? ccRaw : null;
@@ -3779,6 +4037,7 @@
       }
     }
     CSM_RANGE_LABEL = (gMin && gMax) ? (gMin+" ~ "+gMax) : "";
+    CSM_LATEST_Q = gMax;
     const footerQEl = document.getElementById("footerQ");
     if (footerQEl && gMax) footerQEl.textContent = gMax;
 

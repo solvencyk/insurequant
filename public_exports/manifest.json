@@ -1,19 +1,19 @@
 {
-  "generated_at_utc": "2026-11-27T04:28:23Z",
+  "generated_at_utc": "2026-11-30T10:42:14Z",
   "license": "All rights reserved. 열람·출처표기 인용·사내 분석은 자유, 자동수집(크롤링)으로 통째 긁어가기·대량 재배포·재판매는 금지.",
   "terms_url": "https://www.insurequant.com/privacy.html#terms",
   "copyright": "(c) 2026 InsureQuant (운영자 조상욱). 원천 수치의 권리는 각 공시 주체에게 있음.",
-  "build_id": "5ba2523a",
+  "build_id": "366c2f20",
   "sheets": {
     "17BS": {
-      "rows": 11562,
+      "rows": 11911,
       "quarter_min": "2021.4Q",
       "quarter_max": "2026.3Q"
     },
     "K-ICS공시": {
-      "rows": 30011,
+      "rows": 31967,
       "quarter_min": "2023.1Q",
-      "quarter_max": "2026.2Q"
+      "quarter_max": "2026.3Q"
     },
     "금리민감도": {
       "rows": 966,
@@ -21,14 +21,14 @@
       "quarter_max": "2026.2Q"
     },
     "CSM워터폴": {
-      "rows": 2490,
+      "rows": 2499,
       "quarter_min": "2023.1Q",
       "quarter_max": "2026.3Q"
     },
     "CSM상각": {
-      "rows": 635,
+      "rows": 645,
       "quarter_min": "2023.4Q",
-      "quarter_max": "2026.2Q"
+      "quarter_max": "2026.3Q"
     },
     "가정민감도": {
       "rows": 317,
@@ -41,7 +41,7 @@
       "quarter_max": "2026.2Q"
     },
     "손익분해PL": {
-      "rows": 15372,
+      "rows": 15538,
       "quarter_min": "2023.1Q",
       "quarter_max": "2026.3Q"
     },
@@ -52,18 +52,18 @@
     },
     "기본자본소진율": {
       "rows": 470,
-      "quarter_min": "2026.2Q",
-      "quarter_max": "2026.2Q"
+      "quarter_min": "2026.3Q",
+      "quarter_max": "2026.3Q"
     },
     "보완자본소진율": {
-      "rows": 658,
-      "quarter_min": "2026.2Q",
-      "quarter_max": "2026.2Q"
+      "rows": 611,
+      "quarter_min": "2026.3Q",
+      "quarter_max": "2026.3Q"
     },
     "자본성증권발행현황": {
-      "rows": 121,
-      "quarter_min": "2026.2Q",
-      "quarter_max": "2026.2Q"
+      "rows": 117,
+      "quarter_min": "2026.3Q",
+      "quarter_max": "2026.3Q"
     },
     "자본비율전망": {
       "rows": 2530,
@@ -76,7 +76,7 @@
       "quarter_max": "2026.2Q"
     },
     "보험계약부채": {
-      "rows": 6672,
+      "rows": 6930,
       "quarter_min": "2023.1Q",
       "quarter_max": "2026.3Q"
     },
@@ -86,7 +86,7 @@
       "quarter_max": "2025.4Q"
     },
     "CSM워터폴포트폴리오": {
-      "rows": 2784,
+      "rows": 2832,
       "quarter_min": "2024.4Q",
       "quarter_max": "2026.3Q"
     }
