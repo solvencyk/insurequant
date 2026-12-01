@@ -106,6 +106,12 @@
     var eok = v/100, sign = eok<0 ? '△' : '';
     return sign + Math.abs(eok).toLocaleString('ja-JP',{minimumFractionDigits:1,maximumFractionDigits:1});
   }
+  // 差引(－)行の値セル = 合計への影響を表示する。正の値は △、負の値(戻入・税の還付など)は影響がプラスなので符号なし。
+  // (2026-12-01: 負の値に △ を重ねて「△△」と出ていた)
+  function fmtDeducted(v){
+    if(v!=null && v<0) return fmtEok(-v);
+    return (v!=null && v!==0 ? '△' : '') + fmtEok(v);
+  }
   // 損益内訳表の増減列(億円)用。fmtEokと違い正の増減にも+符号を付ける(pp用fmtPPと同じ発想)。
   function fmtEokDelta(cur, prev){
     if(cur==null || prev==null) return '—';
@@ -502,8 +508,7 @@
       var cls = ancestors.map(function(a){ return 'subrow-'+a; }).join(' ');
       if(n.is_total) cls += ' total-row';
       var signTxt = n.sign === '=' ? '＝' : (n.sign === '-' ? '－' : '＋');
-      var val = fmtEok(n.value);
-      if(n.sign === '-' && n.value != null && n.value !== 0) val = '△' + val;
+      var val = n.sign === '-' ? fmtDeducted(n.value) : fmtEok(n.value);
       var note = '';
       if(n.check && n.check.ok === true) note = '<span class="repro-badge ok" title="表示行の合計で再現">✓</span>';
       else if(n.check && n.check.ok === false) note = '<span class="repro-badge warn" title="表示行の合計との差">差 '+esc(fmtEok(Math.abs((n.check.lhs||0)-(n.check.rhs||0))))+'</span>';
@@ -526,7 +531,7 @@
     var html = treeRows(c.capital_tree, '適格資本', 'cap') + treeRows(c.risk_tree, '所要資本（税効果調整前）', 'req');
     // 税効果 → 所要資本 마무리 행 (risk_tree 뿌리는 rc_pre_tax)
     var r = c.risk || {};
-    if(r.tax_effect != null) html += '<tr data-node="rc_tax_effect"><td style="padding-left:24px">'+esc(labelOf(META,'rc_tax_effect','税効果'))+'</td><td class="sign">－</td><td class="num" title="'+esc(fmtMillionTip(r.tax_effect))+'">△'+esc(fmtEok(r.tax_effect))+'</td><td></td></tr>';
+    if(r.tax_effect != null) html += '<tr data-node="rc_tax_effect"><td style="padding-left:24px">'+esc(labelOf(META,'rc_tax_effect','税効果'))+'</td><td class="sign">－</td><td class="num" title="'+esc(fmtMillionTip(r.tax_effect))+'">'+esc(r.tax_effect<0 ? fmtDeducted(r.tax_effect) : '△'+fmtEok(r.tax_effect))+'</td><td></td></tr>';
     if(r.rc_post_tax != null) html += '<tr class="total-row" data-node="rc_post_tax"><td style="padding-left:8px">'+esc(labelOf(META,'rc_post_tax','所要資本の額'))+'</td><td class="sign">＝</td><td class="num" title="'+esc(fmtMillionTip(r.rc_post_tax))+'">'+esc(fmtEok(r.rc_post_tax))+'</td><td></td></tr>';
     body.innerHTML = html || '<tr><td colspan="4" class="small-muted">データがありません。</td></tr>';
     // 토글 바인딩 — 닫으면 자손 전부 숨김, 열면 "열린 조상만" 기준으로 자식 행을 다시 계산
@@ -1306,8 +1311,7 @@
     + '出再保険手数料は損益計算書の注記(当期のみ)から取得しているため、前期欄が空欄の行があります。'
     + 'その他収支は保険引受利益から上の各行を差し引いた残差(積立保険料・満期返戻金・支払備金/責任準備金の繰入戻入等)です。';
   function flowCells(cur, prev, sign){
-    var c = fmtEok(cur), p = fmtEok(prev);
-    if(sign === '-'){ if(cur!=null && cur!==0) c = '△'+c; if(prev!=null && prev!==0) p = '△'+p; }
+    var c = sign === '-' ? fmtDeducted(cur) : fmtEok(cur), p = sign === '-' ? fmtDeducted(prev) : fmtEok(prev);
     return '<td class="num" title="'+esc(fmtMillionTip(cur))+'">'+esc(c)+'</td>'
          + '<td class="num" title="'+esc(fmtMillionTip(prev))+'">'+esc(p)+'</td>'
          + '<td class="num">'+esc(fmtEokDelta(cur, prev))+'</td>';

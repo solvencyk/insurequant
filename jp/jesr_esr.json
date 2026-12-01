@@ -2,7 +2,7 @@
   "_meta": {
     "as_of": "2026-03-31",
     "as_of_label_ja": "2026年3月31日",
-    "generated_at": "2026-11-03T05:37:23Z",
+    "generated_at": "2026-12-01T11:56:15Z",
     "built_from": [
       "fy2025_esr_census_20260912.csv",
       "jesr_sources_2026Q1.csv"
@@ -10,8 +10,8 @@
     "next_update": "2026-10-31",
     "census": {
       "total": 79,
-      "posted": 73,
-      "not_yet": 6,
+      "posted": 75,
+      "not_yet": 4,
       "not_found": 0
     },
     "excluded_subsidiaries": [],
@@ -686,8 +686,8 @@
       "source_url": "https://www.sonysonpo.co.jp/company/pdf/ar_2026_esr.pdf",
       "notes": "[중복행 주의] jp_insurers.csv 69번째 데이터행=24번째 데이터행(part1 담당범위)과 동일회사. 2026年1月末 시점 구기준 SMR=684.2%(스니펫 확인, 회계연도말 아닌 중간시점·구기준이라 FY2025 확정치로 사용 불가). FY2025(2026-03-31) 신기준 수치는 미확인. [2026-10-30 편입(10월 말 재조회, 증거 J-ESR/fy2025_esr_resweep_20261030.json)] 헤드라인 미변경, 신규 단체 248.2% 는 FAQ 페이지에서만 확인, 1차 공지 미개봉(소니 사이트 403) — owner 결정 대기(기준 혼재) [2026-10-30 저녁 편입(브라우저 pdf.js 열람)] 1차 PDF 12쪽에서 적격자본 82,823 / 소요자본 33,360 = 248.2%(단체) 확인. 오전 보고의 「10월 공시」가 아니라 9월 3일 공개분이었다. 한국 IP 에서 파이썬 403 이라 원문 대조는 사람이 받은 PDF 가 필요하다.",
       "value_verified": {
-        "state": "verified",
-        "reason": null
+        "state": "exempt",
+        "reason": "2026-12-01 の再確認では発行元サイトにアクセスできず原典を開けなかった(回線を変えた再試行でも同じ)。2026-11-03 の確認では掲載値が原典と一致しており、掲載値と出典URLはその後変えていない。2026-12-31 までの期限付き。"
       },
       "target_range": null
     },
@@ -731,6 +731,29 @@
       "doc_date": "2026-10-23",
       "source_url": "https://www.kyoeikasai.co.jp/pdf/about/company/disclosure/2026all.pdf",
       "notes": "본문(현상2026) 발행 확인. 이전 TLS 실패(중간 인증서 누락, Cybertrust Japan SureServer EV CA G3)를 신뢰체인 보강(공개 CA 저장소에서 누락된 중간인증서 확보 + combined_ca.pem, TLS 검증은 항상 ON, verify=False 미사용)으로 해소해 원문 PDF(2026-09-14)를 직접 열람 확인 — 正味損害率 60.7% / 正味事業費率 37.0% / 合算率 97.7%(p.6 헤드라인·p.71 표 '7 正味損害率、正味事業費率及びその合算率' 合計行 양쪽 일치, 항등식 60.7+37.0=97.7 오차 0). '2026年3月期通期の連結ベースのソルベンシー・マージン比率の開示は2026年10月末を予定…100%は上回る見込み' 재확인(스니펫 근거 유지). FY2024 구기준 SMR=1,105.0%(2025-03-31, 참고치). [2026-10-30 편입(10월 말 재조회, 증거 J-ESR/fy2025_esr_resweep_20261030.json)] 신기준 확정 239.3% (적격자본·소요자본 구성표 포함, 증거: Opened the PDF (p.79-80). Eligible capital 249,033 / required capital 104,035 (JPY mn, after tax effect) = 239.3%; Tier1/Tier2 and per-risk breakdown present. D) [종전 doc_type: disclosure_booklet_2026(共栄火災の現状2026, FY2025, PDF 100p+) — 正味損害率・正味事業費率・合算率 p.6(헤드라인)/p.71(표, 문서 자체 footer p.69)]",
+      "value_verified": {
+        "state": "verified",
+        "reason": null
+      },
+      "target_range": null
+    },
+    {
+      "company_jp": "楽天損害保険",
+      "company_en": "Rakuten Non-Life",
+      "ticker": null,
+      "sector": "nonlife",
+      "category": "子会社(楽天)",
+      "scope": "solo",
+      "esr_pct": 237.6,
+      "basis": "regulatory_standard",
+      "as_of": "2026-03-31",
+      "preliminary": false,
+      "total_assets_bn_jpy": null,
+      "target_pct": null,
+      "doc_type": "楽天損保の現状2026 単体ソルベンシー・マージン比率追補資料(2026-10-30, solvency_margin2026.pdf, 15p)",
+      "doc_date": "2026-10-30",
+      "source_url": "https://www.rakuten-sonpo.co.jp/Portals/0/images/company/solvency_margin2026.pdf",
+      "notes": "[2026-12-01 편입(owner 승인 다운로드)] 신기준 확정 237.6% (적격자본·소요자본 구성표 포함, 증거: PDF p2·p3 適格資本 26,320 / 所要資本 11,073 (백만엔), 단체, Tier1 26,320·Tier2 대시, 감응도 p13, 내부모델 해당없음 p14) [종전 doc_type: ディスクロージャー誌(楽天損保の現状2026)]",
       "value_verified": {
         "state": "verified",
         "reason": null
@@ -801,8 +824,8 @@
       "source_url": "https://www.aflac.co.jp/static/corp/profile/disclosure/pdf/2026_data.pdf",
       "notes": "단체 ESR 230.0% (적격자본 4,823,912 / 소요자본 税効果考慮後 2,097,048, 백만엔, 2026-03-31). PDF 쪽수(=인쇄 쪽수+1) p24 요약, p25 소요자본 구성, p26 EBS, p29 민감도(8열 전부 인쇄). 연결 표(p79-85)도 230.0%. 전기(2025-03) 칸은 대시(신기준 첫해); 구기준 FY2024 SMR 973.3%는 별개 지표(회사 하이라이트 페이지 병기). 내부모델·USP 미사용(p30 서술에 언급 없음). 모회사(Aflac Inc.) IR의 227%/243%(USP 포함)는 이 회사의 공시가 아니므로 사용하지 않음. Python 요청은 403이라 소유자가 브라우저로 받은 PDF(2026-11-03, sha256 6da88015...)를 J-ESR/local_source_pdfs.json 로 등재해 검증. [2026-11-03 편입: 구 notes(FY2026年3月期にESR初回報告を予定 → 미공시) 대체]",
       "value_verified": {
-        "state": "verified",
-        "reason": null
+        "state": "exempt",
+        "reason": "2026-12-01 の再確認では発行元サイトにアクセスできず原典を開けなかった(回線を変えた再試行でも同じ)。2026-11-03 の確認では掲載値が原典と一致しており、掲載値と出典URLはその後変えていない。2026-12-31 までの期限付き。"
       },
       "target_range": null
     },
@@ -847,8 +870,8 @@
       "source_url": "https://www.sompo-hd.com/-/media/hd/files/ir/highlight/solvency/pdf/solvency_2025.pdf?la=ja-JP",
       "notes": "ESR 270%(決算説明資料 p14, 各주 「リスク量は内部モデルを用いて算出(99.5%VaR)」 직접 확인). 有報 S100YC6Z 도 「事業ポートフォリオに即した内部モデルを用いて独自にＥＳＲを計算」 명시 — 내부모델 기준이다. 규제 표준식 ESR 은 有報에 「100%以上 확보」 정성 서술만 있고 수치 비공개. **목표레인지 정정**: 2025년도 통기결산부터 レンジ上限(250%) 폐지, 하한 200% 를 타깃 자본수준으로 단일화 — 종전 census 의 '200~270%' 는 오류(270 은 현재 ESR 값이지 상한이 아니었다). 2026-09-13 pymupdf 텍스트추출 성공(종전 '이미지 위주 실패' 기록 해소) [2026-10-30 저녁 편입(브라우저 열람, 증거 pdf.js 텍스트)] 헤드라인 미변경, 신규 규제 ESR 224.9%(연결, 적격 6,274,249 / 소요 2,788,777; 内部モデル 270% 별개) — owner 결정 대기(기준 혼재) [2026-10-30 규제 기준 통일(owner 결정: 헤드라인=규제 ESR, 내부모델 ESR 은 상세 페이지 전용)] 종전 헤드라인 270%(internal_model)는 내부모델 ESR 270% 로 상세 페이지에 보존. 연결 적격 6,274,249 / 소요 2,788,777 = 224.9%(브라우저 pdf.js 열람; 한국 IP 에서 파이썬 403)",
       "value_verified": {
-        "state": "verified",
-        "reason": null
+        "state": "exempt",
+        "reason": "2026-12-01 の再確認では発行元サイトにアクセスできず原典を開けなかった(回線を変えた再試行でも同じ)。2026-11-03 の確認では掲載値が原典と一致しており、掲載値と出典URLはその後変えていない。2026-12-31 までの期限付き。"
       },
       "target_range": {
         "low_pct": 200,
@@ -1097,13 +1120,13 @@
       "preliminary": false,
       "total_assets_bn_jpy": null,
       "target_pct": null,
-      "doc_type": "あいおいニッセイ同和損害保険の現状2026 -ソルベンシー・マージン比率編-, 2026-10-29",
+      "doc_type": "あいおいニッセイ同和損害保険の現状2026 別冊 ソルベンシー・マージン比率編(2026-10-29, カタログビューのPDFダウンロード, 17p)",
       "doc_date": "2026-10-29",
-      "source_url": "https://www.aioinissaydowa.co.jp/corporate/policy/disclo_policy.html",
-      "notes": "[중복행 주의] jp_insurers.csv 57번째 데이터행=8번째 데이터행(part1 담당범위, 1~41행)과 동일회사. part1 조사결과와 대조·병합 필요. 개별 재조사는 못함(중복 제거 우선), MS&AD그룹 자체는 ESR 214%(2026-03-31) 공시 완료(jesr_sources_2026Q1.csv 기록)이나 이는 그룹연결값이며 자회사 개별값은 미확인. [2026-10-30 편입(10월 말 재조회, 증거 J-ESR/fy2025_esr_resweep_20261030.json)] 신기준 확정 206.1% (적격자본·소요자본 구성표 포함, 증거: The disclosure page says: 2026年10月29日 別冊「ソルベンシー・マージン比率編」をリリース. I downloaded the PDF via the company's catalog viewer (CatalogDownload.do, catalogID 5047110000, )",
+      "source_url": "https://dps.aioinissaydowa.co.jp/iportal/CatalogDownload.do?method=downloadPdfCatalog&volumeID=AIO18001&catalogID=5047110000&designID=AIOD03",
+      "notes": "[중복행 주의] jp_insurers.csv 57번째 데이터행=8번째 데이터행(part1 담당범위, 1~41행)과 동일회사. part1 조사결과와 대조·병합 필요. 개별 재조사는 못함(중복 제거 우선), MS&AD그룹 자체는 ESR 214%(2026-03-31) 공시 완료(jesr_sources_2026Q1.csv 기록)이나 이는 그룹연결값이며 자회사 개별값은 미확인. [2026-10-30 편입(10월 말 재조회, 증거 J-ESR/fy2025_esr_resweep_20261030.json)] 신기준 확정 206.1% (적격자본·소요자본 구성표 포함, 증거: The disclosure page says: 2026年10月29日 別冊「ソルベンシー・マージン比率編」をリリース. I downloaded the PDF via the company's catalog viewer (CatalogDownload.do, catalogID 5047110000, ) [2026-12-01 출처 교체] 상설 페이지 → 별책 PDF 직접 URL(카탈로그 뷰어의 「PDFダウンロード」, 글자층 있음): p5·p15 에 206.1·適格資本 1,564,381·所要資本 758,913. JP_ESR_UNVERIFIED_VALUE 면제 해제. 종전 출처 https://www.aioinissaydowa.co.jp/corporate/policy/disclo_policy.html",
       "value_verified": {
-        "state": "exempt",
-        "reason": "2026-10-29 別冊「ソルベンシー・マージン比率編」는 자사 카탈로그 뷰어(dps.aioinissaydowa.co.jp)에만 있고 페이지가 이미지라 PDF 텍스트 대조가 불가능하다. owner 지시(채팅 2026-10-30: 「원본 대조 게이트는 이번 아이오이에 한해 예외처리하고 산수검증만 돌려라」)로 면제. 대체 증거: owner 가 준 뷰어 화면·OCR 를 세션이 옮겨 적은 J-ESR/fy2025_aioi_manual_transcription_20261030.json 의 산수 검증 5종 통과(Tier1=기초−조정, 적격=Tier1+Tier2, 税効果前=Σ리스크−분산+非保険, 소요=税効果前−税効果, 비율=적격/소요 206.1%). 한 달 뒤(2026-11-30) 자동 만료 — 그 전에 PDF 를 확보하거나 갱신한다."
+        "state": "verified",
+        "reason": null
       },
       "target_range": null
     },
@@ -1125,8 +1148,8 @@
       "source_url": "https://www.mitsui-direct.co.jp/download/pdf/disclosure/disclosure2026_7.pdf",
       "notes": "본문 61p 직접 PDF 열람 확인. p13/p41: '単体ソルベンシー・マージン比率 新基準 － － － －(注)', FY2025수치는 미공표. 별도로 p9에 'ESR 2030年度 180%以上'라는 장기 KPI 목표치가 있으나 이는 미래 목표이지 FY2025 실적이 아님(혼동 주의). [2026-10-30 편입(10월 말 재조회, 증거 J-ESR/fy2025_esr_resweep_20261030.json)] 신기준 확정 206.1% (적격자본·소요자본 구성표 포함, 증거: Opened PDF p3-4. Eligible 16,993 / required 8,241 (JPY mn) printed as 206.1%, solo, new basis. Tier1 16,110, Tier2 882, risk items listed. Prior-year column is ) [종전 doc_type: ディスクロージャー誌(三井ダイレクト損害保険の現状2026, 全体版)]",
       "value_verified": {
-        "state": "verified",
-        "reason": null
+        "state": "exempt",
+        "reason": "2026-12-01 の再確認では発行元サイトにアクセスできず原典を開けなかった(回線を変えた再試行でも同じ)。2026-11-03 の確認では掲載値が原典と一致しており、掲載値と出典URLはその後変えていない。2026-12-31 までの期限付き。"
       },
       "target_range": null
     },
@@ -1171,8 +1194,8 @@
       "source_url": "https://www2.axa.co.jp/info/ir/annual/pdf/AL_all_2026.pdf",
       "notes": "신기준(경제가치기준) 단체 ソルベンシー・マージン比率(문서 표기 「規制ESR」=告示等に則り算出するESR). 인쇄 p87 要約(単体ベース) 適格資本の額(A) 1,211,256百万/所要資本の額(B) 597,114百万 = 202.8%(재계산 202.86). 전기(2024年度)는 「―」(신기준 첫해), 구기준 761.1% 등 FY2021-24는 비연속. 게시일 근거=HTTP Last-Modified 2026-07-29(2026-10-20 직접 재확인, PDF 81p). [2026-10-20 편입(9-12 census 누락 재조회, 증거 J-ESR/fy2025_esr_resweep_20261020.json)] [근거 페이지: PDF p3 (社長メッセージ 202.8%), p26 (主要指標 新基準), p27 (規制ESR 202.8%), p45 (인쇄 p87 要約 単体ベース 適格資本/所要資本)] [주의: Extracted by the integrator (not in the 19-row extraction batch); the resweep verifier had independently reported the same values. | p3 also prints 202.8 for the AXA group Solvency II ratio (same number by coincidence of the letter text; the Japan ESR is the table value). | Internal model (Solvency II) is used only for economic capital management (p21); p50 states the internal-model approach is not applied to the regulatory ratio, so regulatory_standard. No preliminary, transitional or adjusted wording found. | No consolidated ratio printed.]",
       "value_verified": {
-        "state": "verified",
-        "reason": null
+        "state": "exempt",
+        "reason": "2026-12-01 の再確認では発行元サイトにアクセスできず原典を開けなかった(回線を変えた再試行でも同じ)。2026-11-03 の確認では掲載値が原典と一致しており、掲載値と出典URLはその後変えていない。2026-12-31 までの期限付き。"
       },
       "target_range": null
     },
@@ -1363,8 +1386,8 @@
       "source_url": "https://www.manulife.co.jp/content/dam/insurance/jp/documents/press/2026/1028-2.pdf",
       "notes": "검색상 ESR 수치 미확인(제도설명 일반정보만 검출) [2026-10-30 저녁 편입(브라우저 열람, 증거 pdf.js 텍스트)] 8쪽 追補版 p2 요약 적격자본 330,609 / 소요자본 170,198 = 194.2%(단체), 적격자본·소요자본 구성표·EBS 포함. 이 사이트는 한국 IP 에서 파이썬 요청이 403 이라 check_esr_in_source 가 원문 대조를 못 한다.",
       "value_verified": {
-        "state": "verified",
-        "reason": null
+        "state": "exempt",
+        "reason": "2026-12-01 の再確認では発行元サイトにアクセスできず原典を開けなかった(回線を変えた再試行でも同じ)。2026-11-03 の確認では掲載値が原典と一致しており、掲載値と出典URLはその後変えていない。2026-12-31 までの期限付き。"
       },
       "target_range": null
     },
@@ -1386,8 +1409,8 @@
       "source_url": "https://www.metlife.co.jp/content/dam/metlifecom/jp/corp/pdf/about/results/report/2026/261029.pdf",
       "notes": "健全性の指標 전용 페이지 발견했으나 WebFetch 403으로 직접내용 확인 실패. 검색상 구지표 SM비율 775.8%(2025-12)만 확인, ESR 수치 미확인 [2026-10-30 편입(10월 말 재조회, 증거 J-ESR/fy2025_esr_resweep_20261030.json)] 신기준 확정 191.7% (적격자본·소요자본 구성표 포함, 증거: Opened the 13-page PDF. p1: eligible capital 2,423,784 / required capital 1,264,279 million yen = 191.7% (single entity). Includes eligible-capital composition )",
       "value_verified": {
-        "state": "verified",
-        "reason": null
+        "state": "exempt",
+        "reason": "2026-12-01 の再確認では発行元サイトにアクセスできず原典を開けなかった(回線を変えた再試行でも同じ)。2026-11-03 の確認では掲載値が原典と一致しており、掲載値と出典URLはその後変えていない。2026-12-31 までの期限付き。"
       },
       "target_range": null
     },
@@ -1547,8 +1570,8 @@
       "source_url": "https://www.msa-life.co.jp/company/result/assets/pdf/disclo_bessatu.pdf",
       "notes": "자사 사이트 확인, ESR 개별 공시 미확인 [2026-10-30 편입(10월 말 재조회, 증거 J-ESR/fy2025_esr_resweep_20261030.json)] 신기준 확정 182.4% (적격자본·소요자본 구성표 포함, 증거: Opened PDF (11pp), Last-Modified 2026-10-29. The disclosure page lists it as 'ソルベンシー・マージン比率に関する別冊版 (2026年10月29日)'. p2: 適格資本 829,202 / 所要資本 454,583 (JPY mn) = 18)",
       "value_verified": {
-        "state": "verified",
-        "reason": null
+        "state": "exempt",
+        "reason": "2026-12-01 の再確認では発行元サイトにアクセスできず原典を開けなかった(回線を変えた再試行でも同じ)。2026-11-03 の確認では掲載値が原典と一致しており、掲載値と出典URLはその後変えていない。2026-12-31 までの期限付き。"
       },
       "target_range": null
     },
@@ -1639,8 +1662,8 @@
       "source_url": "https://www.sompo-hd.com/-/media/hd/files/ir/highlight/solvency/pdf/solvency_2025.pdf?la=ja-JP",
       "notes": "티켓 inbox/jp/20260913T0230Z 실측: 본편(292p) 확보·확인. 표제목 변형 「最近5事業年度に係る主要な財務指標」p115(5개년, 合算率 없음)+3개년 종목별표(10)p119(合算率 직접공시): FY2025 損害率63.8%/事業費率33.3%/合算率(合計행)97.0%. 단체SMR/ESR 행은 全FY 대시(－) — 주석 '2026年10月末の予定です', 미공표. PDF 폰트 인코딩 함정: 숫자/기호가 U+3EDC대 PUA로 +16044 오프셋 추출됨(디코더 필요, docs/domains/jp_esr_disclosure_template.md §10-7 참고). [2026-10-30 저녁 편입(브라우저 열람, 증거 pdf.js 텍스트)] 3쪽 요약본: 損保ジャパン 단체 적격자본 3,795,090 / 소요자본 2,097,923 = 180.8%, 연결 189.8%(4,513,821/2,378,161). EBS·민감도 없음(요약만)이라 상세층 미편입. 한국 IP 에서 파이썬 403.",
       "value_verified": {
-        "state": "verified",
-        "reason": null
+        "state": "exempt",
+        "reason": "2026-12-01 の再確認では発行元サイトにアクセスできず原典を開けなかった(回線を変えた再試行でも同じ)。2026-11-03 の確認では掲載値が原典と一致しており、掲載値と出典URLはその後変えていない。2026-12-31 までの期限付き。"
       },
       "target_range": {
         "low_pct": 200,
@@ -1801,8 +1824,8 @@
       "source_url": "https://www.nw-life.co.jp/about/result/pdf/data_2026an.pdf",
       "notes": "신기준(경제가치기준) 단체 ソルベンシー・マージン比率. p65(인쇄 p63) 適格資本の額(A) 834,784/所要資本の額(B) 507,842 = 164.3% (p10 하이라이트, p46 5개년 표 新基準). 전기 구기준 662.3%는 비연속. 게시일 근거는 HTTP Last-Modified 2026-08-28 (PDF 작성 2026-08-27). [2026-10-20 편입(9-12 census 누락 재조회, 증거 J-ESR/fy2025_esr_resweep_20261020.json)] [근거 페이지: p10, p46, p65 (printed p63)] [주의: Recomputed 834,784/507,842 = 164.38% (printed 164.3, truncation); within 0.2pt. | No consolidated ratio printed; no transitional measure or correction notice found. Page-1 cover is an image (title inferred from earlier census note).]",
       "value_verified": {
-        "state": "verified",
-        "reason": null
+        "state": "exempt",
+        "reason": "2026-12-01 の再確認では発行元サイトにアクセスできず原典を開けなかった(回線を変えた再試行でも同じ)。2026-11-03 の確認では掲載値が原典と一致しており、掲載値と出典URLはその後変えていない。2026-12-31 までの期限付き。"
       },
       "target_range": null
     },
@@ -1846,6 +1869,29 @@
       "doc_date": "2026-10-27",
       "source_url": "https://www.sbisonpo.co.jp/company/pdf/solvency2025.pdf",
       "notes": "본문 섹션 목록(SBI_Disclosure2026_All.pdf 등)은 페이지상 확인, 정확 절대URL 접속 실패(curl http=000)·ESR 수치 미열람. [2026-10-30 편입(10월 말 재조회, 증거 J-ESR/fy2025_esr_resweep_20261030.json)] 신기준 확정 162.5% (적격자본·소요자본 구성표 포함, 증거: Primary PDF opened. p1 prints 162.5%; eligible capital 18,759 and required capital 11,539 (million yen, after tax effect). Tier1 18,489, Tier2 269. p3 and p4 gi)",
+      "value_verified": {
+        "state": "verified",
+        "reason": null
+      },
+      "target_range": null
+    },
+    {
+      "company_jp": "SOMPOダイレクト損害保険",
+      "company_en": "Sompo Direct",
+      "ticker": null,
+      "sector": "nonlife",
+      "category": "子会社(Sompo)",
+      "scope": "solo",
+      "esr_pct": 159.4,
+      "basis": "regulatory_standard",
+      "as_of": "2026-03-31",
+      "preliminary": false,
+      "total_assets_bn_jpy": null,
+      "target_pct": null,
+      "doc_type": "SOMPOダイレクトの現状2026 追補版 Ⅴ.財産の状況(insgenjo2026_06.pdf, 13p)",
+      "doc_date": null,
+      "source_url": "https://www.sompo-direct.co.jp/company/outline/insgenjo2026_06.pdf",
+      "notes": "[2026-12-01 편입(owner 승인 다운로드)] 신기준 확정 159.4% (적격자본·소요자본 구성표 포함, 증거: PDF p2 適格資本 23,231 / 所要資本 14,566 (백만엔), 단체, Tier1 21,046·Tier2 2,184, 감응도 p12(주식·부동산 10% 하락 1열, 나머지는 1%p 미만 생략 각주)) [종전 doc_type: ディスクロージャー誌(SOMPOダイレクトの現状2026, 全冊)]",
       "value_verified": {
         "state": "verified",
         "reason": null

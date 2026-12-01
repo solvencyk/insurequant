@@ -2,7 +2,7 @@
   "_meta": {
     "as_of": "2026-03-31",
     "as_of_label_ja": "2026年3月31日",
-    "generated_at": "2026-11-03T16:33:39.445477Z",
+    "generated_at": "2026-12-01T11:56:15.731967Z",
     "unit": "JPY_million",
     "schema_ref": "J-ESR/esr_disclosure_schema.json",
     "rules_ref": "J-ESR/esr_aggregation_rules.json",
@@ -1840,64 +1840,64 @@
       "not_to_confuse_with": "issuance-level detail (name, amount, call date, coupon, loss-absorption terms) is not in the ESR tables: separate follow-up ticket in inbox/jp/",
       "counts": {
         "record_status": {
-          "ok": 53,
-          "not_in_source": 5,
-          "partial": 1,
+          "ok": 54,
+          "not_in_source": 3,
+          "partial": 2,
           "not_extracted": 7
         },
         "row_states": {
           "tier1_instr_restricted": {
-            "printed_dash": 52,
+            "printed_dash": 54,
             "label_absent": 1,
             "printed_zero": 1
           },
           "tier2_instr_t1_excess": {
-            "printed_dash": 53,
+            "printed_dash": 55,
             "label_absent": 1
           },
           "tier2_instruments": {
-            "printed_dash": 45,
+            "printed_dash": 47,
             "printed_value": 9
           },
           "tier2_instr_paid": {
-            "printed_dash": 45,
+            "printed_dash": 47,
             "printed_value": 9
           },
           "tier2_instr_unpaid": {
-            "printed_dash": 53,
+            "printed_dash": 55,
             "label_absent": 1
           },
           "tier2_cap_deduction": {
-            "printed_dash": 52,
+            "printed_dash": 54,
             "printed_zero": 1,
             "label_absent": 1
           },
           "tier2_adjustments": {
-            "printed_dash": 53,
+            "printed_dash": 55,
             "label_absent": 1
           },
           "tier2_ni_basket": {
-            "printed_value": 52,
-            "printed_dash": 1,
+            "printed_value": 53,
+            "printed_dash": 2,
             "printed_zero": 1
           }
         },
         "limit_status": {
           "tier1_restricted": {
-            "not_applicable_no_instrument": 53,
+            "not_applicable_no_instrument": 55,
             "not_extracted": 1
           },
           "tier2_total": {
-            "ok": 53,
-            "not_extracted": 1
+            "ok": 54,
+            "not_extracted": 2
           },
           "tier2_unpaid": {
-            "not_applicable_not_mutual": 53,
+            "not_applicable_not_mutual": 55,
             "not_extracted": 1
           },
           "tier2_basket": {
-            "ok_post_cap_only": 52,
-            "no_amount": 2
+            "ok_post_cap_only": 53,
+            "no_amount": 3
           }
         }
       }
@@ -1905,17 +1905,17 @@
     "next_update": "2026-10-31",
     "coverage": {
       "detail_total": 66,
-      "esr_posted": 54,
+      "esr_posted": 56,
       "esr_not_yet": 1,
       "life_core_only": 3,
       "by_line_total": 5,
-      "bs_extracted": 52,
-      "posted_total": 73,
+      "bs_extracted": 62,
+      "posted_total": 75,
       "census_total": 79,
       "ratio_only": 26,
-      "ratio_esr": 18,
-      "ratio_only_posted": 22,
-      "ratio_only_not_yet": 4,
+      "ratio_esr": 20,
+      "ratio_only_posted": 24,
+      "ratio_only_not_yet": 2,
       "ratio_only_caveat": 4
     }
   },
@@ -10201,8 +10201,8 @@
         "preliminary": false
       },
       "value_verified": {
-        "state": "verified",
-        "reason": null
+        "state": "exempt",
+        "reason": "2026-12-01 の再確認では発行元サイトにアクセスできず原典を開けなかった(回線を変えた再試行でも同じ)。2026-11-03 の確認では掲載値が原典と一致しており、掲載値と出典URLはその後変えていない。2026-12-31 までの期限付き。"
       },
       "capital": {},
       "risk": {
@@ -18092,8 +18092,8 @@
         "preliminary": false
       },
       "value_verified": {
-        "state": "verified",
-        "reason": null
+        "state": "exempt",
+        "reason": "2026-12-01 の再確認では発行元サイトにアクセスできず原典を開けなかった(回線を変えた再試行でも同じ)。2026-11-03 の確認では掲載値が原典と一致しており、掲載値と出典URLはその後変えていない。2026-12-31 までの期限付き。"
       },
       "capital": {
         "tier1_eligible": 744955,
@@ -19423,16 +19423,86 @@
         }
       },
       "profit": {
-        "accounting_basis": "unstated",
-        "ifrs17_applied": "unstated",
-        "evidence": "別冊 has no 会計方針 section (EBS 財務会計ベース column shows 価格変動準備金·危険準備金等 — consistent with jgaap, unconfirmed)",
-        "source_doc": "NOT_ACQUIRED: the 2026-10-20 round collected the regulatory ESR layer only (denominator / numerator breakdown); the J-GAAP profit tables of this booklet are not extracted",
+        "accounting_basis": "jgaap",
+        "ifrs17_applied": false,
+        "evidence": "Non-consolidated statement of income (PDF pp.20-21) and basic profit table (PDF p.25) of the Gibraltar Life FY2025 results release, in JPY million.",
+        "source_doc": "Gibraltar Life FY2025 financial results release (2025年度決算について), non-consolidated statement of income (PDF pp.20-21) and basic profit table (PDF p.25)",
         "unit": "JPY_million",
-        "items": {},
+        "items": {
+          "pl_ordinary_revenue": {
+            "cur": 3059483,
+            "prev": 2905106
+          },
+          "pl_premium_income": {
+            "cur": 1433601,
+            "prev": 1292589
+          },
+          "pl_interest_dividend_income": {
+            "cur": 279210,
+            "prev": 295573
+          },
+          "pl_ordinary_expenses": {
+            "cur": 2901791,
+            "prev": 2720444
+          },
+          "pl_ordinary_profit": {
+            "cur": 157692,
+            "prev": 184661
+          },
+          "pl_extraordinary_gains": {
+            "cur": 76599,
+            "prev": 1448
+          },
+          "pl_extraordinary_losses": {
+            "cur": 4257,
+            "prev": 6654
+          },
+          "pl_policyholder_dividend_provision": {
+            "cur": 17809,
+            "prev": 19960
+          },
+          "pl_pretax_profit": {
+            "cur": 212224,
+            "prev": 159496
+          },
+          "pl_income_taxes": {
+            "cur": 61276,
+            "prev": 42298
+          },
+          "pl_net_income": {
+            "cur": 150948,
+            "prev": 117197
+          },
+          "pl_core_profit": {
+            "cur": 110085,
+            "prev": 140700
+          },
+          "pl_capital_gains": {
+            "cur": -475522,
+            "prev": 29502
+          },
+          "pl_extraordinary_pl": {
+            "cur": 523129,
+            "prev": 14459
+          }
+        },
         "ratios": {},
-        "core": {},
+        "core": {
+          "pl_core_profit": {
+            "cur": 110085,
+            "prev": 140700
+          },
+          "pl_capital_gains": {
+            "cur": -475522,
+            "prev": 29502
+          },
+          "pl_extraordinary_pl": {
+            "cur": 523129,
+            "prev": 14459
+          }
+        },
         "adjustments": {},
-        "status": "not_obtained"
+        "status": "extracted"
       },
       "history": {
         "fiscal_years": [
@@ -19827,36 +19897,288 @@
       ],
       "profit_flow": {
         "sector": "life",
-        "rows": [],
+        "rows": [
+          {
+            "id": "pl_premium_income",
+            "label_ja": "保険料等収入",
+            "sign": "=",
+            "cur": 1433601,
+            "prev": 1292589,
+            "derived": false
+          },
+          {
+            "id": "pl_core_profit",
+            "label_ja": "基礎利益",
+            "sign": "=",
+            "cur": 110085,
+            "prev": 140700,
+            "derived": false
+          },
+          {
+            "id": "pl_capital_gains",
+            "label_ja": "キャピタル損益",
+            "sign": "+",
+            "cur": -475522,
+            "prev": 29502,
+            "derived": false
+          },
+          {
+            "id": "pl_extraordinary_pl",
+            "label_ja": "臨時損益",
+            "sign": "±",
+            "cur": 523129,
+            "prev": 14459,
+            "derived": false
+          },
+          {
+            "id": "pl_ordinary_profit",
+            "label_ja": "経常利益",
+            "sign": "=",
+            "cur": 157692,
+            "prev": 184661,
+            "derived": false
+          },
+          {
+            "id": "pl_extraordinary_net",
+            "label_ja": "特別損益",
+            "sign": "±",
+            "cur": 72342,
+            "prev": -5206,
+            "derived": true
+          },
+          {
+            "id": "pl_policyholder_dividend_provision",
+            "label_ja": "契約者配当準備金繰入額",
+            "sign": "-",
+            "cur": 17809,
+            "prev": 19960,
+            "derived": false
+          },
+          {
+            "id": "pl_income_taxes",
+            "label_ja": "法人税等合計",
+            "sign": "-",
+            "cur": 61276,
+            "prev": 42298,
+            "derived": false
+          },
+          {
+            "id": "pl_net_income",
+            "label_ja": "当期純利益",
+            "sign": "=",
+            "cur": 150948,
+            "prev": 117197,
+            "derived": false
+          }
+        ],
         "missing": [
-          "pl_premium_income",
           "pl_interest_margin",
           "pl_mortality_margin",
-          "pl_expense_margin",
-          "pl_core_profit",
-          "pl_capital_gains",
-          "pl_extraordinary_pl",
-          "pl_ordinary_profit",
-          "pl_extraordinary_net",
-          "pl_policyholder_dividend_provision",
-          "pl_income_taxes",
-          "pl_net_income"
+          "pl_expense_margin"
         ],
         "checks": {
           "underwriting_ok": null,
-          "ordinary_ok": null,
-          "net_ok": null
+          "ordinary_ok": true,
+          "net_ok": true
         }
       },
       "by_line": null,
       "core_history": null,
       "bs": {
-        "status": "not_obtained",
-        "scope": null,
-        "source_doc": null,
-        "tree": [],
-        "checks": {},
-        "notes": []
+        "status": "extracted",
+        "as_of": "2026-03-31",
+        "unit": "JPY_million",
+        "unit_disclosed": "JPY_million",
+        "scope": "solo",
+        "source_doc": "Gibraltar Life FY2025 financial results release (2025年度決算について), non-consolidated balance sheet (貸借対照表), PDF pp.13-14",
+        "doc_type": "Gibraltar Life FY2025 financial results release (2025年度決算について), non-consolidated balance sheet (貸借対照表), PDF pp.13-14",
+        "pages": {
+          "assets": 13,
+          "liabilities": 14,
+          "net_assets": 14
+        },
+        "tree": [
+          {
+            "id": "bs_assets_total",
+            "label_ja": "資産合計",
+            "depth": 0,
+            "sign": "=",
+            "cur": 9726699,
+            "prev": 10553639,
+            "parent": null,
+            "derived": false
+          },
+          {
+            "id": "bs_cash",
+            "label_ja": "現金及び預貯金",
+            "depth": 1,
+            "sign": "+",
+            "cur": 121910,
+            "prev": 209285,
+            "parent": "bs_assets_total",
+            "derived": false
+          },
+          {
+            "id": "bs_securities",
+            "label_ja": "有価証券",
+            "depth": 1,
+            "sign": "+",
+            "cur": 8002672,
+            "prev": 8516205,
+            "parent": "bs_assets_total",
+            "derived": false
+          },
+          {
+            "id": "bs_loans",
+            "label_ja": "貸付金",
+            "depth": 1,
+            "sign": "+",
+            "cur": 1138325,
+            "prev": 1302052,
+            "parent": "bs_assets_total",
+            "derived": false
+          },
+          {
+            "id": "bs_tangible",
+            "label_ja": "有形固定資産",
+            "depth": 1,
+            "sign": "+",
+            "cur": 85262,
+            "prev": 76780,
+            "parent": "bs_assets_total",
+            "derived": false
+          },
+          {
+            "id": "bs_other_assets",
+            "label_ja": "その他資産",
+            "depth": 1,
+            "sign": "+",
+            "cur": 378530,
+            "prev": 449317,
+            "parent": "bs_assets_total",
+            "derived": true
+          },
+          {
+            "id": "bs_liabilities_total",
+            "label_ja": "負債合計",
+            "depth": 0,
+            "sign": "=",
+            "cur": 9295948,
+            "prev": 10222125,
+            "parent": null,
+            "derived": false
+          },
+          {
+            "id": "bs_policy_reserves_total",
+            "label_ja": "保険契約準備金",
+            "depth": 1,
+            "sign": "+",
+            "cur": 8829369,
+            "prev": 9737272,
+            "parent": "bs_liabilities_total",
+            "derived": false
+          },
+          {
+            "id": "bs_outstanding_claims",
+            "label_ja": "支払備金",
+            "depth": 2,
+            "sign": "+",
+            "cur": 54973,
+            "prev": 54929,
+            "parent": "bs_policy_reserves_total",
+            "derived": false
+          },
+          {
+            "id": "bs_policy_reserves",
+            "label_ja": "責任準備金",
+            "depth": 2,
+            "sign": "+",
+            "cur": 8749061,
+            "prev": 9657252,
+            "parent": "bs_policy_reserves_total",
+            "derived": false
+          },
+          {
+            "id": "bs_policyholder_dividend_reserve",
+            "label_ja": "契約者配当準備金",
+            "depth": 2,
+            "sign": "+",
+            "cur": 25334,
+            "prev": 25089,
+            "parent": "bs_policy_reserves_total",
+            "derived": false
+          },
+          {
+            "id": "bs_other_liabilities",
+            "label_ja": "その他負債",
+            "depth": 1,
+            "sign": "+",
+            "cur": 466579,
+            "prev": 484853,
+            "parent": "bs_liabilities_total",
+            "derived": true
+          },
+          {
+            "id": "bs_net_assets_total",
+            "label_ja": "純資産合計",
+            "depth": 0,
+            "sign": "=",
+            "cur": 430750,
+            "prev": 331513,
+            "parent": null,
+            "derived": false
+          },
+          {
+            "id": "bs_capital_and_surplus",
+            "label_ja": "資本金・資本剰余金",
+            "depth": 1,
+            "sign": "+",
+            "cur": 110929,
+            "prev": 110929,
+            "parent": "bs_net_assets_total",
+            "derived": false
+          },
+          {
+            "id": "bs_retained_earnings",
+            "label_ja": "利益剰余金",
+            "depth": 1,
+            "sign": "+",
+            "cur": 394380,
+            "prev": 296432,
+            "parent": "bs_net_assets_total",
+            "derived": false
+          },
+          {
+            "id": "bs_valuation_diff",
+            "label_ja": "その他有価証券評価差額金",
+            "depth": 1,
+            "sign": "+",
+            "cur": -10390,
+            "prev": 11260,
+            "parent": "bs_net_assets_total",
+            "derived": false
+          },
+          {
+            "id": "bs_other_equity",
+            "label_ja": "その他(純資産)",
+            "depth": 1,
+            "sign": "+",
+            "cur": -64169,
+            "prev": -87108,
+            "parent": "bs_net_assets_total",
+            "derived": true
+          }
+        ],
+        "checks": {
+          "assets_eq_liab_plus_equity": true,
+          "policy_reserves_sum_ok": true,
+          "no_negative_residual": true
+        },
+        "notes": [
+          "Column order is prior year first: the left column is headed 2024年度末 and the right column 2025年度末; cur is the right column.",
+          "No 社債 line is printed on the liability side (社債 appears only as a securities sub-item), so bs_bonds is omitted.",
+          "Retained earnings rise by 97,948, which equals the current-year net income 150,948 less the dividend 53,000 shown in the statement of changes in net assets (PDF p.27)."
+        ]
       },
       "esr_source": {
         "source_url": "https://www.gib-life.co.jp/st/about/is_pdf/2026082702.pdf",
@@ -20900,8 +21222,8 @@
         "preliminary": false
       },
       "value_verified": {
-        "state": "verified",
-        "reason": null
+        "state": "exempt",
+        "reason": "2026-12-01 の再確認では発行元サイトにアクセスできず原典を開けなかった(回線を変えた再試行でも同じ)。2026-11-03 の確認では掲載値が原典と一致しており、掲載値と出典URLはその後変えていない。2026-12-31 までの期限付き。"
       },
       "capital": {
         "tier1_eligible": 1209864,
@@ -25256,16 +25578,82 @@
         }
       },
       "profit": {
-        "accounting_basis": "unstated",
-        "ifrs17_applied": "unstated",
-        "evidence": "別冊 has no 会計方針 section (EBS 財務会計ベース column shows 価格変動準備金·危険準備金等 — consistent with jgaap, unconfirmed)",
-        "source_doc": "NOT_ACQUIRED: the 2026-10-20 round collected the regulatory ESR layer only (denominator / numerator breakdown); the J-GAAP profit tables of this booklet are not extracted",
+        "accounting_basis": "jgaap",
+        "ifrs17_applied": false,
+        "evidence": "Statement of income (PDF p.8) and basic profit table (PDF p.18) of the Tokio Marine & Nichido Life 2026 performance data section, in JPY million; the statements were audited under the Companies Act.",
+        "source_doc": "Tokio Marine & Nichido Life disclosure booklet 2026, performance data section (業績データ), statement of income (PDF p.8) and basic profit table (PDF p.18)",
         "unit": "JPY_million",
-        "items": {},
+        "items": {
+          "pl_ordinary_revenue": {
+            "cur": 2080735,
+            "prev": 1514652
+          },
+          "pl_premium_income": {
+            "cur": 873370,
+            "prev": 764429
+          },
+          "pl_interest_dividend_income": {
+            "cur": 88925,
+            "prev": 109465
+          },
+          "pl_ordinary_expenses": {
+            "cur": 2059273,
+            "prev": 1490238
+          },
+          "pl_ordinary_profit": {
+            "cur": 21461,
+            "prev": 24414
+          },
+          "pl_extraordinary_losses": {
+            "cur": 3653,
+            "prev": 3784
+          },
+          "pl_policyholder_dividend_provision": {
+            "cur": 2022,
+            "prev": -44911
+          },
+          "pl_pretax_profit": {
+            "cur": 15786,
+            "prev": 65542
+          },
+          "pl_income_taxes": {
+            "cur": 4338,
+            "prev": 17303
+          },
+          "pl_net_income": {
+            "cur": 11448,
+            "prev": 48238
+          },
+          "pl_core_profit": {
+            "cur": 52913,
+            "prev": 39886
+          },
+          "pl_capital_gains": {
+            "cur": -354937,
+            "prev": -195774
+          },
+          "pl_extraordinary_pl": {
+            "cur": 323485,
+            "prev": 180302
+          }
+        },
         "ratios": {},
-        "core": {},
+        "core": {
+          "pl_core_profit": {
+            "cur": 52913,
+            "prev": 39886
+          },
+          "pl_capital_gains": {
+            "cur": -354937,
+            "prev": -195774
+          },
+          "pl_extraordinary_pl": {
+            "cur": 323485,
+            "prev": 180302
+          }
+        },
         "adjustments": {},
-        "status": "not_obtained"
+        "status": "extracted"
       },
       "history": {
         "fiscal_years": [
@@ -25614,36 +26002,280 @@
       ],
       "profit_flow": {
         "sector": "life",
-        "rows": [],
+        "rows": [
+          {
+            "id": "pl_premium_income",
+            "label_ja": "保険料等収入",
+            "sign": "=",
+            "cur": 873370,
+            "prev": 764429,
+            "derived": false
+          },
+          {
+            "id": "pl_core_profit",
+            "label_ja": "基礎利益",
+            "sign": "=",
+            "cur": 52913,
+            "prev": 39886,
+            "derived": false
+          },
+          {
+            "id": "pl_capital_gains",
+            "label_ja": "キャピタル損益",
+            "sign": "+",
+            "cur": -354937,
+            "prev": -195774,
+            "derived": false
+          },
+          {
+            "id": "pl_extraordinary_pl",
+            "label_ja": "臨時損益",
+            "sign": "±",
+            "cur": 323485,
+            "prev": 180302,
+            "derived": false
+          },
+          {
+            "id": "pl_ordinary_profit",
+            "label_ja": "経常利益",
+            "sign": "=",
+            "cur": 21461,
+            "prev": 24414,
+            "derived": false
+          },
+          {
+            "id": "pl_policyholder_dividend_provision",
+            "label_ja": "契約者配当準備金繰入額",
+            "sign": "-",
+            "cur": 2022,
+            "prev": -44911,
+            "derived": false
+          },
+          {
+            "id": "pl_income_taxes",
+            "label_ja": "法人税等合計",
+            "sign": "-",
+            "cur": 4338,
+            "prev": 17303,
+            "derived": false
+          },
+          {
+            "id": "pl_net_income",
+            "label_ja": "当期純利益",
+            "sign": "=",
+            "cur": 11448,
+            "prev": 48238,
+            "derived": false
+          }
+        ],
         "missing": [
-          "pl_premium_income",
           "pl_interest_margin",
           "pl_mortality_margin",
           "pl_expense_margin",
-          "pl_core_profit",
-          "pl_capital_gains",
-          "pl_extraordinary_pl",
-          "pl_ordinary_profit",
-          "pl_extraordinary_net",
-          "pl_policyholder_dividend_provision",
-          "pl_income_taxes",
-          "pl_net_income"
+          "pl_extraordinary_net"
         ],
         "checks": {
           "underwriting_ok": null,
-          "ordinary_ok": null,
-          "net_ok": null
+          "ordinary_ok": true,
+          "net_ok": false
         }
       },
       "by_line": null,
       "core_history": null,
       "bs": {
-        "status": "not_obtained",
-        "scope": null,
-        "source_doc": null,
-        "tree": [],
-        "checks": {},
-        "notes": []
+        "status": "extracted",
+        "as_of": "2026-03-31",
+        "unit": "JPY_million",
+        "unit_disclosed": "JPY_million",
+        "scope": "solo",
+        "source_doc": "Tokio Marine & Nichido Life disclosure booklet 2026, performance data section (業績データ), balance sheet (貸借対照表), PDF pp.3-4",
+        "doc_type": "Tokio Marine & Nichido Life disclosure booklet 2026, performance data section (業績データ), balance sheet (貸借対照表), PDF pp.3-4",
+        "pages": {
+          "assets": 3,
+          "liabilities": 4,
+          "net_assets": 4
+        },
+        "tree": [
+          {
+            "id": "bs_assets_total",
+            "label_ja": "資産合計",
+            "depth": 0,
+            "sign": "=",
+            "cur": 7116731,
+            "prev": 7838388,
+            "parent": null,
+            "derived": false
+          },
+          {
+            "id": "bs_cash",
+            "label_ja": "現金及び預貯金",
+            "depth": 1,
+            "sign": "+",
+            "cur": 152252,
+            "prev": 233608,
+            "parent": "bs_assets_total",
+            "derived": false
+          },
+          {
+            "id": "bs_securities",
+            "label_ja": "有価証券",
+            "depth": 1,
+            "sign": "+",
+            "cur": 5953272,
+            "prev": 7264554,
+            "parent": "bs_assets_total",
+            "derived": false
+          },
+          {
+            "id": "bs_loans",
+            "label_ja": "貸付金",
+            "depth": 1,
+            "sign": "+",
+            "cur": 101140,
+            "prev": 99123,
+            "parent": "bs_assets_total",
+            "derived": false
+          },
+          {
+            "id": "bs_tangible",
+            "label_ja": "有形固定資産",
+            "depth": 1,
+            "sign": "+",
+            "cur": 1305,
+            "prev": 1333,
+            "parent": "bs_assets_total",
+            "derived": false
+          },
+          {
+            "id": "bs_other_assets",
+            "label_ja": "その他資産",
+            "depth": 1,
+            "sign": "+",
+            "cur": 908762,
+            "prev": 239770,
+            "parent": "bs_assets_total",
+            "derived": true
+          },
+          {
+            "id": "bs_liabilities_total",
+            "label_ja": "負債合計",
+            "depth": 0,
+            "sign": "=",
+            "cur": 6990186,
+            "prev": 7685831,
+            "parent": null,
+            "derived": false
+          },
+          {
+            "id": "bs_policy_reserves_total",
+            "label_ja": "保険契約準備金",
+            "depth": 1,
+            "sign": "+",
+            "cur": 6662725,
+            "prev": 7604382,
+            "parent": "bs_liabilities_total",
+            "derived": false
+          },
+          {
+            "id": "bs_outstanding_claims",
+            "label_ja": "支払備金",
+            "depth": 2,
+            "sign": "+",
+            "cur": 104941,
+            "prev": 104135,
+            "parent": "bs_policy_reserves_total",
+            "derived": false
+          },
+          {
+            "id": "bs_policy_reserves",
+            "label_ja": "責任準備金",
+            "depth": 2,
+            "sign": "+",
+            "cur": 6550602,
+            "prev": 7492653,
+            "parent": "bs_policy_reserves_total",
+            "derived": false
+          },
+          {
+            "id": "bs_policyholder_dividend_reserve",
+            "label_ja": "契約者配当準備金",
+            "depth": 2,
+            "sign": "+",
+            "cur": 7181,
+            "prev": 7594,
+            "parent": "bs_policy_reserves_total",
+            "derived": false
+          },
+          {
+            "id": "bs_other_liabilities",
+            "label_ja": "その他負債",
+            "depth": 1,
+            "sign": "+",
+            "cur": 327461,
+            "prev": 81449,
+            "parent": "bs_liabilities_total",
+            "derived": true
+          },
+          {
+            "id": "bs_net_assets_total",
+            "label_ja": "純資産合計",
+            "depth": 0,
+            "sign": "=",
+            "cur": 126545,
+            "prev": 152556,
+            "parent": null,
+            "derived": false
+          },
+          {
+            "id": "bs_capital_and_surplus",
+            "label_ja": "資本金・資本剰余金",
+            "depth": 1,
+            "sign": "+",
+            "cur": 96860,
+            "prev": 96860,
+            "parent": "bs_net_assets_total",
+            "derived": false
+          },
+          {
+            "id": "bs_retained_earnings",
+            "label_ja": "利益剰余金",
+            "depth": 1,
+            "sign": "+",
+            "cur": 103355,
+            "prev": 91906,
+            "parent": "bs_net_assets_total",
+            "derived": false
+          },
+          {
+            "id": "bs_valuation_diff",
+            "label_ja": "その他有価証券評価差額金",
+            "depth": 1,
+            "sign": "+",
+            "cur": -37098,
+            "prev": -3354,
+            "parent": "bs_net_assets_total",
+            "derived": false
+          },
+          {
+            "id": "bs_other_equity",
+            "label_ja": "その他(純資産)",
+            "depth": 1,
+            "sign": "+",
+            "cur": -36572,
+            "prev": -32856,
+            "parent": "bs_net_assets_total",
+            "derived": true
+          }
+        ],
+        "checks": {
+          "assets_eq_liab_plus_equity": true,
+          "policy_reserves_sum_ok": true,
+          "no_negative_residual": true
+        },
+        "notes": [
+          "Column order is prior year first: 2024年度末 (as of 2025-03-31) on the left, 2025年度末 (as of 2026-03-31) in the middle, then a change column; cur is the 2025年度末 column.",
+          "No 社債 line is printed on the liability side, so bs_bonds is omitted."
+        ]
       },
       "esr_source": {
         "source_url": "https://www.tmn-anshin.co.jp/company/corp/report/disclosure/pdf/gnj_2026_03.pdf",
@@ -25700,8 +26332,8 @@
         "preliminary": false
       },
       "value_verified": {
-        "state": "verified",
-        "reason": null
+        "state": "exempt",
+        "reason": "2026-12-01 の再確認では発行元サイトにアクセスできず原典を開けなかった(回線を変えた再試行でも同じ)。2026-11-03 の確認では掲載値が原典と一致しており、掲載値と出典URLはその後変えていない。2026-12-31 までの期限付き。"
       },
       "capital": {
         "tier1_eligible": 827173,
@@ -26639,16 +27271,78 @@
         }
       },
       "profit": {
-        "accounting_basis": "unstated",
-        "ifrs17_applied": "unstated",
-        "evidence": "別冊 has no 会計方針 section (EBS 財務会計ベース column shows 価格変動準備金·危険準備金等 — consistent with jgaap, unconfirmed)",
-        "source_doc": "NOT_ACQUIRED: the 2026-10-20 round collected the regulatory ESR layer only (denominator / numerator breakdown); the J-GAAP profit tables of this booklet are not extracted",
+        "accounting_basis": "jgaap",
+        "ifrs17_applied": false,
+        "evidence": "Statement of income (PDF p.66) and basic profit table (PDF p.75) of the Mitsui Sumitomo Primary Life 2026 disclosure booklet, in JPY million.",
+        "source_doc": "Mitsui Sumitomo Primary Life disclosure booklet 2026, statement of income (PDF p.66) and basic profit table (PDF p.75)",
         "unit": "JPY_million",
-        "items": {},
+        "items": {
+          "pl_ordinary_revenue": {
+            "cur": 2250031,
+            "prev": 1649413
+          },
+          "pl_premium_income": {
+            "cur": 1592368,
+            "prev": 1405875
+          },
+          "pl_interest_dividend_income": {
+            "cur": 137268,
+            "prev": 118417
+          },
+          "pl_ordinary_expenses": {
+            "cur": 2199918,
+            "prev": 1605505
+          },
+          "pl_ordinary_profit": {
+            "cur": 50112,
+            "prev": 43907
+          },
+          "pl_extraordinary_losses": {
+            "cur": 4712,
+            "prev": 11872
+          },
+          "pl_pretax_profit": {
+            "cur": 45399,
+            "prev": 32035
+          },
+          "pl_income_taxes": {
+            "cur": 13094,
+            "prev": 6328
+          },
+          "pl_net_income": {
+            "cur": 32305,
+            "prev": 25707
+          },
+          "pl_core_profit": {
+            "cur": 91652,
+            "prev": 55023
+          },
+          "pl_capital_gains": {
+            "cur": -33546,
+            "prev": -382
+          },
+          "pl_extraordinary_pl": {
+            "cur": -7992,
+            "prev": -10732
+          }
+        },
         "ratios": {},
-        "core": {},
+        "core": {
+          "pl_core_profit": {
+            "cur": 91652,
+            "prev": 55023
+          },
+          "pl_capital_gains": {
+            "cur": -33546,
+            "prev": -382
+          },
+          "pl_extraordinary_pl": {
+            "cur": -7992,
+            "prev": -10732
+          }
+        },
         "adjustments": {},
-        "status": "not_obtained"
+        "status": "extracted"
       },
       "history": {
         "fiscal_years": [
@@ -27013,36 +27707,265 @@
       ],
       "profit_flow": {
         "sector": "life",
-        "rows": [],
+        "rows": [
+          {
+            "id": "pl_premium_income",
+            "label_ja": "保険料等収入",
+            "sign": "=",
+            "cur": 1592368,
+            "prev": 1405875,
+            "derived": false
+          },
+          {
+            "id": "pl_core_profit",
+            "label_ja": "基礎利益",
+            "sign": "=",
+            "cur": 91652,
+            "prev": 55023,
+            "derived": false
+          },
+          {
+            "id": "pl_capital_gains",
+            "label_ja": "キャピタル損益",
+            "sign": "+",
+            "cur": -33546,
+            "prev": -382,
+            "derived": false
+          },
+          {
+            "id": "pl_extraordinary_pl",
+            "label_ja": "臨時損益",
+            "sign": "±",
+            "cur": -7992,
+            "prev": -10732,
+            "derived": false
+          },
+          {
+            "id": "pl_ordinary_profit",
+            "label_ja": "経常利益",
+            "sign": "=",
+            "cur": 50112,
+            "prev": 43907,
+            "derived": false
+          },
+          {
+            "id": "pl_income_taxes",
+            "label_ja": "法人税等合計",
+            "sign": "-",
+            "cur": 13094,
+            "prev": 6328,
+            "derived": false
+          },
+          {
+            "id": "pl_net_income",
+            "label_ja": "当期純利益",
+            "sign": "=",
+            "cur": 32305,
+            "prev": 25707,
+            "derived": false
+          }
+        ],
         "missing": [
-          "pl_premium_income",
           "pl_interest_margin",
           "pl_mortality_margin",
           "pl_expense_margin",
-          "pl_core_profit",
-          "pl_capital_gains",
-          "pl_extraordinary_pl",
-          "pl_ordinary_profit",
           "pl_extraordinary_net",
-          "pl_policyholder_dividend_provision",
-          "pl_income_taxes",
-          "pl_net_income"
+          "pl_policyholder_dividend_provision"
         ],
         "checks": {
           "underwriting_ok": null,
-          "ordinary_ok": null,
-          "net_ok": null
+          "ordinary_ok": true,
+          "net_ok": false
         }
       },
       "by_line": null,
       "core_history": null,
       "bs": {
-        "status": "not_obtained",
-        "scope": null,
-        "source_doc": null,
-        "tree": [],
-        "checks": {},
-        "notes": []
+        "status": "extracted",
+        "as_of": "2026-03-31",
+        "unit": "JPY_million",
+        "unit_disclosed": "JPY_million",
+        "scope": "solo",
+        "source_doc": "Mitsui Sumitomo Primary Life disclosure booklet 2026, balance sheet (貸借対照表), PDF p.61",
+        "doc_type": "Mitsui Sumitomo Primary Life disclosure booklet 2026, balance sheet (貸借対照表), PDF p.61",
+        "pages": {
+          "assets": 61,
+          "liabilities": 61,
+          "net_assets": 61
+        },
+        "tree": [
+          {
+            "id": "bs_assets_total",
+            "label_ja": "資産合計",
+            "depth": 0,
+            "sign": "=",
+            "cur": 8139010,
+            "prev": 7479488,
+            "parent": null,
+            "derived": false
+          },
+          {
+            "id": "bs_cash",
+            "label_ja": "現金及び預貯金",
+            "depth": 1,
+            "sign": "+",
+            "cur": 145966,
+            "prev": 460237,
+            "parent": "bs_assets_total",
+            "derived": false
+          },
+          {
+            "id": "bs_securities",
+            "label_ja": "有価証券",
+            "depth": 1,
+            "sign": "+",
+            "cur": 4563095,
+            "prev": 3878260,
+            "parent": "bs_assets_total",
+            "derived": false
+          },
+          {
+            "id": "bs_loans",
+            "label_ja": "貸付金",
+            "depth": 1,
+            "sign": "+",
+            "cur": 107322,
+            "prev": 206979,
+            "parent": "bs_assets_total",
+            "derived": false
+          },
+          {
+            "id": "bs_tangible",
+            "label_ja": "有形固定資産",
+            "depth": 1,
+            "sign": "+",
+            "cur": 1357,
+            "prev": 1124,
+            "parent": "bs_assets_total",
+            "derived": false
+          },
+          {
+            "id": "bs_other_assets",
+            "label_ja": "その他資産",
+            "depth": 1,
+            "sign": "+",
+            "cur": 3321270,
+            "prev": 2932888,
+            "parent": "bs_assets_total",
+            "derived": true
+          },
+          {
+            "id": "bs_liabilities_total",
+            "label_ja": "負債合計",
+            "depth": 0,
+            "sign": "=",
+            "cur": 7887473,
+            "prev": 7262984,
+            "parent": null,
+            "derived": false
+          },
+          {
+            "id": "bs_policy_reserves_total",
+            "label_ja": "保険契約準備金",
+            "depth": 1,
+            "sign": "+",
+            "cur": 7620365,
+            "prev": 7020500,
+            "parent": "bs_liabilities_total",
+            "derived": false
+          },
+          {
+            "id": "bs_outstanding_claims",
+            "label_ja": "支払備金",
+            "depth": 2,
+            "sign": "+",
+            "cur": 30578,
+            "prev": 30024,
+            "parent": "bs_policy_reserves_total",
+            "derived": false
+          },
+          {
+            "id": "bs_policy_reserves",
+            "label_ja": "責任準備金",
+            "depth": 2,
+            "sign": "+",
+            "cur": 7589786,
+            "prev": 6990476,
+            "parent": "bs_policy_reserves_total",
+            "derived": false
+          },
+          {
+            "id": "bs_other_liabilities",
+            "label_ja": "その他負債",
+            "depth": 1,
+            "sign": "+",
+            "cur": 267108,
+            "prev": 242484,
+            "parent": "bs_liabilities_total",
+            "derived": true
+          },
+          {
+            "id": "bs_net_assets_total",
+            "label_ja": "純資産合計",
+            "depth": 0,
+            "sign": "=",
+            "cur": 251536,
+            "prev": 216504,
+            "parent": null,
+            "derived": false
+          },
+          {
+            "id": "bs_capital_and_surplus",
+            "label_ja": "資本金・資本剰余金",
+            "depth": 1,
+            "sign": "+",
+            "cur": 65795,
+            "prev": 65795,
+            "parent": "bs_net_assets_total",
+            "derived": false
+          },
+          {
+            "id": "bs_retained_earnings",
+            "label_ja": "利益剰余金",
+            "depth": 1,
+            "sign": "+",
+            "cur": 231255,
+            "prev": 211653,
+            "parent": "bs_net_assets_total",
+            "derived": false
+          },
+          {
+            "id": "bs_valuation_diff",
+            "label_ja": "その他有価証券評価差額金",
+            "depth": 1,
+            "sign": "+",
+            "cur": -24586,
+            "prev": -39566,
+            "parent": "bs_net_assets_total",
+            "derived": false
+          },
+          {
+            "id": "bs_other_equity",
+            "label_ja": "その他(純資産)",
+            "depth": 1,
+            "sign": "+",
+            "cur": -20928,
+            "prev": -21378,
+            "parent": "bs_net_assets_total",
+            "derived": true
+          }
+        ],
+        "checks": {
+          "assets_eq_liab_plus_equity": true,
+          "policy_reserves_sum_ok": true,
+          "no_negative_residual": true
+        },
+        "notes": [
+          "Column order is prior year first on both sides of the two-column table: 2024年度末 (as of 2025-03-31) then 2025年度末 (as of 2026-03-31); cur is the 2025年度末 column.",
+          "No 契約者配当準備金 and no 社債 line are printed, so those rows are omitted.",
+          "Retained earnings rise by 19,602, which equals the current-year net income 32,305 less the dividend 12,703 in the statement of changes in net assets (PDF p.68).",
+          "金銭の信託 (2,951,028 in 2025年度末) is printed as its own asset line and is included in the derived other-assets row."
+        ]
       },
       "esr_source": {
         "source_url": "https://www.ms-primary.com/company/disclosure/pdf/2026/2026_corporate_supplement.pdf",
@@ -27344,16 +28267,86 @@
         }
       },
       "profit": {
-        "accounting_basis": "unstated",
-        "ifrs17_applied": "unstated",
-        "evidence": "別冊 has no 会計方針 section (EBS 財務会計ベース column shows 価格変動準備金·危険準備金等 — consistent with jgaap, unconfirmed)",
-        "source_doc": "NOT_ACQUIRED: the 2026-10-20 round collected the regulatory ESR layer only (denominator / numerator breakdown); the J-GAAP profit tables of this booklet are not extracted",
+        "accounting_basis": "jgaap",
+        "ifrs17_applied": false,
+        "evidence": "Statement of income (PDF pp.128-129) and basic profit table (PDF p.140) of the Sompo Himawari Life 2026 disclosure booklet, in JPY million.",
+        "source_doc": "Sompo Himawari Life disclosure booklet 2026, statement of income (PDF pp.128-129) and basic profit table (PDF p.140)",
         "unit": "JPY_million",
-        "items": {},
+        "items": {
+          "pl_ordinary_revenue": {
+            "cur": 551900,
+            "prev": 520221
+          },
+          "pl_premium_income": {
+            "cur": 461968,
+            "prev": 437310
+          },
+          "pl_interest_dividend_income": {
+            "cur": 64779,
+            "prev": 61098
+          },
+          "pl_ordinary_expenses": {
+            "cur": 524015,
+            "prev": 487533
+          },
+          "pl_ordinary_profit": {
+            "cur": 27885,
+            "prev": 32688
+          },
+          "pl_extraordinary_gains": {
+            "cur": null,
+            "prev": 0
+          },
+          "pl_extraordinary_losses": {
+            "cur": 1019,
+            "prev": 1439
+          },
+          "pl_policyholder_dividend_provision": {
+            "cur": 3026,
+            "prev": 3275
+          },
+          "pl_pretax_profit": {
+            "cur": 23839,
+            "prev": 27973
+          },
+          "pl_income_taxes": {
+            "cur": 6376,
+            "prev": 7176
+          },
+          "pl_net_income": {
+            "cur": 17463,
+            "prev": 20797
+          },
+          "pl_core_profit": {
+            "cur": 51670,
+            "prev": 28626
+          },
+          "pl_capital_gains": {
+            "cur": -23386,
+            "prev": 5003
+          },
+          "pl_extraordinary_pl": {
+            "cur": -398,
+            "prev": -942
+          }
+        },
         "ratios": {},
-        "core": {},
+        "core": {
+          "pl_core_profit": {
+            "cur": 51670,
+            "prev": 28626
+          },
+          "pl_capital_gains": {
+            "cur": -23386,
+            "prev": 5003
+          },
+          "pl_extraordinary_pl": {
+            "cur": -398,
+            "prev": -942
+          }
+        },
         "adjustments": {},
-        "status": "not_obtained"
+        "status": "extracted"
       },
       "history": {
         "fiscal_years": [
@@ -27718,36 +28711,288 @@
       ],
       "profit_flow": {
         "sector": "life",
-        "rows": [],
+        "rows": [
+          {
+            "id": "pl_premium_income",
+            "label_ja": "保険料等収入",
+            "sign": "=",
+            "cur": 461968,
+            "prev": 437310,
+            "derived": false
+          },
+          {
+            "id": "pl_core_profit",
+            "label_ja": "基礎利益",
+            "sign": "=",
+            "cur": 51670,
+            "prev": 28626,
+            "derived": false
+          },
+          {
+            "id": "pl_capital_gains",
+            "label_ja": "キャピタル損益",
+            "sign": "+",
+            "cur": -23386,
+            "prev": 5003,
+            "derived": false
+          },
+          {
+            "id": "pl_extraordinary_pl",
+            "label_ja": "臨時損益",
+            "sign": "±",
+            "cur": -398,
+            "prev": -942,
+            "derived": false
+          },
+          {
+            "id": "pl_ordinary_profit",
+            "label_ja": "経常利益",
+            "sign": "=",
+            "cur": 27885,
+            "prev": 32688,
+            "derived": false
+          },
+          {
+            "id": "pl_extraordinary_net",
+            "label_ja": "特別損益",
+            "sign": "±",
+            "cur": null,
+            "prev": -1439,
+            "derived": true
+          },
+          {
+            "id": "pl_policyholder_dividend_provision",
+            "label_ja": "契約者配当準備金繰入額",
+            "sign": "-",
+            "cur": 3026,
+            "prev": 3275,
+            "derived": false
+          },
+          {
+            "id": "pl_income_taxes",
+            "label_ja": "法人税等合計",
+            "sign": "-",
+            "cur": 6376,
+            "prev": 7176,
+            "derived": false
+          },
+          {
+            "id": "pl_net_income",
+            "label_ja": "当期純利益",
+            "sign": "=",
+            "cur": 17463,
+            "prev": 20797,
+            "derived": false
+          }
+        ],
         "missing": [
-          "pl_premium_income",
           "pl_interest_margin",
           "pl_mortality_margin",
-          "pl_expense_margin",
-          "pl_core_profit",
-          "pl_capital_gains",
-          "pl_extraordinary_pl",
-          "pl_ordinary_profit",
-          "pl_extraordinary_net",
-          "pl_policyholder_dividend_provision",
-          "pl_income_taxes",
-          "pl_net_income"
+          "pl_expense_margin"
         ],
         "checks": {
           "underwriting_ok": null,
-          "ordinary_ok": null,
-          "net_ok": null
+          "ordinary_ok": true,
+          "net_ok": false
         }
       },
       "by_line": null,
       "core_history": null,
       "bs": {
-        "status": "not_obtained",
-        "scope": null,
-        "source_doc": null,
-        "tree": [],
-        "checks": {},
-        "notes": []
+        "status": "extracted",
+        "as_of": "2026-03-31",
+        "unit": "JPY_million",
+        "unit_disclosed": "JPY_million",
+        "scope": "solo",
+        "source_doc": "Sompo Himawari Life disclosure booklet 2026, balance sheet (貸借対照表), PDF pp.115-116",
+        "doc_type": "Sompo Himawari Life disclosure booklet 2026, balance sheet (貸借対照表), PDF pp.115-116",
+        "pages": {
+          "assets": 115,
+          "liabilities": 116,
+          "net_assets": 116
+        },
+        "tree": [
+          {
+            "id": "bs_assets_total",
+            "label_ja": "資産合計",
+            "depth": 0,
+            "sign": "=",
+            "cur": 4020548,
+            "prev": 4014542,
+            "parent": null,
+            "derived": false
+          },
+          {
+            "id": "bs_cash",
+            "label_ja": "現金及び預貯金",
+            "depth": 1,
+            "sign": "+",
+            "cur": 72877,
+            "prev": 53370,
+            "parent": "bs_assets_total",
+            "derived": false
+          },
+          {
+            "id": "bs_securities",
+            "label_ja": "有価証券",
+            "depth": 1,
+            "sign": "+",
+            "cur": 3769709,
+            "prev": 3823620,
+            "parent": "bs_assets_total",
+            "derived": false
+          },
+          {
+            "id": "bs_loans",
+            "label_ja": "貸付金",
+            "depth": 1,
+            "sign": "+",
+            "cur": 44227,
+            "prev": 43866,
+            "parent": "bs_assets_total",
+            "derived": false
+          },
+          {
+            "id": "bs_tangible",
+            "label_ja": "有形固定資産",
+            "depth": 1,
+            "sign": "+",
+            "cur": 2910,
+            "prev": 3097,
+            "parent": "bs_assets_total",
+            "derived": false
+          },
+          {
+            "id": "bs_other_assets",
+            "label_ja": "その他資産",
+            "depth": 1,
+            "sign": "+",
+            "cur": 130825,
+            "prev": 90589,
+            "parent": "bs_assets_total",
+            "derived": true
+          },
+          {
+            "id": "bs_liabilities_total",
+            "label_ja": "負債合計",
+            "depth": 0,
+            "sign": "=",
+            "cur": 3869116,
+            "prev": 3868120,
+            "parent": null,
+            "derived": false
+          },
+          {
+            "id": "bs_policy_reserves_total",
+            "label_ja": "保険契約準備金",
+            "depth": 1,
+            "sign": "+",
+            "cur": 3815549,
+            "prev": 3687144,
+            "parent": "bs_liabilities_total",
+            "derived": false
+          },
+          {
+            "id": "bs_outstanding_claims",
+            "label_ja": "支払備金",
+            "depth": 2,
+            "sign": "+",
+            "cur": 37041,
+            "prev": 39298,
+            "parent": "bs_policy_reserves_total",
+            "derived": false
+          },
+          {
+            "id": "bs_policy_reserves",
+            "label_ja": "責任準備金",
+            "depth": 2,
+            "sign": "+",
+            "cur": 3774199,
+            "prev": 3643446,
+            "parent": "bs_policy_reserves_total",
+            "derived": false
+          },
+          {
+            "id": "bs_policyholder_dividend_reserve",
+            "label_ja": "契約者配当準備金",
+            "depth": 2,
+            "sign": "+",
+            "cur": 4308,
+            "prev": 4398,
+            "parent": "bs_policy_reserves_total",
+            "derived": false
+          },
+          {
+            "id": "bs_other_liabilities",
+            "label_ja": "その他負債",
+            "depth": 1,
+            "sign": "+",
+            "cur": 53567,
+            "prev": 180976,
+            "parent": "bs_liabilities_total",
+            "derived": true
+          },
+          {
+            "id": "bs_net_assets_total",
+            "label_ja": "純資産合計",
+            "depth": 0,
+            "sign": "=",
+            "cur": 151431,
+            "prev": 146422,
+            "parent": null,
+            "derived": false
+          },
+          {
+            "id": "bs_capital_and_surplus",
+            "label_ja": "資本金・資本剰余金",
+            "depth": 1,
+            "sign": "+",
+            "cur": 30583,
+            "prev": 30583,
+            "parent": "bs_net_assets_total",
+            "derived": false
+          },
+          {
+            "id": "bs_retained_earnings",
+            "label_ja": "利益剰余金",
+            "depth": 1,
+            "sign": "+",
+            "cur": 106572,
+            "prev": 107609,
+            "parent": "bs_net_assets_total",
+            "derived": false
+          },
+          {
+            "id": "bs_valuation_diff",
+            "label_ja": "その他有価証券評価差額金",
+            "depth": 1,
+            "sign": "+",
+            "cur": 14426,
+            "prev": 8229,
+            "parent": "bs_net_assets_total",
+            "derived": false
+          },
+          {
+            "id": "bs_other_equity",
+            "label_ja": "その他(純資産)",
+            "depth": 1,
+            "sign": "+",
+            "cur": -150,
+            "prev": 1,
+            "parent": "bs_net_assets_total",
+            "derived": true
+          }
+        ],
+        "checks": {
+          "assets_eq_liab_plus_equity": true,
+          "policy_reserves_sum_ok": true,
+          "no_negative_residual": true
+        },
+        "notes": [
+          "Column order is prior year first: 2024年度末 (as of 2025-03-31) then 2025年度末 (as of 2026-03-31); cur is the 2025年度末 column.",
+          "No 社債 line is printed on the liability side, so bs_bonds is omitted.",
+          "Retained earnings fall by 1,037, which equals the current-year net income 17,463 less the dividend 18,500 in the statement of changes in net assets."
+        ]
       },
       "esr_source": {
         "source_url": "https://www.himawari-life.co.jp/-/media/himawari/files/company/ir/disclosure/DivisionPage/solvency_margin.pdf",
@@ -29964,16 +31209,82 @@
         }
       },
       "profit": {
-        "accounting_basis": "unstated",
-        "ifrs17_applied": "unstated",
-        "evidence": "別冊 has no 会計方針 section (EBS 財務会計ベース column shows 価格変動準備金·危険準備金等 — consistent with jgaap, unconfirmed)",
-        "source_doc": "NOT_ACQUIRED: the 2026-10-20 round collected the regulatory ESR layer only (denominator / numerator breakdown); the J-GAAP profit tables of this booklet are not extracted",
+        "accounting_basis": "jgaap",
+        "ifrs17_applied": false,
+        "evidence": "Statement of income (PDF p.12) and basic profit table (PDF p.20) of the Fukoku Shinrai Life FY2025 financial results release, in JPY million.",
+        "source_doc": "Fukoku Shinrai Life FY2025 financial results release (2025年度決算のお知らせ), statement of income (PDF p.12) and basic profit table (PDF p.20)",
         "unit": "JPY_million",
-        "items": {},
+        "items": {
+          "pl_ordinary_revenue": {
+            "cur": 235474,
+            "prev": 311109
+          },
+          "pl_premium_income": {
+            "cur": 205654,
+            "prev": 284954
+          },
+          "pl_interest_dividend_income": {
+            "cur": 28527,
+            "prev": 24725
+          },
+          "pl_ordinary_expenses": {
+            "cur": 229946,
+            "prev": 304202
+          },
+          "pl_ordinary_profit": {
+            "cur": 5527,
+            "prev": 6906
+          },
+          "pl_extraordinary_losses": {
+            "cur": 1915,
+            "prev": 4402
+          },
+          "pl_policyholder_dividend_provision": {
+            "cur": 162,
+            "prev": 194
+          },
+          "pl_pretax_profit": {
+            "cur": 3450,
+            "prev": 2309
+          },
+          "pl_income_taxes": {
+            "cur": 882,
+            "prev": 417
+          },
+          "pl_net_income": {
+            "cur": 2568,
+            "prev": 1892
+          },
+          "pl_core_profit": {
+            "cur": 12271,
+            "prev": 10144
+          },
+          "pl_capital_gains": {
+            "cur": -4825,
+            "prev": -2854
+          },
+          "pl_extraordinary_pl": {
+            "cur": -1918,
+            "prev": -383
+          }
+        },
         "ratios": {},
-        "core": {},
+        "core": {
+          "pl_core_profit": {
+            "cur": 12271,
+            "prev": 10144
+          },
+          "pl_capital_gains": {
+            "cur": -4825,
+            "prev": -2854
+          },
+          "pl_extraordinary_pl": {
+            "cur": -1918,
+            "prev": -383
+          }
+        },
         "adjustments": {},
-        "status": "not_obtained"
+        "status": "extracted"
       },
       "history": {
         "fiscal_years": [
@@ -30330,36 +31641,282 @@
       ],
       "profit_flow": {
         "sector": "life",
-        "rows": [],
+        "rows": [
+          {
+            "id": "pl_premium_income",
+            "label_ja": "保険料等収入",
+            "sign": "=",
+            "cur": 205654,
+            "prev": 284954,
+            "derived": false
+          },
+          {
+            "id": "pl_core_profit",
+            "label_ja": "基礎利益",
+            "sign": "=",
+            "cur": 12271,
+            "prev": 10144,
+            "derived": false
+          },
+          {
+            "id": "pl_capital_gains",
+            "label_ja": "キャピタル損益",
+            "sign": "+",
+            "cur": -4825,
+            "prev": -2854,
+            "derived": false
+          },
+          {
+            "id": "pl_extraordinary_pl",
+            "label_ja": "臨時損益",
+            "sign": "±",
+            "cur": -1918,
+            "prev": -383,
+            "derived": false
+          },
+          {
+            "id": "pl_ordinary_profit",
+            "label_ja": "経常利益",
+            "sign": "=",
+            "cur": 5527,
+            "prev": 6906,
+            "derived": false
+          },
+          {
+            "id": "pl_policyholder_dividend_provision",
+            "label_ja": "契約者配当準備金繰入額",
+            "sign": "-",
+            "cur": 162,
+            "prev": 194,
+            "derived": false
+          },
+          {
+            "id": "pl_income_taxes",
+            "label_ja": "法人税等合計",
+            "sign": "-",
+            "cur": 882,
+            "prev": 417,
+            "derived": false
+          },
+          {
+            "id": "pl_net_income",
+            "label_ja": "当期純利益",
+            "sign": "=",
+            "cur": 2568,
+            "prev": 1892,
+            "derived": false
+          }
+        ],
         "missing": [
-          "pl_premium_income",
           "pl_interest_margin",
           "pl_mortality_margin",
           "pl_expense_margin",
-          "pl_core_profit",
-          "pl_capital_gains",
-          "pl_extraordinary_pl",
-          "pl_ordinary_profit",
-          "pl_extraordinary_net",
-          "pl_policyholder_dividend_provision",
-          "pl_income_taxes",
-          "pl_net_income"
+          "pl_extraordinary_net"
         ],
         "checks": {
           "underwriting_ok": null,
-          "ordinary_ok": null,
-          "net_ok": null
+          "ordinary_ok": true,
+          "net_ok": false
         }
       },
       "by_line": null,
       "core_history": null,
       "bs": {
-        "status": "not_obtained",
-        "scope": null,
-        "source_doc": null,
-        "tree": [],
-        "checks": {},
-        "notes": []
+        "status": "extracted",
+        "as_of": "2026-03-31",
+        "unit": "JPY_million",
+        "unit_disclosed": "JPY_million",
+        "scope": "solo",
+        "source_doc": "Fukoku Shinrai Life FY2025 financial results release (2025年度決算のお知らせ), balance sheet (貸借対照表), PDF p.11",
+        "doc_type": "Fukoku Shinrai Life FY2025 financial results release (2025年度決算のお知らせ), balance sheet (貸借対照表), PDF p.11",
+        "pages": {
+          "assets": 11,
+          "liabilities": 11,
+          "net_assets": 11
+        },
+        "tree": [
+          {
+            "id": "bs_assets_total",
+            "label_ja": "資産合計",
+            "depth": 0,
+            "sign": "=",
+            "cur": 1988533,
+            "prev": 1946534,
+            "parent": null,
+            "derived": false
+          },
+          {
+            "id": "bs_cash",
+            "label_ja": "現金及び預貯金",
+            "depth": 1,
+            "sign": "+",
+            "cur": 56960,
+            "prev": 45102,
+            "parent": "bs_assets_total",
+            "derived": false
+          },
+          {
+            "id": "bs_securities",
+            "label_ja": "有価証券",
+            "depth": 1,
+            "sign": "+",
+            "cur": 1909348,
+            "prev": 1881435,
+            "parent": "bs_assets_total",
+            "derived": false
+          },
+          {
+            "id": "bs_loans",
+            "label_ja": "貸付金",
+            "depth": 1,
+            "sign": "+",
+            "cur": 3193,
+            "prev": 3266,
+            "parent": "bs_assets_total",
+            "derived": false
+          },
+          {
+            "id": "bs_tangible",
+            "label_ja": "有形固定資産",
+            "depth": 1,
+            "sign": "+",
+            "cur": 240,
+            "prev": 256,
+            "parent": "bs_assets_total",
+            "derived": false
+          },
+          {
+            "id": "bs_other_assets",
+            "label_ja": "その他資産",
+            "depth": 1,
+            "sign": "+",
+            "cur": 18792,
+            "prev": 16475,
+            "parent": "bs_assets_total",
+            "derived": true
+          },
+          {
+            "id": "bs_liabilities_total",
+            "label_ja": "負債合計",
+            "depth": 0,
+            "sign": "=",
+            "cur": 1916430,
+            "prev": 1873922,
+            "parent": null,
+            "derived": false
+          },
+          {
+            "id": "bs_policy_reserves_total",
+            "label_ja": "保険契約準備金",
+            "depth": 1,
+            "sign": "+",
+            "cur": 1892785,
+            "prev": 1850631,
+            "parent": "bs_liabilities_total",
+            "derived": false
+          },
+          {
+            "id": "bs_outstanding_claims",
+            "label_ja": "支払備金",
+            "depth": 2,
+            "sign": "+",
+            "cur": 5432,
+            "prev": 5210,
+            "parent": "bs_policy_reserves_total",
+            "derived": false
+          },
+          {
+            "id": "bs_policy_reserves",
+            "label_ja": "責任準備金",
+            "depth": 2,
+            "sign": "+",
+            "cur": 1887063,
+            "prev": 1845128,
+            "parent": "bs_policy_reserves_total",
+            "derived": false
+          },
+          {
+            "id": "bs_policyholder_dividend_reserve",
+            "label_ja": "契約者配当準備金",
+            "depth": 2,
+            "sign": "+",
+            "cur": 290,
+            "prev": 291,
+            "parent": "bs_policy_reserves_total",
+            "derived": false
+          },
+          {
+            "id": "bs_other_liabilities",
+            "label_ja": "その他負債",
+            "depth": 1,
+            "sign": "+",
+            "cur": 23645,
+            "prev": 23291,
+            "parent": "bs_liabilities_total",
+            "derived": true
+          },
+          {
+            "id": "bs_net_assets_total",
+            "label_ja": "純資産合計",
+            "depth": 0,
+            "sign": "=",
+            "cur": 72102,
+            "prev": 72611,
+            "parent": null,
+            "derived": false
+          },
+          {
+            "id": "bs_capital_and_surplus",
+            "label_ja": "資本金・資本剰余金",
+            "depth": 1,
+            "sign": "+",
+            "cur": 60998,
+            "prev": 60998,
+            "parent": "bs_net_assets_total",
+            "derived": false
+          },
+          {
+            "id": "bs_retained_earnings",
+            "label_ja": "利益剰余金",
+            "depth": 1,
+            "sign": "+",
+            "cur": 15639,
+            "prev": 13672,
+            "parent": "bs_net_assets_total",
+            "derived": false
+          },
+          {
+            "id": "bs_valuation_diff",
+            "label_ja": "その他有価証券評価差額金",
+            "depth": 1,
+            "sign": "+",
+            "cur": -4537,
+            "prev": -2060,
+            "parent": "bs_net_assets_total",
+            "derived": false
+          },
+          {
+            "id": "bs_other_equity",
+            "label_ja": "その他(純資産)",
+            "depth": 1,
+            "sign": "+",
+            "cur": 2,
+            "prev": 1,
+            "parent": "bs_net_assets_total",
+            "derived": true
+          }
+        ],
+        "checks": {
+          "assets_eq_liab_plus_equity": true,
+          "policy_reserves_sum_ok": true,
+          "no_negative_residual": true
+        },
+        "notes": [
+          "The PDF has no text layer; every value was read from page images and checked against a separate machine reading of the same pages, the printed identities and the statutory net assets and capital of the economic-value balance sheet layer.",
+          "Column order is prior year first on both sides of the two-column table: 2024年度末 (as of 2025-03-31) then 2025年度末 (as of 2026-03-31); cur is the 2025年度末 column.",
+          "No 社債 line is printed on the liability side, so bs_bonds is omitted.",
+          "Retained earnings rise by 1,967: current-year net income 2,568 less the dividend 600 in the statement of changes in net assets (PDF p.21), within 1 million yen of truncation."
+        ]
       },
       "esr_source": {
         "source_url": "https://www.fukokushinrai.co.jp/company/topics/jr3kfh00000000p7-att/20261030.pdf",
@@ -30674,16 +32231,78 @@
         }
       },
       "profit": {
-        "accounting_basis": "unstated",
-        "ifrs17_applied": "unstated",
-        "evidence": "別冊 has no 会計方針 section (EBS 財務会計ベース column shows 価格変動準備金·危険準備金等 — consistent with jgaap, unconfirmed)",
-        "source_doc": "NOT_ACQUIRED: the 2026-10-20 round collected the regulatory ESR layer only (denominator / numerator breakdown); the J-GAAP profit tables of this booklet are not extracted",
+        "accounting_basis": "jgaap",
+        "ifrs17_applied": false,
+        "evidence": "Statement of income (PDF p.24) and basic profit table (PDF p.26) of the Rakuten Life FY2025 financial results release, in JPY million.",
+        "source_doc": "Rakuten Life FY2025 financial results release (2025年度決算のお知らせ), statement of income (PDF p.24) and basic profit table (PDF p.26)",
         "unit": "JPY_million",
-        "items": {},
+        "items": {
+          "pl_ordinary_revenue": {
+            "cur": 54019,
+            "prev": 52460
+          },
+          "pl_premium_income": {
+            "cur": 52114,
+            "prev": 50849
+          },
+          "pl_interest_dividend_income": {
+            "cur": 1712,
+            "prev": 1494
+          },
+          "pl_ordinary_expenses": {
+            "cur": 57354,
+            "prev": 55813
+          },
+          "pl_ordinary_profit": {
+            "cur": -3334,
+            "prev": -3353
+          },
+          "pl_extraordinary_losses": {
+            "cur": 124,
+            "prev": 4796
+          },
+          "pl_pretax_profit": {
+            "cur": -3459,
+            "prev": -8149
+          },
+          "pl_income_taxes": {
+            "cur": -103,
+            "prev": 280
+          },
+          "pl_net_income": {
+            "cur": -3355,
+            "prev": -8430
+          },
+          "pl_core_profit": {
+            "cur": -2603,
+            "prev": -3943
+          },
+          "pl_capital_gains": {
+            "cur": 14,
+            "prev": -393
+          },
+          "pl_extraordinary_pl": {
+            "cur": -745,
+            "prev": 984
+          }
+        },
         "ratios": {},
-        "core": {},
+        "core": {
+          "pl_core_profit": {
+            "cur": -2603,
+            "prev": -3943
+          },
+          "pl_capital_gains": {
+            "cur": 14,
+            "prev": -393
+          },
+          "pl_extraordinary_pl": {
+            "cur": -745,
+            "prev": 984
+          }
+        },
         "adjustments": {},
-        "status": "not_obtained"
+        "status": "extracted"
       },
       "history": {
         "fiscal_years": [
@@ -31032,36 +32651,263 @@
       ],
       "profit_flow": {
         "sector": "life",
-        "rows": [],
+        "rows": [
+          {
+            "id": "pl_premium_income",
+            "label_ja": "保険料等収入",
+            "sign": "=",
+            "cur": 52114,
+            "prev": 50849,
+            "derived": false
+          },
+          {
+            "id": "pl_core_profit",
+            "label_ja": "基礎利益",
+            "sign": "=",
+            "cur": -2603,
+            "prev": -3943,
+            "derived": false
+          },
+          {
+            "id": "pl_capital_gains",
+            "label_ja": "キャピタル損益",
+            "sign": "+",
+            "cur": 14,
+            "prev": -393,
+            "derived": false
+          },
+          {
+            "id": "pl_extraordinary_pl",
+            "label_ja": "臨時損益",
+            "sign": "±",
+            "cur": -745,
+            "prev": 984,
+            "derived": false
+          },
+          {
+            "id": "pl_ordinary_profit",
+            "label_ja": "経常利益",
+            "sign": "=",
+            "cur": -3334,
+            "prev": -3353,
+            "derived": false
+          },
+          {
+            "id": "pl_income_taxes",
+            "label_ja": "法人税等合計",
+            "sign": "-",
+            "cur": -103,
+            "prev": 280,
+            "derived": false
+          },
+          {
+            "id": "pl_net_income",
+            "label_ja": "当期純利益",
+            "sign": "=",
+            "cur": -3355,
+            "prev": -8430,
+            "derived": false
+          }
+        ],
         "missing": [
-          "pl_premium_income",
           "pl_interest_margin",
           "pl_mortality_margin",
           "pl_expense_margin",
-          "pl_core_profit",
-          "pl_capital_gains",
-          "pl_extraordinary_pl",
-          "pl_ordinary_profit",
           "pl_extraordinary_net",
-          "pl_policyholder_dividend_provision",
-          "pl_income_taxes",
-          "pl_net_income"
+          "pl_policyholder_dividend_provision"
         ],
         "checks": {
           "underwriting_ok": null,
-          "ordinary_ok": null,
-          "net_ok": null
+          "ordinary_ok": true,
+          "net_ok": false
         }
       },
       "by_line": null,
       "core_history": null,
       "bs": {
-        "status": "not_obtained",
-        "scope": null,
-        "source_doc": null,
-        "tree": [],
-        "checks": {},
-        "notes": []
+        "status": "extracted",
+        "as_of": "2026-03-31",
+        "unit": "JPY_million",
+        "unit_disclosed": "JPY_million",
+        "scope": "solo",
+        "source_doc": "Rakuten Life FY2025 financial results release (2025年度決算のお知らせ), balance sheet (貸借対照表), PDF p.14",
+        "doc_type": "Rakuten Life FY2025 financial results release (2025年度決算のお知らせ), balance sheet (貸借対照表), PDF p.14",
+        "pages": {
+          "assets": 14,
+          "liabilities": 14,
+          "net_assets": 14
+        },
+        "tree": [
+          {
+            "id": "bs_assets_total",
+            "label_ja": "資産合計",
+            "depth": 0,
+            "sign": "=",
+            "cur": 89352,
+            "prev": 70607,
+            "parent": null,
+            "derived": false
+          },
+          {
+            "id": "bs_cash",
+            "label_ja": "現金及び預貯金",
+            "depth": 1,
+            "sign": "+",
+            "cur": 2116,
+            "prev": 4472,
+            "parent": "bs_assets_total",
+            "derived": false
+          },
+          {
+            "id": "bs_securities",
+            "label_ja": "有価証券",
+            "depth": 1,
+            "sign": "+",
+            "cur": 44407,
+            "prev": 30575,
+            "parent": "bs_assets_total",
+            "derived": false
+          },
+          {
+            "id": "bs_loans",
+            "label_ja": "貸付金",
+            "depth": 1,
+            "sign": "+",
+            "cur": 934,
+            "prev": 957,
+            "parent": "bs_assets_total",
+            "derived": false
+          },
+          {
+            "id": "bs_tangible",
+            "label_ja": "有形固定資産",
+            "depth": 1,
+            "sign": "+",
+            "cur": 128,
+            "prev": 177,
+            "parent": "bs_assets_total",
+            "derived": false
+          },
+          {
+            "id": "bs_other_assets",
+            "label_ja": "その他資産",
+            "depth": 1,
+            "sign": "+",
+            "cur": 41767,
+            "prev": 34426,
+            "parent": "bs_assets_total",
+            "derived": true
+          },
+          {
+            "id": "bs_liabilities_total",
+            "label_ja": "負債合計",
+            "depth": 0,
+            "sign": "=",
+            "cur": 81688,
+            "prev": 64125,
+            "parent": null,
+            "derived": false
+          },
+          {
+            "id": "bs_policy_reserves_total",
+            "label_ja": "保険契約準備金",
+            "depth": 1,
+            "sign": "+",
+            "cur": 55681,
+            "prev": 47195,
+            "parent": "bs_liabilities_total",
+            "derived": false
+          },
+          {
+            "id": "bs_outstanding_claims",
+            "label_ja": "支払備金",
+            "depth": 2,
+            "sign": "+",
+            "cur": 2564,
+            "prev": 2692,
+            "parent": "bs_policy_reserves_total",
+            "derived": false
+          },
+          {
+            "id": "bs_policy_reserves",
+            "label_ja": "責任準備金",
+            "depth": 2,
+            "sign": "+",
+            "cur": 53116,
+            "prev": 44503,
+            "parent": "bs_policy_reserves_total",
+            "derived": false
+          },
+          {
+            "id": "bs_other_liabilities",
+            "label_ja": "その他負債",
+            "depth": 1,
+            "sign": "+",
+            "cur": 26007,
+            "prev": 16930,
+            "parent": "bs_liabilities_total",
+            "derived": true
+          },
+          {
+            "id": "bs_net_assets_total",
+            "label_ja": "純資産合計",
+            "depth": 0,
+            "sign": "=",
+            "cur": 7663,
+            "prev": 6482,
+            "parent": null,
+            "derived": false
+          },
+          {
+            "id": "bs_capital_and_surplus",
+            "label_ja": "資本金・資本剰余金",
+            "depth": 1,
+            "sign": "+",
+            "cur": 15682,
+            "prev": 10682,
+            "parent": "bs_net_assets_total",
+            "derived": false
+          },
+          {
+            "id": "bs_retained_earnings",
+            "label_ja": "利益剰余金",
+            "depth": 1,
+            "sign": "+",
+            "cur": -6405,
+            "prev": -3049,
+            "parent": "bs_net_assets_total",
+            "derived": false
+          },
+          {
+            "id": "bs_valuation_diff",
+            "label_ja": "その他有価証券評価差額金",
+            "depth": 1,
+            "sign": "+",
+            "cur": -738,
+            "prev": -1144,
+            "parent": "bs_net_assets_total",
+            "derived": false
+          },
+          {
+            "id": "bs_other_equity",
+            "label_ja": "その他(純資産)",
+            "depth": 1,
+            "sign": "+",
+            "cur": -876,
+            "prev": -7,
+            "parent": "bs_net_assets_total",
+            "derived": true
+          }
+        ],
+        "checks": {
+          "assets_eq_liab_plus_equity": true,
+          "policy_reserves_sum_ok": true,
+          "no_negative_residual": true
+        },
+        "notes": [
+          "Column order is prior year first on both sides of the two-column table: 2024年度末 (as of 2025-03-31) then 2025年度末 (as of 2026-03-31); cur is the 2025年度末 column.",
+          "No 契約者配当準備金 line and no 社債 liability line are printed, so those rows are omitted (社債 appears only as a securities sub-item)."
+        ]
       },
       "esr_source": {
         "source_url": "https://www.rakuten-life.co.jp/pdf/about/achievement/disclosure/2026/disclosure_2026_additional.pdf",
@@ -31119,8 +32965,8 @@
         "preliminary": false
       },
       "value_verified": {
-        "state": "verified",
-        "reason": null
+        "state": "exempt",
+        "reason": "2026-12-01 の再確認では発行元サイトにアクセスできず原典を開けなかった(回線を変えた再試行でも同じ)。2026-11-03 の確認では掲載値が原典と一致しており、掲載値と出典URLはその後変えていない。2026-12-31 までの期限付き。"
       },
       "capital": {
         "tier1_eligible": 2179117,
@@ -33014,16 +34860,82 @@
         "calc_method": "standard"
       },
       "profit": {
-        "accounting_basis": "unstated",
-        "ifrs17_applied": "unstated",
-        "evidence": "別冊 has no 会計方針 section (EBS 財務会計ベース column shows 価格変動準備金·危険準備金等 — consistent with jgaap, unconfirmed)",
-        "source_doc": "NOT_ACQUIRED: the 2026-10-20 round collected the regulatory ESR layer only (denominator / numerator breakdown); the J-GAAP profit tables of this booklet are not extracted",
+        "accounting_basis": "jgaap",
+        "ifrs17_applied": false,
+        "evidence": "Non-consolidated statement of income (PDF p.8) and basic profit table (PDF p.17) of the Cardif Life 2026 annual report data section, in JPY million.",
+        "source_doc": "Cardif Life 2026 annual report, data section (データ資料編), non-consolidated statement of income (PDF p.8) and basic profit table (PDF p.17)",
         "unit": "JPY_million",
-        "items": {},
+        "items": {
+          "pl_ordinary_revenue": {
+            "cur": 78094,
+            "prev": 77000
+          },
+          "pl_premium_income": {
+            "cur": 77387,
+            "prev": 76389
+          },
+          "pl_interest_dividend_income": {
+            "cur": 706,
+            "prev": 574
+          },
+          "pl_ordinary_expenses": {
+            "cur": 59328,
+            "prev": 61252
+          },
+          "pl_ordinary_profit": {
+            "cur": 18766,
+            "prev": 15747
+          },
+          "pl_extraordinary_losses": {
+            "cur": 48,
+            "prev": 46
+          },
+          "pl_policyholder_dividend_provision": {
+            "cur": 12473,
+            "prev": 12740
+          },
+          "pl_pretax_profit": {
+            "cur": 6244,
+            "prev": 2960
+          },
+          "pl_income_taxes": {
+            "cur": 2004,
+            "prev": 927
+          },
+          "pl_net_income": {
+            "cur": 4240,
+            "prev": 2033
+          },
+          "pl_core_profit": {
+            "cur": 19862,
+            "prev": 16712
+          },
+          "pl_capital_gains": {
+            "cur": -239,
+            "prev": 0
+          },
+          "pl_extraordinary_pl": {
+            "cur": -856,
+            "prev": -965
+          }
+        },
         "ratios": {},
-        "core": {},
+        "core": {
+          "pl_core_profit": {
+            "cur": 19862,
+            "prev": 16712
+          },
+          "pl_capital_gains": {
+            "cur": -239,
+            "prev": 0
+          },
+          "pl_extraordinary_pl": {
+            "cur": -856,
+            "prev": -965
+          }
+        },
         "adjustments": {},
-        "status": "not_obtained"
+        "status": "extracted"
       },
       "history": {
         "fiscal_years": [
@@ -33348,36 +35260,272 @@
       ],
       "profit_flow": {
         "sector": "life",
-        "rows": [],
+        "rows": [
+          {
+            "id": "pl_premium_income",
+            "label_ja": "保険料等収入",
+            "sign": "=",
+            "cur": 77387,
+            "prev": 76389,
+            "derived": false
+          },
+          {
+            "id": "pl_core_profit",
+            "label_ja": "基礎利益",
+            "sign": "=",
+            "cur": 19862,
+            "prev": 16712,
+            "derived": false
+          },
+          {
+            "id": "pl_capital_gains",
+            "label_ja": "キャピタル損益",
+            "sign": "+",
+            "cur": -239,
+            "prev": 0,
+            "derived": false
+          },
+          {
+            "id": "pl_extraordinary_pl",
+            "label_ja": "臨時損益",
+            "sign": "±",
+            "cur": -856,
+            "prev": -965,
+            "derived": false
+          },
+          {
+            "id": "pl_ordinary_profit",
+            "label_ja": "経常利益",
+            "sign": "=",
+            "cur": 18766,
+            "prev": 15747,
+            "derived": false
+          },
+          {
+            "id": "pl_policyholder_dividend_provision",
+            "label_ja": "契約者配当準備金繰入額",
+            "sign": "-",
+            "cur": 12473,
+            "prev": 12740,
+            "derived": false
+          },
+          {
+            "id": "pl_income_taxes",
+            "label_ja": "法人税等合計",
+            "sign": "-",
+            "cur": 2004,
+            "prev": 927,
+            "derived": false
+          },
+          {
+            "id": "pl_net_income",
+            "label_ja": "当期純利益",
+            "sign": "=",
+            "cur": 4240,
+            "prev": 2033,
+            "derived": false
+          }
+        ],
         "missing": [
-          "pl_premium_income",
           "pl_interest_margin",
           "pl_mortality_margin",
           "pl_expense_margin",
-          "pl_core_profit",
-          "pl_capital_gains",
-          "pl_extraordinary_pl",
-          "pl_ordinary_profit",
-          "pl_extraordinary_net",
-          "pl_policyholder_dividend_provision",
-          "pl_income_taxes",
-          "pl_net_income"
+          "pl_extraordinary_net"
         ],
         "checks": {
           "underwriting_ok": null,
-          "ordinary_ok": null,
-          "net_ok": null
+          "ordinary_ok": true,
+          "net_ok": false
         }
       },
       "by_line": null,
       "core_history": null,
       "bs": {
-        "status": "not_obtained",
-        "scope": null,
-        "source_doc": null,
-        "tree": [],
-        "checks": {},
-        "notes": []
+        "status": "extracted",
+        "as_of": "2026-03-31",
+        "unit": "JPY_million",
+        "unit_disclosed": "JPY_million",
+        "scope": "solo",
+        "source_doc": "Cardif Life 2026 annual report, data section (データ資料編), non-consolidated balance sheet (貸借対照表), PDF p.7",
+        "doc_type": "Cardif Life 2026 annual report, data section (データ資料編), non-consolidated balance sheet (貸借対照表), PDF p.7",
+        "pages": {
+          "assets": 7,
+          "liabilities": 7,
+          "net_assets": 7
+        },
+        "tree": [
+          {
+            "id": "bs_assets_total",
+            "label_ja": "資産合計",
+            "depth": 0,
+            "sign": "=",
+            "cur": 111119,
+            "prev": 106799,
+            "parent": null,
+            "derived": false
+          },
+          {
+            "id": "bs_cash",
+            "label_ja": "現金及び預貯金",
+            "depth": 1,
+            "sign": "+",
+            "cur": 15238,
+            "prev": 14506,
+            "parent": "bs_assets_total",
+            "derived": false
+          },
+          {
+            "id": "bs_securities",
+            "label_ja": "有価証券",
+            "depth": 1,
+            "sign": "+",
+            "cur": 75992,
+            "prev": 72297,
+            "parent": "bs_assets_total",
+            "derived": false
+          },
+          {
+            "id": "bs_tangible",
+            "label_ja": "有形固定資産",
+            "depth": 1,
+            "sign": "+",
+            "cur": 31,
+            "prev": 41,
+            "parent": "bs_assets_total",
+            "derived": false
+          },
+          {
+            "id": "bs_other_assets",
+            "label_ja": "その他資産",
+            "depth": 1,
+            "sign": "+",
+            "cur": 19858,
+            "prev": 19955,
+            "parent": "bs_assets_total",
+            "derived": true
+          },
+          {
+            "id": "bs_liabilities_total",
+            "label_ja": "負債合計",
+            "depth": 0,
+            "sign": "=",
+            "cur": 59295,
+            "prev": 57047,
+            "parent": null,
+            "derived": false
+          },
+          {
+            "id": "bs_policy_reserves_total",
+            "label_ja": "保険契約準備金",
+            "depth": 1,
+            "sign": "+",
+            "cur": 54929,
+            "prev": 54314,
+            "parent": "bs_liabilities_total",
+            "derived": false
+          },
+          {
+            "id": "bs_outstanding_claims",
+            "label_ja": "支払備金",
+            "depth": 2,
+            "sign": "+",
+            "cur": 14631,
+            "prev": 14578,
+            "parent": "bs_policy_reserves_total",
+            "derived": false
+          },
+          {
+            "id": "bs_policy_reserves",
+            "label_ja": "責任準備金",
+            "depth": 2,
+            "sign": "+",
+            "cur": 26348,
+            "prev": 25321,
+            "parent": "bs_policy_reserves_total",
+            "derived": false
+          },
+          {
+            "id": "bs_policyholder_dividend_reserve",
+            "label_ja": "契約者配当準備金",
+            "depth": 2,
+            "sign": "+",
+            "cur": 13950,
+            "prev": 14414,
+            "parent": "bs_policy_reserves_total",
+            "derived": false
+          },
+          {
+            "id": "bs_other_liabilities",
+            "label_ja": "その他負債",
+            "depth": 1,
+            "sign": "+",
+            "cur": 4366,
+            "prev": 2733,
+            "parent": "bs_liabilities_total",
+            "derived": true
+          },
+          {
+            "id": "bs_net_assets_total",
+            "label_ja": "純資産合計",
+            "depth": 0,
+            "sign": "=",
+            "cur": 51824,
+            "prev": 49752,
+            "parent": null,
+            "derived": false
+          },
+          {
+            "id": "bs_capital_and_surplus",
+            "label_ja": "資本金・資本剰余金",
+            "depth": 1,
+            "sign": "+",
+            "cur": 48500,
+            "prev": 48500,
+            "parent": "bs_net_assets_total",
+            "derived": false
+          },
+          {
+            "id": "bs_retained_earnings",
+            "label_ja": "利益剰余金",
+            "depth": 1,
+            "sign": "+",
+            "cur": 5994,
+            "prev": 2908,
+            "parent": "bs_net_assets_total",
+            "derived": false
+          },
+          {
+            "id": "bs_valuation_diff",
+            "label_ja": "その他有価証券評価差額金",
+            "depth": 1,
+            "sign": "+",
+            "cur": -2670,
+            "prev": -1655,
+            "parent": "bs_net_assets_total",
+            "derived": false
+          },
+          {
+            "id": "bs_other_equity",
+            "label_ja": "その他(純資産)",
+            "depth": 1,
+            "sign": "+",
+            "cur": 0,
+            "prev": -1,
+            "parent": "bs_net_assets_total",
+            "derived": true
+          }
+        ],
+        "checks": {
+          "assets_eq_liab_plus_equity": true,
+          "policy_reserves_sum_ok": true,
+          "no_negative_residual": true
+        },
+        "notes": [
+          "Column order is prior year first on both sides of the two-column table: 2024年度末 (as of 2025-03-31) then 2025年度末 (as of 2026-03-31); cur is the 2025年度末 column.",
+          "No 貸付金 line and no 社債 liability line are printed, so those rows are omitted (社債 appears only as a securities sub-item).",
+          "The data section also contains consolidated statements (from PDF p.36); only the non-consolidated statements are used.",
+          "Retained earnings rise by 3,086: current-year net income 4,240 less the dividend 1,153 in the statement of changes in net assets (PDF p.9), within 1 million yen of truncation."
+        ]
       },
       "esr_source": {
         "source_url": "https://life.cardif.co.jp/wp-content/uploads/sites/36/2026/10/AV_FY2025_ESR_final.pdf",
@@ -33662,16 +35810,82 @@
         "discount_rates_jpy": {}
       },
       "profit": {
-        "accounting_basis": "unstated",
-        "ifrs17_applied": "unstated",
-        "evidence": "別冊 has no 会計方針 section (EBS 財務会計ベース column shows 価格変動準備金·危険準備金等 — consistent with jgaap, unconfirmed)",
-        "source_doc": "NOT_ACQUIRED: the 2026-10-20 round collected the regulatory ESR layer only (denominator / numerator breakdown); the J-GAAP profit tables of this booklet are not extracted",
+        "accounting_basis": "jgaap",
+        "ifrs17_applied": false,
+        "evidence": "Statement of income (PDF p.17) and basic profit table (PDF p.19) of the SBI Life FY2025 financial results release, in JPY million.",
+        "source_doc": "SBI Life FY2025 financial results release (2025年度決算について), statement of income (PDF p.17) and basic profit table (PDF p.19)",
         "unit": "JPY_million",
-        "items": {},
+        "items": {
+          "pl_ordinary_revenue": {
+            "cur": 57705,
+            "prev": 44383
+          },
+          "pl_premium_income": {
+            "cur": 50260,
+            "prev": 41080
+          },
+          "pl_interest_dividend_income": {
+            "cur": 2485,
+            "prev": 2444
+          },
+          "pl_ordinary_expenses": {
+            "cur": 47796,
+            "prev": 36390
+          },
+          "pl_ordinary_profit": {
+            "cur": 9909,
+            "prev": 7993
+          },
+          "pl_extraordinary_losses": {
+            "cur": 0,
+            "prev": 96
+          },
+          "pl_policyholder_dividend_provision": {
+            "cur": 8811,
+            "prev": 7235
+          },
+          "pl_pretax_profit": {
+            "cur": 1098,
+            "prev": 661
+          },
+          "pl_income_taxes": {
+            "cur": 471,
+            "prev": 127
+          },
+          "pl_net_income": {
+            "cur": 627,
+            "prev": 533
+          },
+          "pl_core_profit": {
+            "cur": 9537,
+            "prev": 7078
+          },
+          "pl_capital_gains": {
+            "cur": -438,
+            "prev": -363
+          },
+          "pl_extraordinary_pl": {
+            "cur": 810,
+            "prev": 1278
+          }
+        },
         "ratios": {},
-        "core": {},
+        "core": {
+          "pl_core_profit": {
+            "cur": 9537,
+            "prev": 7078
+          },
+          "pl_capital_gains": {
+            "cur": -438,
+            "prev": -363
+          },
+          "pl_extraordinary_pl": {
+            "cur": 810,
+            "prev": 1278
+          }
+        },
         "adjustments": {},
-        "status": "not_obtained"
+        "status": "extracted"
       },
       "history": {
         "fiscal_years": [
@@ -34020,36 +36234,281 @@
       ],
       "profit_flow": {
         "sector": "life",
-        "rows": [],
+        "rows": [
+          {
+            "id": "pl_premium_income",
+            "label_ja": "保険料等収入",
+            "sign": "=",
+            "cur": 50260,
+            "prev": 41080,
+            "derived": false
+          },
+          {
+            "id": "pl_core_profit",
+            "label_ja": "基礎利益",
+            "sign": "=",
+            "cur": 9537,
+            "prev": 7078,
+            "derived": false
+          },
+          {
+            "id": "pl_capital_gains",
+            "label_ja": "キャピタル損益",
+            "sign": "+",
+            "cur": -438,
+            "prev": -363,
+            "derived": false
+          },
+          {
+            "id": "pl_extraordinary_pl",
+            "label_ja": "臨時損益",
+            "sign": "±",
+            "cur": 810,
+            "prev": 1278,
+            "derived": false
+          },
+          {
+            "id": "pl_ordinary_profit",
+            "label_ja": "経常利益",
+            "sign": "=",
+            "cur": 9909,
+            "prev": 7993,
+            "derived": false
+          },
+          {
+            "id": "pl_policyholder_dividend_provision",
+            "label_ja": "契約者配当準備金繰入額",
+            "sign": "-",
+            "cur": 8811,
+            "prev": 7235,
+            "derived": false
+          },
+          {
+            "id": "pl_income_taxes",
+            "label_ja": "法人税等合計",
+            "sign": "-",
+            "cur": 471,
+            "prev": 127,
+            "derived": false
+          },
+          {
+            "id": "pl_net_income",
+            "label_ja": "当期純利益",
+            "sign": "=",
+            "cur": 627,
+            "prev": 533,
+            "derived": false
+          }
+        ],
         "missing": [
-          "pl_premium_income",
           "pl_interest_margin",
           "pl_mortality_margin",
           "pl_expense_margin",
-          "pl_core_profit",
-          "pl_capital_gains",
-          "pl_extraordinary_pl",
-          "pl_ordinary_profit",
-          "pl_extraordinary_net",
-          "pl_policyholder_dividend_provision",
-          "pl_income_taxes",
-          "pl_net_income"
+          "pl_extraordinary_net"
         ],
         "checks": {
           "underwriting_ok": null,
-          "ordinary_ok": null,
-          "net_ok": null
+          "ordinary_ok": true,
+          "net_ok": false
         }
       },
       "by_line": null,
       "core_history": null,
       "bs": {
-        "status": "not_obtained",
-        "scope": null,
-        "source_doc": null,
-        "tree": [],
-        "checks": {},
-        "notes": []
+        "status": "extracted",
+        "as_of": "2026-03-31",
+        "unit": "JPY_million",
+        "unit_disclosed": "JPY_million",
+        "scope": "solo",
+        "source_doc": "SBI Life FY2025 financial results release (2025年度決算について), balance sheet (貸借対照表), PDF p.9",
+        "doc_type": "SBI Life FY2025 financial results release (2025年度決算について), balance sheet (貸借対照表), PDF p.9",
+        "pages": {
+          "assets": 9,
+          "liabilities": 9,
+          "net_assets": 9
+        },
+        "tree": [
+          {
+            "id": "bs_assets_total",
+            "label_ja": "資産合計",
+            "depth": 0,
+            "sign": "=",
+            "cur": 147358,
+            "prev": 136390,
+            "parent": null,
+            "derived": false
+          },
+          {
+            "id": "bs_cash",
+            "label_ja": "現金及び預貯金",
+            "depth": 1,
+            "sign": "+",
+            "cur": 8972,
+            "prev": 12242,
+            "parent": "bs_assets_total",
+            "derived": false
+          },
+          {
+            "id": "bs_securities",
+            "label_ja": "有価証券",
+            "depth": 1,
+            "sign": "+",
+            "cur": 123978,
+            "prev": 113593,
+            "parent": "bs_assets_total",
+            "derived": false
+          },
+          {
+            "id": "bs_loans",
+            "label_ja": "貸付金",
+            "depth": 1,
+            "sign": "+",
+            "cur": 149,
+            "prev": 168,
+            "parent": "bs_assets_total",
+            "derived": false
+          },
+          {
+            "id": "bs_tangible",
+            "label_ja": "有形固定資産",
+            "depth": 1,
+            "sign": "+",
+            "cur": 144,
+            "prev": 181,
+            "parent": "bs_assets_total",
+            "derived": false
+          },
+          {
+            "id": "bs_other_assets",
+            "label_ja": "その他資産",
+            "depth": 1,
+            "sign": "+",
+            "cur": 14115,
+            "prev": 10206,
+            "parent": "bs_assets_total",
+            "derived": true
+          },
+          {
+            "id": "bs_liabilities_total",
+            "label_ja": "負債合計",
+            "depth": 0,
+            "sign": "=",
+            "cur": 123432,
+            "prev": 115563,
+            "parent": null,
+            "derived": false
+          },
+          {
+            "id": "bs_policy_reserves_total",
+            "label_ja": "保険契約準備金",
+            "depth": 1,
+            "sign": "+",
+            "cur": 107405,
+            "prev": 100937,
+            "parent": "bs_liabilities_total",
+            "derived": false
+          },
+          {
+            "id": "bs_outstanding_claims",
+            "label_ja": "支払備金",
+            "depth": 2,
+            "sign": "+",
+            "cur": 1949,
+            "prev": 1913,
+            "parent": "bs_policy_reserves_total",
+            "derived": false
+          },
+          {
+            "id": "bs_policy_reserves",
+            "label_ja": "責任準備金",
+            "depth": 2,
+            "sign": "+",
+            "cur": 96121,
+            "prev": 91383,
+            "parent": "bs_policy_reserves_total",
+            "derived": false
+          },
+          {
+            "id": "bs_policyholder_dividend_reserve",
+            "label_ja": "契約者配当準備金",
+            "depth": 2,
+            "sign": "+",
+            "cur": 9333,
+            "prev": 7639,
+            "parent": "bs_policy_reserves_total",
+            "derived": false
+          },
+          {
+            "id": "bs_other_liabilities",
+            "label_ja": "その他負債",
+            "depth": 1,
+            "sign": "+",
+            "cur": 16027,
+            "prev": 14626,
+            "parent": "bs_liabilities_total",
+            "derived": true
+          },
+          {
+            "id": "bs_net_assets_total",
+            "label_ja": "純資産合計",
+            "depth": 0,
+            "sign": "=",
+            "cur": 23926,
+            "prev": 20827,
+            "parent": null,
+            "derived": false
+          },
+          {
+            "id": "bs_capital_and_surplus",
+            "label_ja": "資本金・資本剰余金",
+            "depth": 1,
+            "sign": "+",
+            "cur": 22964,
+            "prev": 22964,
+            "parent": "bs_net_assets_total",
+            "derived": false
+          },
+          {
+            "id": "bs_retained_earnings",
+            "label_ja": "利益剰余金",
+            "depth": 1,
+            "sign": "+",
+            "cur": 1528,
+            "prev": 1197,
+            "parent": "bs_net_assets_total",
+            "derived": false
+          },
+          {
+            "id": "bs_valuation_diff",
+            "label_ja": "その他有価証券評価差額金",
+            "depth": 1,
+            "sign": "+",
+            "cur": -566,
+            "prev": -3334,
+            "parent": "bs_net_assets_total",
+            "derived": false
+          },
+          {
+            "id": "bs_other_equity",
+            "label_ja": "その他(純資産)",
+            "depth": 1,
+            "sign": "+",
+            "cur": 0,
+            "prev": 0,
+            "parent": "bs_net_assets_total",
+            "derived": true
+          }
+        ],
+        "checks": {
+          "assets_eq_liab_plus_equity": true,
+          "policy_reserves_sum_ok": true,
+          "no_negative_residual": true
+        },
+        "notes": [
+          "Column order is prior year first on both sides of the two-column table: 2024年度末 then 2025年度末; cur is the 2025年度末 column.",
+          "No 社債 liability line is printed (社債 appears only as a securities sub-item), so bs_bonds is omitted.",
+          "Retained earnings rise by 331: current-year net income 627 less the dividend 296 in the statement of changes in net assets (PDF p.20)."
+        ]
       },
       "esr_source": {
         "source_url": "https://www.sbilife.co.jp/corporate/pdf/disc/2025esr.pdf",
@@ -34369,16 +36828,86 @@
         "discount_rates_jpy": {}
       },
       "profit": {
-        "accounting_basis": "unstated",
-        "ifrs17_applied": "unstated",
-        "evidence": "別冊 has no 会計方針 section (EBS 財務会計ベース column shows 価格変動準備金·危険準備金等 — consistent with jgaap, unconfirmed)",
-        "source_doc": "NOT_ACQUIRED: the 2026-10-20 round collected the regulatory ESR layer only (denominator / numerator breakdown); the J-GAAP profit tables of this booklet are not extracted",
+        "accounting_basis": "jgaap",
+        "ifrs17_applied": false,
+        "evidence": "Non-consolidated statement of income (PDF p.24) and basic profit table (PDF p.41) of the Japan Post Insurance 2026 disclosure materials, in JPY million.",
+        "source_doc": "Japan Post Insurance disclosure materials 2026, performance data section (業績データ), non-consolidated statement of income (PDF p.24) and basic profit table (PDF p.41)",
         "unit": "JPY_million",
-        "items": {},
+        "items": {
+          "pl_ordinary_revenue": {
+            "cur": 5625505,
+            "prev": 6164489
+          },
+          "pl_premium_income": {
+            "cur": 2188660,
+            "prev": 3154875
+          },
+          "pl_interest_dividend_income": {
+            "cur": 855640,
+            "prev": 864561
+          },
+          "pl_ordinary_expenses": {
+            "cur": 5352258,
+            "prev": 5993508
+          },
+          "pl_ordinary_profit": {
+            "cur": 273247,
+            "prev": 170981
+          },
+          "pl_extraordinary_gains": {
+            "cur": 110707,
+            "prev": 43884
+          },
+          "pl_extraordinary_losses": {
+            "cur": 2876,
+            "prev": 240
+          },
+          "pl_policyholder_dividend_provision": {
+            "cur": 143579,
+            "prev": 96990
+          },
+          "pl_pretax_profit": {
+            "cur": 237499,
+            "prev": 117634
+          },
+          "pl_income_taxes": {
+            "cur": 67301,
+            "prev": -6458
+          },
+          "pl_net_income": {
+            "cur": 170197,
+            "prev": 124093
+          },
+          "pl_core_profit": {
+            "cur": 418938,
+            "prev": 242166
+          },
+          "pl_capital_gains": {
+            "cur": -123199,
+            "prev": 2674
+          },
+          "pl_extraordinary_pl": {
+            "cur": -22492,
+            "prev": -73859
+          }
+        },
         "ratios": {},
-        "core": {},
+        "core": {
+          "pl_core_profit": {
+            "cur": 418938,
+            "prev": 242166
+          },
+          "pl_capital_gains": {
+            "cur": -123199,
+            "prev": 2674
+          },
+          "pl_extraordinary_pl": {
+            "cur": -22492,
+            "prev": -73859
+          }
+        },
         "adjustments": {},
-        "status": "not_obtained"
+        "status": "extracted"
       },
       "history": {
         "fiscal_years": [
@@ -34781,36 +37310,300 @@
       ],
       "profit_flow": {
         "sector": "life",
-        "rows": [],
+        "rows": [
+          {
+            "id": "pl_premium_income",
+            "label_ja": "保険料等収入",
+            "sign": "=",
+            "cur": 2188660,
+            "prev": 3154875,
+            "derived": false
+          },
+          {
+            "id": "pl_core_profit",
+            "label_ja": "基礎利益",
+            "sign": "=",
+            "cur": 418938,
+            "prev": 242166,
+            "derived": false
+          },
+          {
+            "id": "pl_capital_gains",
+            "label_ja": "キャピタル損益",
+            "sign": "+",
+            "cur": -123199,
+            "prev": 2674,
+            "derived": false
+          },
+          {
+            "id": "pl_extraordinary_pl",
+            "label_ja": "臨時損益",
+            "sign": "±",
+            "cur": -22492,
+            "prev": -73859,
+            "derived": false
+          },
+          {
+            "id": "pl_ordinary_profit",
+            "label_ja": "経常利益",
+            "sign": "=",
+            "cur": 273247,
+            "prev": 170981,
+            "derived": false
+          },
+          {
+            "id": "pl_extraordinary_net",
+            "label_ja": "特別損益",
+            "sign": "±",
+            "cur": 107831,
+            "prev": 43644,
+            "derived": true
+          },
+          {
+            "id": "pl_policyholder_dividend_provision",
+            "label_ja": "契約者配当準備金繰入額",
+            "sign": "-",
+            "cur": 143579,
+            "prev": 96990,
+            "derived": false
+          },
+          {
+            "id": "pl_income_taxes",
+            "label_ja": "法人税等合計",
+            "sign": "-",
+            "cur": 67301,
+            "prev": -6458,
+            "derived": false
+          },
+          {
+            "id": "pl_net_income",
+            "label_ja": "当期純利益",
+            "sign": "=",
+            "cur": 170197,
+            "prev": 124093,
+            "derived": false
+          }
+        ],
         "missing": [
-          "pl_premium_income",
           "pl_interest_margin",
           "pl_mortality_margin",
-          "pl_expense_margin",
-          "pl_core_profit",
-          "pl_capital_gains",
-          "pl_extraordinary_pl",
-          "pl_ordinary_profit",
-          "pl_extraordinary_net",
-          "pl_policyholder_dividend_provision",
-          "pl_income_taxes",
-          "pl_net_income"
+          "pl_expense_margin"
         ],
         "checks": {
           "underwriting_ok": null,
-          "ordinary_ok": null,
-          "net_ok": null
+          "ordinary_ok": true,
+          "net_ok": true
         }
       },
       "by_line": null,
       "core_history": null,
       "bs": {
-        "status": "not_obtained",
-        "scope": null,
-        "source_doc": null,
-        "tree": [],
-        "checks": {},
-        "notes": []
+        "status": "extracted",
+        "as_of": "2026-03-31",
+        "unit": "JPY_million",
+        "unit_disclosed": "JPY_million",
+        "scope": "solo",
+        "source_doc": "Japan Post Insurance disclosure materials 2026, performance data section (業績データ), non-consolidated balance sheet (貸借対照表), PDF pp.22-23",
+        "doc_type": "Japan Post Insurance disclosure materials 2026, performance data section (業績データ), non-consolidated balance sheet (貸借対照表), PDF pp.22-23",
+        "pages": {
+          "assets": 22,
+          "liabilities": 23,
+          "net_assets": 23
+        },
+        "tree": [
+          {
+            "id": "bs_assets_total",
+            "label_ja": "資産合計",
+            "depth": 0,
+            "sign": "=",
+            "cur": 58450779,
+            "prev": 59555517,
+            "parent": null,
+            "derived": false
+          },
+          {
+            "id": "bs_cash",
+            "label_ja": "現金及び預貯金",
+            "depth": 1,
+            "sign": "+",
+            "cur": 1749746,
+            "prev": 1970343,
+            "parent": "bs_assets_total",
+            "derived": false
+          },
+          {
+            "id": "bs_securities",
+            "label_ja": "有価証券",
+            "depth": 1,
+            "sign": "+",
+            "cur": 44930781,
+            "prev": 46528662,
+            "parent": "bs_assets_total",
+            "derived": false
+          },
+          {
+            "id": "bs_loans",
+            "label_ja": "貸付金",
+            "depth": 1,
+            "sign": "+",
+            "cur": 2134764,
+            "prev": 2530051,
+            "parent": "bs_assets_total",
+            "derived": false
+          },
+          {
+            "id": "bs_tangible",
+            "label_ja": "有形固定資産",
+            "depth": 1,
+            "sign": "+",
+            "cur": 134944,
+            "prev": 140266,
+            "parent": "bs_assets_total",
+            "derived": false
+          },
+          {
+            "id": "bs_other_assets",
+            "label_ja": "その他資産",
+            "depth": 1,
+            "sign": "+",
+            "cur": 9500544,
+            "prev": 8386195,
+            "parent": "bs_assets_total",
+            "derived": true
+          },
+          {
+            "id": "bs_liabilities_total",
+            "label_ja": "負債合計",
+            "depth": 0,
+            "sign": "=",
+            "cur": 54307320,
+            "prev": 56313029,
+            "parent": null,
+            "derived": false
+          },
+          {
+            "id": "bs_policy_reserves_total",
+            "label_ja": "保険契約準備金",
+            "depth": 1,
+            "sign": "+",
+            "cur": 48102350,
+            "prev": 50165652,
+            "parent": "bs_liabilities_total",
+            "derived": false
+          },
+          {
+            "id": "bs_outstanding_claims",
+            "label_ja": "支払備金",
+            "depth": 2,
+            "sign": "+",
+            "cur": 319831,
+            "prev": 314993,
+            "parent": "bs_policy_reserves_total",
+            "derived": false
+          },
+          {
+            "id": "bs_policy_reserves",
+            "label_ja": "責任準備金",
+            "depth": 2,
+            "sign": "+",
+            "cur": 46653326,
+            "prev": 48765531,
+            "parent": "bs_policy_reserves_total",
+            "derived": false
+          },
+          {
+            "id": "bs_policyholder_dividend_reserve",
+            "label_ja": "契約者配当準備金",
+            "depth": 2,
+            "sign": "+",
+            "cur": 1129192,
+            "prev": 1085126,
+            "parent": "bs_policy_reserves_total",
+            "derived": false
+          },
+          {
+            "id": "bs_bonds",
+            "label_ja": "社債",
+            "depth": 1,
+            "sign": "+",
+            "cur": 500000,
+            "prev": 500000,
+            "parent": "bs_liabilities_total",
+            "derived": false
+          },
+          {
+            "id": "bs_other_liabilities",
+            "label_ja": "その他負債",
+            "depth": 1,
+            "sign": "+",
+            "cur": 5704970,
+            "prev": 5647377,
+            "parent": "bs_liabilities_total",
+            "derived": true
+          },
+          {
+            "id": "bs_net_assets_total",
+            "label_ja": "純資産合計",
+            "depth": 0,
+            "sign": "=",
+            "cur": 4143459,
+            "prev": 3242487,
+            "parent": null,
+            "derived": false
+          },
+          {
+            "id": "bs_capital_and_surplus",
+            "label_ja": "資本金・資本剰余金",
+            "depth": 1,
+            "sign": "+",
+            "cur": 905044,
+            "prev": 905044,
+            "parent": "bs_net_assets_total",
+            "derived": false
+          },
+          {
+            "id": "bs_retained_earnings",
+            "label_ja": "利益剰余金",
+            "depth": 1,
+            "sign": "+",
+            "cur": 898501,
+            "prev": 806270,
+            "parent": "bs_net_assets_total",
+            "derived": false
+          },
+          {
+            "id": "bs_valuation_diff",
+            "label_ja": "その他有価証券評価差額金",
+            "depth": 1,
+            "sign": "+",
+            "cur": 2448471,
+            "prev": 1551688,
+            "parent": "bs_net_assets_total",
+            "derived": false
+          },
+          {
+            "id": "bs_other_equity",
+            "label_ja": "その他(純資産)",
+            "depth": 1,
+            "sign": "+",
+            "cur": -108557,
+            "prev": -20515,
+            "parent": "bs_net_assets_total",
+            "derived": true
+          }
+        ],
+        "checks": {
+          "assets_eq_liab_plus_equity": true,
+          "policy_reserves_sum_ok": true,
+          "no_negative_residual": true
+        },
+        "notes": [
+          "Column order is prior year first: 2024年度末 (as of 2025-03-31) then 2025年度末 (as of 2026-03-31); cur is the 2025年度末 column.",
+          "bs_bonds is the liability-side 社債 (500,000 in both years), not the 社債 line inside 有価証券.",
+          "Treasury stock (自己株式, △45,903 in 2025年度末) is included in the derived other net assets row.",
+          "The materials also contain consolidated statements (from PDF p.94); only the non-consolidated statements are used.",
+          "Retained earnings rise by 92,231, which equals the current-year net income 170,197 less the dividend 42,977 and the treasury-stock cancellation 34,989 in the statement of changes in net assets (PDF p.26), within 1 million yen of truncation."
+        ]
       },
       "esr_source": {
         "source_url": "https://www.jp-life.japanpost.jp/ir/disclosure/assets/pdf/2026/disc26_ability_situation.pdf",
@@ -36226,16 +39019,82 @@
         }
       },
       "profit": {
-        "accounting_basis": "unstated",
-        "ifrs17_applied": "unstated",
-        "evidence": "別冊 has no 会計方針 section (EBS 財務会計ベース column shows 価格変動準備金·危険準備金等 — consistent with jgaap, unconfirmed)",
-        "source_doc": "NOT_ACQUIRED: the 2026-10-20 round collected the regulatory ESR layer only (denominator / numerator breakdown); the J-GAAP profit tables of this booklet are not extracted",
+        "accounting_basis": "jgaap",
+        "ifrs17_applied": false,
+        "evidence": "Non-consolidated statement of income (PDF p.43) and basic profit table (PDF p.59) of the Prudential Life Japan 2026 disclosure booklet, in JPY million.",
+        "source_doc": "Prudential Life Japan disclosure booklet 2026 (プルデンシャル生命の現状2026), non-consolidated statement of income (PDF p.43) and basic profit table (PDF p.59)",
         "unit": "JPY_million",
-        "items": {},
+        "items": {
+          "pl_ordinary_revenue": {
+            "cur": 1760359,
+            "prev": 1688848
+          },
+          "pl_premium_income": {
+            "cur": 1454940,
+            "prev": 1557239
+          },
+          "pl_interest_dividend_income": {
+            "cur": 111407,
+            "prev": 107502
+          },
+          "pl_ordinary_expenses": {
+            "cur": 1714681,
+            "prev": 1606539
+          },
+          "pl_ordinary_profit": {
+            "cur": 45678,
+            "prev": 82308
+          },
+          "pl_extraordinary_gains": {
+            "cur": 0,
+            "prev": 0
+          },
+          "pl_extraordinary_losses": {
+            "cur": 6407,
+            "prev": 3303
+          },
+          "pl_pretax_profit": {
+            "cur": 39270,
+            "prev": 79005
+          },
+          "pl_income_taxes": {
+            "cur": 10977,
+            "prev": 20023
+          },
+          "pl_net_income": {
+            "cur": 28293,
+            "prev": 58981
+          },
+          "pl_core_profit": {
+            "cur": 40268,
+            "prev": 46095
+          },
+          "pl_capital_gains": {
+            "cur": 6292,
+            "prev": -4724
+          },
+          "pl_extraordinary_pl": {
+            "cur": -882,
+            "prev": 40938
+          }
+        },
         "ratios": {},
-        "core": {},
+        "core": {
+          "pl_core_profit": {
+            "cur": 40268,
+            "prev": 46095
+          },
+          "pl_capital_gains": {
+            "cur": 6292,
+            "prev": -4724
+          },
+          "pl_extraordinary_pl": {
+            "cur": -882,
+            "prev": 40938
+          }
+        },
         "adjustments": {},
-        "status": "not_obtained"
+        "status": "extracted"
       },
       "history": {
         "fiscal_years": [
@@ -36616,36 +39475,282 @@
       ],
       "profit_flow": {
         "sector": "life",
-        "rows": [],
+        "rows": [
+          {
+            "id": "pl_premium_income",
+            "label_ja": "保険料等収入",
+            "sign": "=",
+            "cur": 1454940,
+            "prev": 1557239,
+            "derived": false
+          },
+          {
+            "id": "pl_core_profit",
+            "label_ja": "基礎利益",
+            "sign": "=",
+            "cur": 40268,
+            "prev": 46095,
+            "derived": false
+          },
+          {
+            "id": "pl_capital_gains",
+            "label_ja": "キャピタル損益",
+            "sign": "+",
+            "cur": 6292,
+            "prev": -4724,
+            "derived": false
+          },
+          {
+            "id": "pl_extraordinary_pl",
+            "label_ja": "臨時損益",
+            "sign": "±",
+            "cur": -882,
+            "prev": 40938,
+            "derived": false
+          },
+          {
+            "id": "pl_ordinary_profit",
+            "label_ja": "経常利益",
+            "sign": "=",
+            "cur": 45678,
+            "prev": 82308,
+            "derived": false
+          },
+          {
+            "id": "pl_extraordinary_net",
+            "label_ja": "特別損益",
+            "sign": "±",
+            "cur": -6407,
+            "prev": -3303,
+            "derived": true
+          },
+          {
+            "id": "pl_income_taxes",
+            "label_ja": "法人税等合計",
+            "sign": "-",
+            "cur": 10977,
+            "prev": 20023,
+            "derived": false
+          },
+          {
+            "id": "pl_net_income",
+            "label_ja": "当期純利益",
+            "sign": "=",
+            "cur": 28293,
+            "prev": 58981,
+            "derived": false
+          }
+        ],
         "missing": [
-          "pl_premium_income",
           "pl_interest_margin",
           "pl_mortality_margin",
           "pl_expense_margin",
-          "pl_core_profit",
-          "pl_capital_gains",
-          "pl_extraordinary_pl",
-          "pl_ordinary_profit",
-          "pl_extraordinary_net",
-          "pl_policyholder_dividend_provision",
-          "pl_income_taxes",
-          "pl_net_income"
+          "pl_policyholder_dividend_provision"
         ],
         "checks": {
           "underwriting_ok": null,
-          "ordinary_ok": null,
-          "net_ok": null
+          "ordinary_ok": true,
+          "net_ok": true
         }
       },
       "by_line": null,
       "core_history": null,
       "bs": {
-        "status": "not_obtained",
-        "scope": null,
-        "source_doc": null,
-        "tree": [],
-        "checks": {},
-        "notes": []
+        "status": "extracted",
+        "as_of": "2026-03-31",
+        "unit": "JPY_million",
+        "unit_disclosed": "JPY_million",
+        "scope": "solo",
+        "source_doc": "Prudential Life Japan disclosure booklet 2026 (プルデンシャル生命の現状2026), non-consolidated balance sheet (貸借対照表), PDF pp.41-42",
+        "doc_type": "Prudential Life Japan disclosure booklet 2026 (プルデンシャル生命の現状2026), non-consolidated balance sheet (貸借対照表), PDF pp.41-42",
+        "pages": {
+          "assets": 41,
+          "liabilities": 42,
+          "net_assets": 42
+        },
+        "tree": [
+          {
+            "id": "bs_assets_total",
+            "label_ja": "資産合計",
+            "depth": 0,
+            "sign": "=",
+            "cur": 6656016,
+            "prev": 6402932,
+            "parent": null,
+            "derived": false
+          },
+          {
+            "id": "bs_cash",
+            "label_ja": "現金及び預貯金",
+            "depth": 1,
+            "sign": "+",
+            "cur": 94908,
+            "prev": 120109,
+            "parent": "bs_assets_total",
+            "derived": false
+          },
+          {
+            "id": "bs_securities",
+            "label_ja": "有価証券",
+            "depth": 1,
+            "sign": "+",
+            "cur": 5690380,
+            "prev": 5458951,
+            "parent": "bs_assets_total",
+            "derived": false
+          },
+          {
+            "id": "bs_loans",
+            "label_ja": "貸付金",
+            "depth": 1,
+            "sign": "+",
+            "cur": 619296,
+            "prev": 578081,
+            "parent": "bs_assets_total",
+            "derived": false
+          },
+          {
+            "id": "bs_tangible",
+            "label_ja": "有形固定資産",
+            "depth": 1,
+            "sign": "+",
+            "cur": 6313,
+            "prev": 5527,
+            "parent": "bs_assets_total",
+            "derived": false
+          },
+          {
+            "id": "bs_other_assets",
+            "label_ja": "その他資産",
+            "depth": 1,
+            "sign": "+",
+            "cur": 245119,
+            "prev": 240264,
+            "parent": "bs_assets_total",
+            "derived": true
+          },
+          {
+            "id": "bs_liabilities_total",
+            "label_ja": "負債合計",
+            "depth": 0,
+            "sign": "=",
+            "cur": 6412749,
+            "prev": 6142222,
+            "parent": null,
+            "derived": false
+          },
+          {
+            "id": "bs_policy_reserves_total",
+            "label_ja": "保険契約準備金",
+            "depth": 1,
+            "sign": "+",
+            "cur": 5933197,
+            "prev": 5712219,
+            "parent": "bs_liabilities_total",
+            "derived": false
+          },
+          {
+            "id": "bs_outstanding_claims",
+            "label_ja": "支払備金",
+            "depth": 2,
+            "sign": "+",
+            "cur": 19906,
+            "prev": 22328,
+            "parent": "bs_policy_reserves_total",
+            "derived": false
+          },
+          {
+            "id": "bs_policy_reserves",
+            "label_ja": "責任準備金",
+            "depth": 2,
+            "sign": "+",
+            "cur": 5913048,
+            "prev": 5689623,
+            "parent": "bs_policy_reserves_total",
+            "derived": false
+          },
+          {
+            "id": "bs_policyholder_dividend_reserve",
+            "label_ja": "契約者配当準備金",
+            "depth": 2,
+            "sign": "+",
+            "cur": 243,
+            "prev": 268,
+            "parent": "bs_policy_reserves_total",
+            "derived": false
+          },
+          {
+            "id": "bs_other_liabilities",
+            "label_ja": "その他負債",
+            "depth": 1,
+            "sign": "+",
+            "cur": 479552,
+            "prev": 430003,
+            "parent": "bs_liabilities_total",
+            "derived": true
+          },
+          {
+            "id": "bs_net_assets_total",
+            "label_ja": "純資産合計",
+            "depth": 0,
+            "sign": "=",
+            "cur": 243267,
+            "prev": 260709,
+            "parent": null,
+            "derived": false
+          },
+          {
+            "id": "bs_capital_and_surplus",
+            "label_ja": "資本金・資本剰余金",
+            "depth": 1,
+            "sign": "+",
+            "cur": 49439,
+            "prev": 49439,
+            "parent": "bs_net_assets_total",
+            "derived": false
+          },
+          {
+            "id": "bs_retained_earnings",
+            "label_ja": "利益剰余金",
+            "depth": 1,
+            "sign": "+",
+            "cur": 166346,
+            "prev": 185153,
+            "parent": "bs_net_assets_total",
+            "derived": false
+          },
+          {
+            "id": "bs_valuation_diff",
+            "label_ja": "その他有価証券評価差額金",
+            "depth": 1,
+            "sign": "+",
+            "cur": 43052,
+            "prev": 33784,
+            "parent": "bs_net_assets_total",
+            "derived": false
+          },
+          {
+            "id": "bs_other_equity",
+            "label_ja": "その他(純資産)",
+            "depth": 1,
+            "sign": "+",
+            "cur": -15570,
+            "prev": -7667,
+            "parent": "bs_net_assets_total",
+            "derived": true
+          }
+        ],
+        "checks": {
+          "assets_eq_liab_plus_equity": true,
+          "policy_reserves_sum_ok": true,
+          "no_negative_residual": true
+        },
+        "notes": [
+          "Column order is prior year first: 2024年度末 then 2025年度末; cur is the 2025年度末 column.",
+          "No 社債 liability line is printed (社債 appears only as a securities sub-item), so bs_bonds is omitted.",
+          "Retained earnings fall by 18,807, which equals the current-year net income 28,293 less the dividend 47,100 in the statement of changes in net assets (PDF p.52).",
+          "The booklet also contains consolidated statements later on; only the non-consolidated statements are used."
+        ]
       },
       "esr_source": {
         "source_url": "https://www.prudential.co.jp/company/achievement/pdf/pru20262.pdf",
@@ -36702,8 +39807,8 @@
         "preliminary": false
       },
       "value_verified": {
-        "state": "verified",
-        "reason": null
+        "state": "exempt",
+        "reason": "2026-12-01 の再確認では発行元サイトにアクセスできず原典を開けなかった(回線を変えた再試行でも同じ)。2026-11-03 の確認では掲載値が原典と一致しており、掲載値と出典URLはその後変えていない。2026-12-31 までの期限付き。"
       },
       "capital": {
         "tier1_eligible": 4783431,
@@ -41429,81 +44534,260 @@
       "sector": "nonlife",
       "scope": "solo",
       "as_of": "2026-03-31",
-      "esr_status": "not_yet",
+      "esr_status": "posted",
       "esr_placeholder": null,
       "source_url": "https://www.sompo-direct.co.jp/company/outline/insgenjo2026.pdf",
       "doc_type": "ディスクロージャー誌(SOMPOダイレクトの現状2026, 全冊)",
       "doc_date": null,
       "headline": {
-        "eligible_capital": null,
-        "required_capital": null,
-        "esr_pct": null,
-        "preliminary": null
+        "eligible_capital": 23231,
+        "required_capital": 14566,
+        "esr_pct": 159.4,
+        "preliminary": false
       },
-      "capital": {},
+      "capital": {
+        "tier1_eligible": 21046,
+        "tier1_basic": 31960,
+        "tier1_instr_unrestricted": 40260,
+        "tier1_non_instrument": -8299,
+        "tier1_ni_retained_earnings": -57315,
+        "tier1_ni_capital_surplus": 48692,
+        "tier1_ni_aoci": -674,
+        "tier1_ni_ev_adjustment": 997,
+        "tier1_adjustments": 10914,
+        "tier1_adj_intangibles": 9606,
+        "tier1_adj_dta": 1307,
+        "tier2_eligible": 2184,
+        "tier2_basic": 2184,
+        "tier2_non_instrument": 2184,
+        "tier2_ni_basket": 2184,
+        "eligible_capital_total": 23231
+      },
       "risk": {
         "rc_life": null,
-        "rc_nonlife": null,
-        "rc_catastrophe": null,
-        "rc_market": null,
-        "rc_credit": null,
-        "rc_operational": null,
-        "diversification_effect": null,
-        "rc_pre_tax": null,
+        "rc_nonlife": 10272,
+        "rc_catastrophe": 4508,
+        "rc_market": 568,
+        "rc_credit": 404,
+        "rc_operational": 2045,
+        "diversification_effect": 3231,
+        "rc_pre_tax": 14566,
         "tax_effect": null,
-        "rc_post_tax": null
+        "rc_post_tax": 14566
       },
       "market_sub": {
-        "rc_mkt_interest": null,
-        "rc_mkt_spread": null,
-        "rc_mkt_equity": null,
-        "rc_mkt_property": null,
+        "rc_mkt_interest": 76,
+        "rc_mkt_spread": 21,
+        "rc_mkt_equity": 494,
+        "rc_mkt_property": 24,
         "rc_mkt_fx": null,
-        "rc_mkt_concentration": null
+        "rc_mkt_concentration": 148
       },
-      "sensitivity": [],
+      "sensitivity": [
+        {
+          "id": "sens_equity_property_down10_esr_pct",
+          "label_ja": "株式・不動産10%下落",
+          "esr_pct": 154.6,
+          "delta_pp": -4.8
+        }
+      ],
       "sensitivity_levels": {
-        "status": "not_in_source",
+        "status": "disclosed",
         "scope": "solo",
-        "pages": [],
-        "reason": "ESR not yet published",
+        "pages": [
+          12
+        ],
+        "layout": "delta_printed",
+        "delta_source": "printed_base_diffs",
         "scenarios": {
-          "jpy_rate_up50": "not_in_source",
-          "jpy_rate_down50": "not_in_source",
-          "usd_rate_up50": "not_in_source",
-          "usd_rate_down50": "not_in_source",
-          "jpy_ufr_down50": "not_in_source",
-          "equity_property_down10": "not_in_source",
-          "fx_yen_up10": "not_in_source"
+          "jpy_rate_up50": "omitted_below_1pp",
+          "jpy_rate_down50": "omitted_below_1pp",
+          "usd_rate_up50": "omitted_below_1pp",
+          "usd_rate_down50": "omitted_below_1pp",
+          "jpy_ufr_down50": "omitted_below_1pp",
+          "equity_property_down10": "disclosed",
+          "fx_yen_up10": "omitted_below_1pp"
         },
-        "rows": {},
+        "rows": {
+          "esr_pct": [159.4, null, null, null, null, null, null, null, null, null, null, 154.6, -4.8, null, null],
+          "eligible_capital": [23231, null, null, null, null, null, null, null, null, null, null, 22504, -727, null, null],
+          "ebs_total_assets": [109766, null, null, null, null, null, null, null, null, null, null, 109242, -524, null, null],
+          "il_total_ex_moce": [71181, null, null, null, null, null, null, null, null, null, null, null, null, null, null],
+          "ebs_moce": [795, null, null, null, null, null, null, null, null, null, null, null, null, null, null],
+          "ebs_non_insurance_liabilities": [5829, null, null, null, null, null, null, null, null, null, null, null, null, null, null],
+          "ebs_net_assets": [31960, null, null, null, null, null, null, null, null, null, null, 31436, -524, null, null],
+          "required_capital": [14566, null, null, null, null, null, null, null, null, null, null, 14550, -16, null, null],
+          "rc_market": [568, null, null, null, null, null, null, null, null, null, null, 521, -47, null, null]
+        },
         "rows_absent": [
-          "esr_pct",
-          "eligible_capital",
-          "ebs_total_assets",
-          "il_total_ex_moce",
-          "ebs_moce",
-          "ebs_non_insurance_liabilities",
-          "ebs_net_assets",
-          "required_capital",
-          "rc_life",
-          "rc_market"
-        ]
+          "rc_life"
+        ],
+        "status_notes": [
+          {
+            "scenarios": [
+              "jpy_rate_up50",
+              "jpy_rate_down50",
+              "usd_rate_up50",
+              "usd_rate_down50",
+              "jpy_ufr_down50",
+              "fx_yen_up10"
+            ],
+            "status": "omitted_below_1pp",
+            "threshold": "1pp",
+            "evidence_ja": "（注記）シナリオ「円金利50ベーシス・ポイント上昇」「円金利50ベーシス・ポイント下降」「米ドル金利50ベーシス・ポイント上昇」「米ドル金利50ベーシス・ポイント下降」「円金利UFR50ベーシス・ポイント下降」「為替10％円高」につきましては、ソルベンシー・マージン比率の差の絶対値が1％未満であるため、記載を省略しています。"
+          }
+        ],
+        "extraction_note": "the table prints only 1 shock (column ro = equity/property -10%); the issuer omits the other six (|ratio change| < 1pp); signed differences vs the base column; levels = base + delta",
+        "base_tie": {
+          "differs_from_ebs": {}
+        }
       },
       "capital_limits": {
         "derived": true,
-        "status": "not_in_source",
-        "reason": "ESR not yet published",
+        "status": "ok",
+        "reason": null,
         "mutual": false,
-        "denominator": null,
-        "row_states": {},
-        "limits": {},
-        "flags": [],
-        "pages": []
+        "denominator": {
+          "item": "required_capital",
+          "value": 14566,
+          "article": "45(1)",
+          "derived": false
+        },
+        "row_states": {"tier1_instr_restricted": "printed_dash", "tier2_instr_t1_excess": "printed_dash", "tier2_instruments": "printed_dash", "tier2_instr_paid": "printed_dash", "tier2_instr_unpaid": "printed_dash", "tier2_cap_deduction": "printed_dash", "tier2_adjustments": "printed_dash", "tier2_ni_basket": "printed_value"},
+        "limits": {
+          "tier1_restricted": {"derived": true, "rule_id": "tier1_restricted", "article": "38(3)(4)(5)", "printed_restricted_post_limit": 0, "printed_excess": 0, "numerator_pre_limit": 0, "cap_low_amount": 1456.6, "cap_high_amount": 2184.9, "utilization_pct": null, "utilization_pct_min": null, "utilization_pct_max": null, "status": "not_applicable_no_instrument", "reason": "restricted amount and excess rows are printed as dashes", "caveat_ids": ["derived", "restricted_row_is_post_limit", "dash_is_not_zero", "dash_is_not_no_hybrid"]},
+          "tier2_total": {"derived": true, "rule_id": "tier2_total", "article": "41(1)(2)i", "cap_amount": 7283.0, "numerator_E_minus_F": 2184, "printed_cap_deduction_G": 0, "printed_tier2_eligible_D": 2184, "utilization_pct": 30.0, "identity_gap": 0, "instruments_amount": 0, "instruments_pct_of_cap": null, "status": "ok", "reason": null, "caveat_ids": ["derived", "tier2_numerator_is_all_tier2", "rounding"]},
+          "tier2_unpaid": {"derived": true, "rule_id": "tier2_unpaid", "article": "42(5)", "printed_unpaid_post_limit": 0, "cap_amount": 0, "pct_of_cap": null, "status": "not_applicable_not_mutual", "reason": "the limit is 0 unless the company is a mutual company", "caveat_ids": ["derived", "post_limit_only"]},
+          "tier2_basket": {"derived": true, "rule_id": "tier2_basket", "article": "43 iii", "printed_basket_post_cap": 2184, "cap_amount": 2184.9, "pct_of_cap": 100.0, "at_cap": true, "status": "ok_post_cap_only", "reason": null, "caveat_ids": ["derived", "basket_post_cap", "rounding"]}
+        },
+        "flags": [
+          "tier2_basket_at_cap"
+        ],
+        "pages": [
+          2,
+          3
+        ]
       },
-      "aggregation": null,
-      "axes": {},
-      "items": {},
+      "aggregation": {
+        "top_sqrt": 12520.9,
+        "simple_sum": 15752,
+        "reproduced": true,
+        "checks_pass": 48,
+        "checks_total": 52,
+        "deviations": [
+          {
+            "id": "C34_reg_reserve_bridge",
+            "lhs": 4175,
+            "rhs": 1986,
+            "note": "does not apply: reg. reserve equity 4,175 = reserves in liabilities 4,160 + price-fluctuation 15; the 2,189 other-reserves row is a different item"
+          },
+          {
+            "id": "G04_tax_branch1",
+            "lhs": null,
+            "rhs": 3262.8,
+            "note": "K off branch 1 → branch 2 (DTA/profit) binds or different t | tax effect is a dash (0): DTA/profit branch of the tax formula; the 28% x 0.8 branch-1 recompute is not comparable"
+          },
+          {
+            "id": "G09_post_tax_chain",
+            "lhs": 14566,
+            "rhs": 11303.1,
+            "note": "same cause as G04_tax_branch1 (tax effect 0)"
+          },
+          {
+            "id": "G09b_esr_chain",
+            "lhs": 159.4,
+            "rhs": 205.5,
+            "note": "same cause as G04_tax_branch1"
+          }
+        ]
+      },
+      "axes": {
+        "esr_status": "posted",
+        "esr_placeholder_locations": [],
+        "cat_reserve_adequacy_note": "NOT_IN_SAMPLE_DOC (別冊 業績データ has no 責任準備金の内訳 table — main disclosure volume needed)",
+        "air_used": "not_mentioned"
+      },
+      "items": {
+        "eligible_capital": 23231,
+        "required_capital": 14566,
+        "esr_pct": 159.4,
+        "tier1_eligible": 21046,
+        "tier1_basic": 31960,
+        "tier1_instr_unrestricted": 40260,
+        "tier1_non_instrument": -8299,
+        "tier1_ni_retained_earnings": -57315,
+        "tier1_ni_capital_surplus": 48692,
+        "tier1_ni_aoci": -674,
+        "tier1_ni_ev_adjustment": 997,
+        "tier1_adjustments": 10914,
+        "tier1_adj_intangibles": 9606,
+        "tier1_adj_dta": 1307,
+        "tier2_eligible": 2184,
+        "tier2_basic": 2184,
+        "tier2_non_instrument": 2184,
+        "tier2_ni_basket": 2184,
+        "eligible_capital_total": 23231,
+        "rc_nonlife": 10272,
+        "rc_nl_liability": 68,
+        "rc_nl_motor": 9970,
+        "rc_nl_property": 292,
+        "rc_nl_other": 227,
+        "rc_catastrophe": 4508,
+        "rc_cat_natural": 4508,
+        "rc_cat_nat_jp_earthquake": 70,
+        "rc_cat_nat_jp_windflood": 4499,
+        "rc_cat_nat_jp_snow": 276,
+        "rc_market": 568,
+        "rc_mkt_interest": 76,
+        "rc_mkt_spread": 21,
+        "rc_mkt_equity": 494,
+        "rc_mkt_property": 24,
+        "rc_mkt_concentration": 148,
+        "rc_credit": 404,
+        "rc_operational": 2045,
+        "rc_diversification": 3231,
+        "rc_pre_tax": 14566,
+        "rc_post_tax": 14566,
+        "ebs_total_assets": 109766,
+        "ebs_intangibles": 9606,
+        "ebs_reinsurance_recoverables": 389,
+        "ebs_total_liabilities": 77805,
+        "ebs_insurance_liabilities": 71976,
+        "ebs_current_estimate": 71181,
+        "ebs_moce": 795,
+        "ebs_reg_reserve_in_liabilities": 4160,
+        "ebs_non_insurance_liabilities": 5829,
+        "ebs_other_reserves_reclass": 2189,
+        "ebs_price_fluctuation_reserve": 15,
+        "ebs_net_assets": 31960,
+        "ebs_net_assets_statutory": 26787,
+        "ebs_capital_stock": 40260,
+        "ebs_capital_surplus": 48692,
+        "ebs_retained_earnings": -61490,
+        "ebs_regulatory_reserve_equity": 4175,
+        "ebs_aoci": -674,
+        "ebs_ev_adjustment": 997,
+        "il_total_ex_moce": 71181,
+        "il_unexpired": 35421,
+        "il_incurred": 35759,
+        "tier1_ratio_pct": 144.5,
+        "internal_model_applied": "unstated",
+        "usp_applied": "unstated",
+        "internal_discount_rate_applied": "unstated",
+        "mgmt_action_applied": "unstated",
+        "risk_mitigation_reinsurance": true,
+        "transitional_measures": false,
+        "sensitivity_omitted": false,
+        "first_year_no_movement_analysis": false,
+        "calc_method": "standard_implied",
+        "discount_bucket_jpy": "一般バケット",
+        "discount_rates_jpy": {
+          "5y": 1.889,
+          "10y": 2.49,
+          "15y": 3.013,
+          "20y": 3.579
+        }
+      },
       "profit": {
         "accounting_basis": "jgaap",
         "ifrs17_applied": false,
@@ -41624,8 +44908,376 @@
           ]
         }
       },
-      "capital_tree": [],
-      "risk_tree": [],
+      "capital_tree": [
+        {
+          "id": "eligible_capital",
+          "label_ja": "適格資本の額(A)",
+          "depth": 0,
+          "sign": "=",
+          "value": 23231,
+          "is_total": true,
+          "check": {
+            "lhs": 23231,
+            "rhs": 23230,
+            "tol": 2,
+            "ok": true
+          }
+        },
+        {
+          "id": "tier1_eligible",
+          "label_ja": "Tier1適格資本の額",
+          "depth": 1,
+          "sign": "+",
+          "value": 21046,
+          "is_total": true,
+          "check": {
+            "lhs": 21046,
+            "rhs": 21046,
+            "tol": 2,
+            "ok": true
+          }
+        },
+        {
+          "id": "tier1_basic",
+          "label_ja": "Tier1適格資本に係る基礎項目の額",
+          "depth": 2,
+          "sign": "+",
+          "value": 31960,
+          "is_total": true,
+          "check": {
+            "lhs": 31960,
+            "rhs": 31961,
+            "tol": 2,
+            "ok": true
+          }
+        },
+        {
+          "id": "tier1_instr_unrestricted",
+          "label_ja": "算入制限のないTier1資本調達手段の額",
+          "depth": 3,
+          "sign": "+",
+          "value": 40260,
+          "is_total": false
+        },
+        {
+          "id": "tier1_non_instrument",
+          "label_ja": "資本調達手段以外のTier1適格資本の額",
+          "depth": 3,
+          "sign": "+",
+          "value": -8299,
+          "is_total": true,
+          "check": {
+            "lhs": -8299,
+            "rhs": -8300,
+            "tol": 4,
+            "ok": true
+          }
+        },
+        {
+          "id": "tier1_ni_retained_earnings",
+          "label_ja": "剰余金等の額又は利益剰余金等の額",
+          "depth": 4,
+          "sign": "+",
+          "value": -57315,
+          "is_total": false
+        },
+        {
+          "id": "tier1_ni_capital_surplus",
+          "label_ja": "資本剰余金(Tier2適格資本に算入されるものを除く)の額",
+          "depth": 4,
+          "sign": "+",
+          "value": 48692,
+          "is_total": false
+        },
+        {
+          "id": "tier1_ni_aoci",
+          "label_ja": "その他の包括利益累計額又は評価・換算差額等の額",
+          "depth": 4,
+          "sign": "+",
+          "value": -674,
+          "is_total": false
+        },
+        {
+          "id": "tier1_ni_ev_adjustment",
+          "label_ja": "経済価値ベースの調整額",
+          "depth": 4,
+          "sign": "+",
+          "value": 997,
+          "is_total": false
+        },
+        {
+          "id": "tier1_adjustments",
+          "label_ja": "Tier1適格資本に係る調整項目の額",
+          "depth": 2,
+          "sign": "-",
+          "value": 10914,
+          "is_total": true,
+          "check": {
+            "lhs": 10914,
+            "rhs": 10913,
+            "tol": 2,
+            "ok": true
+          }
+        },
+        {
+          "id": "tier1_adj_intangibles",
+          "label_ja": "無形固定資産(繰延税金負債相殺後)の額",
+          "depth": 3,
+          "sign": "+",
+          "value": 9606,
+          "is_total": false
+        },
+        {
+          "id": "tier1_adj_dta",
+          "label_ja": "繰延税金資産の額",
+          "depth": 3,
+          "sign": "+",
+          "value": 1307,
+          "is_total": false
+        },
+        {
+          "id": "tier2_eligible",
+          "label_ja": "Tier2適格資本の額",
+          "depth": 1,
+          "sign": "+",
+          "value": 2184,
+          "is_total": true,
+          "check": {
+            "lhs": 2184,
+            "rhs": 2184,
+            "tol": 1,
+            "ok": true
+          }
+        },
+        {
+          "id": "tier2_basic",
+          "label_ja": "Tier2適格資本に係る基礎項目の額",
+          "depth": 2,
+          "sign": "+",
+          "value": 2184,
+          "is_total": true,
+          "check": {
+            "lhs": 2184,
+            "rhs": 2184,
+            "tol": 1,
+            "ok": true
+          }
+        },
+        {
+          "id": "tier2_non_instrument",
+          "label_ja": "資本調達手段以外のTier2適格資本の額",
+          "depth": 3,
+          "sign": "+",
+          "value": 2184,
+          "is_total": true,
+          "check": {
+            "lhs": 2184,
+            "rhs": 2184,
+            "tol": 1,
+            "ok": true
+          }
+        },
+        {
+          "id": "tier2_ni_basket",
+          "label_ja": "Tier2バスケット(上限適用後)の額",
+          "depth": 4,
+          "sign": "+",
+          "value": 2184,
+          "is_total": false
+        }
+      ],
+      "risk_tree": [
+        {
+          "id": "rc_pre_tax",
+          "label_ja": "所要資本の額(税効果考慮前)",
+          "depth": 0,
+          "sign": "=",
+          "value": 14566,
+          "is_total": true,
+          "check": {
+            "lhs": 14566,
+            "rhs": 14566,
+            "tol": 6,
+            "ok": true
+          }
+        },
+        {
+          "id": "rc_nonlife",
+          "label_ja": "損害保険リスクの額",
+          "depth": 1,
+          "sign": "+",
+          "value": 10272,
+          "is_total": true,
+          "aggregation": "correlated",
+          "check": {
+            "simple_sum": 10557,
+            "disclosed": 10272,
+            "diversification_within": 285
+          }
+        },
+        {
+          "id": "rc_nl_liability",
+          "label_ja": "賠償責任保険類似の商品に係るリスクの額",
+          "depth": 2,
+          "sign": "+",
+          "value": 68,
+          "is_total": false
+        },
+        {
+          "id": "rc_nl_motor",
+          "label_ja": "自動車保険類似の商品に係るリスクの額",
+          "depth": 2,
+          "sign": "+",
+          "value": 9970,
+          "is_total": false
+        },
+        {
+          "id": "rc_nl_property",
+          "label_ja": "財物保険類似の商品に係るリスクの額",
+          "depth": 2,
+          "sign": "+",
+          "value": 292,
+          "is_total": false
+        },
+        {
+          "id": "rc_nl_other",
+          "label_ja": "その他保険に係るリスクの額",
+          "depth": 2,
+          "sign": "+",
+          "value": 227,
+          "is_total": false
+        },
+        {
+          "id": "rc_catastrophe",
+          "label_ja": "巨大災害リスクの額",
+          "depth": 1,
+          "sign": "+",
+          "value": 4508,
+          "is_total": true,
+          "aggregation": "correlated",
+          "check": {
+            "simple_sum": 4508,
+            "disclosed": 4508,
+            "diversification_within": 0
+          }
+        },
+        {
+          "id": "rc_cat_natural",
+          "label_ja": "巨大自然災害リスクの額",
+          "depth": 2,
+          "sign": "+",
+          "value": 4508,
+          "is_total": true,
+          "aggregation": "correlated",
+          "check": {
+            "simple_sum": 4845,
+            "disclosed": 4508,
+            "diversification_within": 337
+          }
+        },
+        {
+          "id": "rc_cat_nat_jp_earthquake",
+          "label_ja": "日本における地震に係るリスクの額",
+          "depth": 3,
+          "sign": "+",
+          "value": 70,
+          "is_total": false
+        },
+        {
+          "id": "rc_cat_nat_jp_windflood",
+          "label_ja": "日本における風水災に係るリスクの額",
+          "depth": 3,
+          "sign": "+",
+          "value": 4499,
+          "is_total": false
+        },
+        {
+          "id": "rc_cat_nat_jp_snow",
+          "label_ja": "日本における雪災に係るリスクの額",
+          "depth": 3,
+          "sign": "+",
+          "value": 276,
+          "is_total": false
+        },
+        {
+          "id": "rc_market",
+          "label_ja": "市場リスクの額",
+          "depth": 1,
+          "sign": "+",
+          "value": 568,
+          "is_total": true,
+          "aggregation": "correlated",
+          "check": {
+            "simple_sum": 763,
+            "disclosed": 568,
+            "diversification_within": 195
+          }
+        },
+        {
+          "id": "rc_mkt_interest",
+          "label_ja": "金利リスクの額",
+          "depth": 2,
+          "sign": "+",
+          "value": 76,
+          "is_total": false
+        },
+        {
+          "id": "rc_mkt_spread",
+          "label_ja": "スプレッドリスクの額",
+          "depth": 2,
+          "sign": "+",
+          "value": 21,
+          "is_total": false
+        },
+        {
+          "id": "rc_mkt_equity",
+          "label_ja": "株式リスクの額",
+          "depth": 2,
+          "sign": "+",
+          "value": 494,
+          "is_total": false
+        },
+        {
+          "id": "rc_mkt_property",
+          "label_ja": "不動産リスクの額",
+          "depth": 2,
+          "sign": "+",
+          "value": 24,
+          "is_total": false
+        },
+        {
+          "id": "rc_mkt_concentration",
+          "label_ja": "資産集中リスクの額",
+          "depth": 2,
+          "sign": "+",
+          "value": 148,
+          "is_total": false
+        },
+        {
+          "id": "rc_credit",
+          "label_ja": "信用リスクの額",
+          "depth": 1,
+          "sign": "+",
+          "value": 404,
+          "is_total": false
+        },
+        {
+          "id": "rc_operational",
+          "label_ja": "オペレーショナル・リスクの額",
+          "depth": 1,
+          "sign": "+",
+          "value": 2045,
+          "is_total": false
+        },
+        {
+          "id": "rc_diversification",
+          "label_ja": "分散効果の額",
+          "depth": 1,
+          "sign": "-",
+          "value": 3231,
+          "is_total": false
+        }
+      ],
       "profit_flow": null,
       "by_line": null,
       "core_history": null,
@@ -41773,10 +45425,18 @@
           "負債合計 단독 미인쇄 → 負債及び純資産合計 − 純資産合計 로 유도"
         ]
       },
-      "data_scope": "ratio_only",
+      "data_scope": "ratio_esr",
       "ratio_caveat": null,
       "premium_caveat": null,
-      "value_verified": null,
+      "value_verified": {
+        "state": "verified",
+        "reason": null
+      },
+      "esr_source": {
+        "source_url": "https://www.sompo-direct.co.jp/company/outline/insgenjo2026_06.pdf",
+        "doc_type": "SOMPOダイレクトの現状2026 追補版 Ⅴ.財産の状況(単体ソルベンシー・マージン比率, 13p)",
+        "doc_date": null
+      },
       "duration_approx": {
         "derived": true,
         "shock_bp": 50,
@@ -41788,7 +45448,7 @@
           "ufr_parallel"
         ],
         "status": "not_computable",
-        "reason": "yen +-50bp scenarios not disclosed (up: not_in_source, down: not_in_source)",
+        "reason": "yen +-50bp scenarios not disclosed (up: omitted_below_1pp, down: omitted_below_1pp)",
         "assets": null,
         "liabilities": null
       }
@@ -53019,8 +56679,8 @@
       "ratio_caveat": null,
       "premium_caveat": null,
       "value_verified": {
-        "state": "verified",
-        "reason": null
+        "state": "exempt",
+        "reason": "2026-12-01 の再確認では発行元サイトにアクセスできず原典を開けなかった(回線を変えた再試行でも同じ)。2026-11-03 の確認では掲載値が原典と一致しており、掲載値と出典URLはその後変えていない。2026-12-31 までの期限付き。"
       },
       "esr_source": {
         "source_url": "https://www.mitsui-direct.co.jp/download/pdf/disclosure/disclosure2026_7.pdf",
@@ -57286,81 +60946,258 @@
       "sector": "nonlife",
       "scope": "solo",
       "as_of": "2026-03-31",
-      "esr_status": "not_yet",
+      "esr_status": "posted",
       "esr_placeholder": null,
       "source_url": "https://www.rakuten-sonpo.co.jp/Portals/0/images/company/disclosure2026.pdf",
       "doc_type": "ディスクロージャー誌(楽天損保の現状2026)",
       "doc_date": null,
       "headline": {
-        "eligible_capital": null,
-        "required_capital": null,
-        "esr_pct": null,
-        "preliminary": null
+        "eligible_capital": 26320,
+        "required_capital": 11073,
+        "esr_pct": 237.6,
+        "preliminary": false
       },
-      "capital": {},
+      "capital": {
+        "tier1_eligible": 26320,
+        "tier1_basic": 26320,
+        "tier1_instr_unrestricted": 29753,
+        "tier1_non_instrument": -3432,
+        "tier1_ni_retained_earnings": -21358,
+        "tier1_ni_capital_surplus": 29503,
+        "tier1_ni_aoci": -9857,
+        "tier1_ni_ev_adjustment": -1719,
+        "eligible_capital_total": 26320
+      },
       "risk": {
-        "rc_life": null,
-        "rc_nonlife": null,
-        "rc_catastrophe": null,
-        "rc_market": null,
-        "rc_credit": null,
-        "rc_operational": null,
-        "diversification_effect": null,
-        "rc_pre_tax": null,
-        "tax_effect": null,
-        "rc_post_tax": null
+        "rc_life": 95,
+        "rc_nonlife": 4095,
+        "rc_catastrophe": 6974,
+        "rc_market": 4542,
+        "rc_credit": 2009,
+        "rc_operational": 1540,
+        "diversification_effect": 5640,
+        "rc_pre_tax": 13617,
+        "tax_effect": 2543,
+        "rc_post_tax": 11073
       },
       "market_sub": {
-        "rc_mkt_interest": null,
-        "rc_mkt_spread": null,
-        "rc_mkt_equity": null,
-        "rc_mkt_property": null,
+        "rc_mkt_interest": 566,
+        "rc_mkt_spread": 1205,
+        "rc_mkt_equity": 2575,
+        "rc_mkt_property": 921,
         "rc_mkt_fx": null,
-        "rc_mkt_concentration": null
+        "rc_mkt_concentration": 1380
       },
-      "sensitivity": [],
-      "sensitivity_levels": {
-        "status": "not_in_source",
-        "scope": "solo",
-        "pages": [],
-        "reason": "ESR not yet published",
-        "scenarios": {
-          "jpy_rate_up50": "not_in_source",
-          "jpy_rate_down50": "not_in_source",
-          "usd_rate_up50": "not_in_source",
-          "usd_rate_down50": "not_in_source",
-          "jpy_ufr_down50": "not_in_source",
-          "equity_property_down10": "not_in_source",
-          "fx_yen_up10": "not_in_source"
+      "sensitivity": [
+        {
+          "id": "sens_jpy_rate_up50_esr_pct",
+          "label_ja": "円金利50ベーシス・ポイント上昇",
+          "esr_pct": 243.7,
+          "delta_pp": 6.1
         },
-        "rows": {},
-        "rows_absent": [
-          "esr_pct",
-          "eligible_capital",
-          "ebs_total_assets",
-          "il_total_ex_moce",
-          "ebs_moce",
-          "ebs_non_insurance_liabilities",
-          "ebs_net_assets",
-          "required_capital",
-          "rc_life",
-          "rc_market"
-        ]
+        {
+          "id": "sens_jpy_rate_down50_esr_pct",
+          "label_ja": "円金利50ベーシス・ポイント下降",
+          "esr_pct": 231.4,
+          "delta_pp": -6.2
+        },
+        {
+          "id": "sens_jpy_ufr_down50_esr_pct",
+          "label_ja": "円金利UFR50ベーシス・ポイント下降",
+          "esr_pct": 237.8,
+          "delta_pp": 0.2
+        },
+        {
+          "id": "sens_equity_property_down10_esr_pct",
+          "label_ja": "株式・不動産10%下落",
+          "esr_pct": 233.2,
+          "delta_pp": -4.4
+        }
+      ],
+      "sensitivity_levels": {
+        "status": "disclosed",
+        "scope": "solo",
+        "pages": [
+          13
+        ],
+        "layout": "delta_printed",
+        "delta_source": "printed_base_diffs",
+        "scenarios": {
+          "jpy_rate_up50": "disclosed",
+          "jpy_rate_down50": "disclosed",
+          "usd_rate_up50": "printed_dash",
+          "usd_rate_down50": "printed_dash",
+          "jpy_ufr_down50": "disclosed",
+          "equity_property_down10": "disclosed",
+          "fx_yen_up10": "printed_dash"
+        },
+        "rows": {
+          "esr_pct": [237.6, 243.7, 6.1, 231.4, -6.2, null, null, null, null, 237.8, 0.2, 233.2, -4.4, null, null],
+          "eligible_capital": [26320, 25983, -337, 26679, 359, null, null, null, null, 26327, 7, 25549, -771, null, null],
+          "ebs_total_assets": [210628, 208523, -2105, 212836, 2208, null, null, null, null, 210610, -18, 209556, -1072, null, null],
+          "il_total_ex_moce": [106045, 104435, -1610, 107726, 1681, null, null, null, null, 106016, -29, null, null, null, null],
+          "ebs_moce": [1079, 1053, -26, 1107, 28, null, null, null, null, 1079, 0, null, null, null, null],
+          "ebs_non_insurance_liabilities": [77183, 77052, -131, 77322, 139, null, null, null, null, 77185, 2, 76883, -300, null, null],
+          "ebs_net_assets": [26320, 25983, -337, 26679, 359, null, null, null, null, 26327, 7, 25549, -771, null, null],
+          "required_capital": [11073, 10659, -414, 11525, 452, null, null, null, null, 11071, -2, 10953, -120, null, null],
+          "rc_life": [95, 86, -9, 104, 9, null, null, null, null, 95, 0, null, null, null, null],
+          "rc_market": [4542, 4496, -46, 4624, 82, null, null, null, null, 4543, 1, 4356, -186, null, null]
+        },
+        "rows_absent": [],
+        "status_notes": [
+          {
+            "scenarios": [
+              "usd_rate_up50",
+              "usd_rate_down50",
+              "fx_yen_up10"
+            ],
+            "status": "printed_dash",
+            "reason": "the scenario column is printed with a dash in every row; footnote: no change from the base column (no foreign-rate or FX exposure)",
+            "evidence_ja": "「二米ドル金利50ベーシス・ポイント上昇」「ホ米ドル金利50ベーシス・ポイント下降」「チ為替10％円高」につきましては、外貨金利・為替の影響を受けない当社において、「イ当期末の数値」からの変動はありません。"
+          }
+        ],
+        "extraction_note": "base level + signed differences for 7 scenarios; the two USD-rate columns and the FX column print dashes (footnote: no change from the base column because the company is not exposed to foreign rates or FX)",
+        "base_tie": {
+          "differs_from_ebs": {}
+        }
       },
       "capital_limits": {
         "derived": true,
-        "status": "not_in_source",
-        "reason": "ESR not yet published",
+        "status": "partial",
+        "reason": null,
         "mutual": false,
-        "denominator": null,
-        "row_states": {},
-        "limits": {},
+        "denominator": {
+          "item": "required_capital",
+          "value": 11073,
+          "article": "45(1)",
+          "derived": false
+        },
+        "row_states": {"tier1_instr_restricted": "printed_dash", "tier2_instr_t1_excess": "printed_dash", "tier2_instruments": "printed_dash", "tier2_instr_paid": "printed_dash", "tier2_instr_unpaid": "printed_dash", "tier2_cap_deduction": "printed_dash", "tier2_adjustments": "printed_dash", "tier2_ni_basket": "printed_dash"},
+        "limits": {
+          "tier1_restricted": {"derived": true, "rule_id": "tier1_restricted", "article": "38(3)(4)(5)", "printed_restricted_post_limit": 0, "printed_excess": 0, "numerator_pre_limit": 0, "cap_low_amount": 1107.3, "cap_high_amount": 1661.0, "utilization_pct": null, "utilization_pct_min": null, "utilization_pct_max": null, "status": "not_applicable_no_instrument", "reason": "restricted amount and excess rows are printed as dashes", "caveat_ids": ["derived", "restricted_row_is_post_limit", "dash_is_not_zero", "dash_is_not_no_hybrid"]},
+          "tier2_total": {"derived": true, "rule_id": "tier2_total", "article": "41(1)(2)i", "cap_amount": null, "numerator_E_minus_F": null, "printed_cap_deduction_G": 0, "printed_tier2_eligible_D": null, "utilization_pct": null, "identity_gap": null, "instruments_amount": 0, "instruments_pct_of_cap": null, "status": "not_extracted", "reason": "a Tier2 input row is not extracted", "caveat_ids": ["derived", "tier2_numerator_is_all_tier2", "rounding"]},
+          "tier2_unpaid": {"derived": true, "rule_id": "tier2_unpaid", "article": "42(5)", "printed_unpaid_post_limit": 0, "cap_amount": 0, "pct_of_cap": null, "status": "not_applicable_not_mutual", "reason": "the limit is 0 unless the company is a mutual company", "caveat_ids": ["derived", "post_limit_only"]},
+          "tier2_basket": {"derived": true, "rule_id": "tier2_basket", "article": "43 iii", "printed_basket_post_cap": 0, "cap_amount": 1661.0, "pct_of_cap": null, "at_cap": false, "status": "no_amount", "reason": null, "caveat_ids": ["derived", "basket_post_cap", "rounding"]}
+        },
         "flags": [],
-        "pages": []
+        "pages": [
+          4
+        ]
       },
-      "aggregation": null,
-      "axes": {},
-      "items": {},
+      "aggregation": {
+        "top_sqrt": 12075.6,
+        "simple_sum": 17715,
+        "reproduced": true,
+        "checks_pass": 44,
+        "checks_total": 48,
+        "deviations": [
+          {
+            "id": "C34_reg_reserve_bridge",
+            "lhs": 9974,
+            "rhs": 1460,
+            "note": "does not apply: reg. reserve equity 9,974 = reserves in liabilities 6,558 + price-fluctuation 3,416; the other-reserves row 8,514 is a different item"
+          },
+          {
+            "id": "G08_natcat_japan",
+            "lhs": 6527,
+            "rhs": 6866.4,
+            "note": ""
+          },
+          {
+            "id": "G09_post_tax_chain",
+            "lhs": 11073,
+            "rhs": 10565.7,
+            "note": "tax effect 2,543 is 18.7% of pre-tax 13,617 (not 0.8 x 28%): DTA-limited tax branch, recompute not comparable"
+          },
+          {
+            "id": "G09b_esr_chain",
+            "lhs": 237.6,
+            "rhs": 249.1,
+            "note": "same cause as G09_post_tax_chain"
+          }
+        ]
+      },
+      "axes": {
+        "esr_status": "posted",
+        "esr_placeholder_locations": [],
+        "cat_reserve_adequacy_note": "NOT_IN_SAMPLE_DOC (別冊 業績データ has no 責任準備金の内訳 table — main disclosure volume needed)",
+        "air_used": "not_mentioned"
+      },
+      "items": {
+        "eligible_capital": 26320,
+        "required_capital": 11073,
+        "esr_pct": 237.6,
+        "tier1_eligible": 26320,
+        "tier1_basic": 26320,
+        "tier1_instr_unrestricted": 29753,
+        "tier1_non_instrument": -3432,
+        "tier1_ni_retained_earnings": -21358,
+        "tier1_ni_capital_surplus": 29503,
+        "tier1_ni_aoci": -9857,
+        "tier1_ni_ev_adjustment": -1719,
+        "eligible_capital_total": 26320,
+        "rc_life": 95,
+        "rc_life_morbidity": 27,
+        "rc_life_lapse": 90,
+        "rc_life_expense": 0,
+        "rc_nonlife": 4095,
+        "rc_nl_liability": 57,
+        "rc_nl_motor": 2050,
+        "rc_nl_property": 1391,
+        "rc_nl_other": 1513,
+        "rc_catastrophe": 6974,
+        "rc_cat_natural": 6527,
+        "rc_cat_nat_jp_earthquake": 579,
+        "rc_cat_nat_jp_windflood": 6661,
+        "rc_cat_nat_jp_snow": 1563,
+        "rc_cat_other": 2456,
+        "rc_market": 4542,
+        "rc_mkt_interest": 566,
+        "rc_mkt_spread": 1205,
+        "rc_mkt_equity": 2575,
+        "rc_mkt_property": 921,
+        "rc_mkt_concentration": 1380,
+        "rc_credit": 2009,
+        "rc_operational": 1540,
+        "rc_diversification": 5640,
+        "rc_pre_tax": 13617,
+        "rc_tax_effect": 2543,
+        "rc_post_tax": 11073,
+        "ebs_total_assets": 210628,
+        "ebs_total_liabilities": 184307,
+        "ebs_insurance_liabilities": 107124,
+        "ebs_current_estimate": 106045,
+        "ebs_moce": 1079,
+        "ebs_reg_reserve_in_liabilities": 6558,
+        "ebs_non_insurance_liabilities": 77183,
+        "ebs_other_reserves_reclass": 8514,
+        "ebs_price_fluctuation_reserve": 3416,
+        "ebs_net_assets": 26320,
+        "ebs_net_assets_statutory": 18064,
+        "ebs_capital_stock": 29753,
+        "ebs_capital_surplus": 29503,
+        "ebs_retained_earnings": -31333,
+        "ebs_regulatory_reserve_equity": 9974,
+        "ebs_aoci": -9857,
+        "ebs_ev_adjustment": -1719,
+        "il_total_ex_moce": 106045,
+        "il_unexpired": 33553,
+        "il_incurred": 12668,
+        "tier1_ratio_pct": 237.7,
+        "internal_model_applied": false,
+        "usp_applied": false,
+        "internal_discount_rate_applied": false,
+        "mgmt_action_applied": false,
+        "risk_mitigation_reinsurance": false,
+        "transitional_measures": false,
+        "sensitivity_omitted": false,
+        "first_year_no_movement_analysis": true,
+        "calc_method": "standard",
+        "discount_bucket_jpy": "一般バケット",
+        "discount_rates_jpy": {
+          "1y": 1.21
+        }
+      },
       "profit": {
         "accounting_basis": "jgaap",
         "ifrs17_applied": false,
@@ -57491,8 +61328,342 @@
           ]
         }
       },
-      "capital_tree": [],
-      "risk_tree": [],
+      "capital_tree": [
+        {
+          "id": "eligible_capital",
+          "label_ja": "適格資本の額(A)",
+          "depth": 0,
+          "sign": "=",
+          "value": 26320,
+          "is_total": true,
+          "check": {
+            "lhs": 26320,
+            "rhs": 26320,
+            "tol": 1,
+            "ok": true
+          }
+        },
+        {
+          "id": "tier1_eligible",
+          "label_ja": "Tier1適格資本の額",
+          "depth": 1,
+          "sign": "+",
+          "value": 26320,
+          "is_total": true,
+          "check": {
+            "lhs": 26320,
+            "rhs": 26320,
+            "tol": 1,
+            "ok": true
+          }
+        },
+        {
+          "id": "tier1_basic",
+          "label_ja": "Tier1適格資本に係る基礎項目の額",
+          "depth": 2,
+          "sign": "+",
+          "value": 26320,
+          "is_total": true,
+          "check": {
+            "lhs": 26320,
+            "rhs": 26321,
+            "tol": 2,
+            "ok": true
+          }
+        },
+        {
+          "id": "tier1_instr_unrestricted",
+          "label_ja": "算入制限のないTier1資本調達手段の額",
+          "depth": 3,
+          "sign": "+",
+          "value": 29753,
+          "is_total": false
+        },
+        {
+          "id": "tier1_non_instrument",
+          "label_ja": "資本調達手段以外のTier1適格資本の額",
+          "depth": 3,
+          "sign": "+",
+          "value": -3432,
+          "is_total": true,
+          "check": {
+            "lhs": -3432,
+            "rhs": -3431,
+            "tol": 4,
+            "ok": true
+          }
+        },
+        {
+          "id": "tier1_ni_retained_earnings",
+          "label_ja": "剰余金等の額又は利益剰余金等の額",
+          "depth": 4,
+          "sign": "+",
+          "value": -21358,
+          "is_total": false
+        },
+        {
+          "id": "tier1_ni_capital_surplus",
+          "label_ja": "資本剰余金(Tier2適格資本に算入されるものを除く)の額",
+          "depth": 4,
+          "sign": "+",
+          "value": 29503,
+          "is_total": false
+        },
+        {
+          "id": "tier1_ni_aoci",
+          "label_ja": "その他の包括利益累計額又は評価・換算差額等の額",
+          "depth": 4,
+          "sign": "+",
+          "value": -9857,
+          "is_total": false
+        },
+        {
+          "id": "tier1_ni_ev_adjustment",
+          "label_ja": "経済価値ベースの調整額",
+          "depth": 4,
+          "sign": "+",
+          "value": -1719,
+          "is_total": false
+        }
+      ],
+      "risk_tree": [
+        {
+          "id": "rc_pre_tax",
+          "label_ja": "所要資本の額(税効果考慮前)",
+          "depth": 0,
+          "sign": "=",
+          "value": 13617,
+          "is_total": true,
+          "check": {
+            "lhs": 13617,
+            "rhs": 13615,
+            "tol": 7,
+            "ok": true
+          }
+        },
+        {
+          "id": "rc_life",
+          "label_ja": "生命保険リスクの額",
+          "depth": 1,
+          "sign": "+",
+          "value": 95,
+          "is_total": true,
+          "aggregation": "correlated",
+          "check": {
+            "simple_sum": 117,
+            "disclosed": 95,
+            "diversification_within": 22
+          }
+        },
+        {
+          "id": "rc_life_morbidity",
+          "label_ja": "罹患及び障害リスクの額",
+          "depth": 2,
+          "sign": "+",
+          "value": 27,
+          "is_total": false
+        },
+        {
+          "id": "rc_life_lapse",
+          "label_ja": "解約及び失効リスクの額",
+          "depth": 2,
+          "sign": "+",
+          "value": 90,
+          "is_total": false
+        },
+        {
+          "id": "rc_life_expense",
+          "label_ja": "経費リスクの額",
+          "depth": 2,
+          "sign": "+",
+          "value": 0,
+          "is_total": false
+        },
+        {
+          "id": "rc_nonlife",
+          "label_ja": "損害保険リスクの額",
+          "depth": 1,
+          "sign": "+",
+          "value": 4095,
+          "is_total": true,
+          "aggregation": "correlated",
+          "check": {
+            "simple_sum": 5011,
+            "disclosed": 4095,
+            "diversification_within": 916
+          }
+        },
+        {
+          "id": "rc_nl_liability",
+          "label_ja": "賠償責任保険類似の商品に係るリスクの額",
+          "depth": 2,
+          "sign": "+",
+          "value": 57,
+          "is_total": false
+        },
+        {
+          "id": "rc_nl_motor",
+          "label_ja": "自動車保険類似の商品に係るリスクの額",
+          "depth": 2,
+          "sign": "+",
+          "value": 2050,
+          "is_total": false
+        },
+        {
+          "id": "rc_nl_property",
+          "label_ja": "財物保険類似の商品に係るリスクの額",
+          "depth": 2,
+          "sign": "+",
+          "value": 1391,
+          "is_total": false
+        },
+        {
+          "id": "rc_nl_other",
+          "label_ja": "その他保険に係るリスクの額",
+          "depth": 2,
+          "sign": "+",
+          "value": 1513,
+          "is_total": false
+        },
+        {
+          "id": "rc_catastrophe",
+          "label_ja": "巨大災害リスクの額",
+          "depth": 1,
+          "sign": "+",
+          "value": 6974,
+          "is_total": true,
+          "aggregation": "correlated",
+          "check": {
+            "simple_sum": 8983,
+            "disclosed": 6974,
+            "diversification_within": 2009
+          }
+        },
+        {
+          "id": "rc_cat_natural",
+          "label_ja": "巨大自然災害リスクの額",
+          "depth": 2,
+          "sign": "+",
+          "value": 6527,
+          "is_total": true,
+          "aggregation": "correlated",
+          "check": {
+            "simple_sum": 8803,
+            "disclosed": 6527,
+            "diversification_within": 2276
+          }
+        },
+        {
+          "id": "rc_cat_nat_jp_earthquake",
+          "label_ja": "日本における地震に係るリスクの額",
+          "depth": 3,
+          "sign": "+",
+          "value": 579,
+          "is_total": false
+        },
+        {
+          "id": "rc_cat_nat_jp_windflood",
+          "label_ja": "日本における風水災に係るリスクの額",
+          "depth": 3,
+          "sign": "+",
+          "value": 6661,
+          "is_total": false
+        },
+        {
+          "id": "rc_cat_nat_jp_snow",
+          "label_ja": "日本における雪災に係るリスクの額",
+          "depth": 3,
+          "sign": "+",
+          "value": 1563,
+          "is_total": false
+        },
+        {
+          "id": "rc_cat_other",
+          "label_ja": "その他の巨大災害に係るリスクの額",
+          "depth": 2,
+          "sign": "+",
+          "value": 2456,
+          "is_total": false
+        },
+        {
+          "id": "rc_market",
+          "label_ja": "市場リスクの額",
+          "depth": 1,
+          "sign": "+",
+          "value": 4542,
+          "is_total": true,
+          "aggregation": "correlated",
+          "check": {
+            "simple_sum": 6647,
+            "disclosed": 4542,
+            "diversification_within": 2105
+          }
+        },
+        {
+          "id": "rc_mkt_interest",
+          "label_ja": "金利リスクの額",
+          "depth": 2,
+          "sign": "+",
+          "value": 566,
+          "is_total": false
+        },
+        {
+          "id": "rc_mkt_spread",
+          "label_ja": "スプレッドリスクの額",
+          "depth": 2,
+          "sign": "+",
+          "value": 1205,
+          "is_total": false
+        },
+        {
+          "id": "rc_mkt_equity",
+          "label_ja": "株式リスクの額",
+          "depth": 2,
+          "sign": "+",
+          "value": 2575,
+          "is_total": false
+        },
+        {
+          "id": "rc_mkt_property",
+          "label_ja": "不動産リスクの額",
+          "depth": 2,
+          "sign": "+",
+          "value": 921,
+          "is_total": false
+        },
+        {
+          "id": "rc_mkt_concentration",
+          "label_ja": "資産集中リスクの額",
+          "depth": 2,
+          "sign": "+",
+          "value": 1380,
+          "is_total": false
+        },
+        {
+          "id": "rc_credit",
+          "label_ja": "信用リスクの額",
+          "depth": 1,
+          "sign": "+",
+          "value": 2009,
+          "is_total": false
+        },
+        {
+          "id": "rc_operational",
+          "label_ja": "オペレーショナル・リスクの額",
+          "depth": 1,
+          "sign": "+",
+          "value": 1540,
+          "is_total": false
+        },
+        {
+          "id": "rc_diversification",
+          "label_ja": "分散効果の額",
+          "depth": 1,
+          "sign": "-",
+          "value": 5640,
+          "is_total": false
+        }
+      ],
       "profit_flow": null,
       "by_line": null,
       "core_history": null,
@@ -57679,10 +61850,18 @@
           "BS p96/PL p107 법정 계산서류 직접 확인(diag 로 표제 배제 사유 재확인, 괄호=내역표기 부호 아님 처리)"
         ]
       },
-      "data_scope": "ratio_only",
+      "data_scope": "ratio_esr",
       "ratio_caveat": null,
       "premium_caveat": null,
-      "value_verified": null,
+      "value_verified": {
+        "state": "verified",
+        "reason": null
+      },
+      "esr_source": {
+        "source_url": "https://www.rakuten-sonpo.co.jp/Portals/0/images/company/solvency_margin2026.pdf",
+        "doc_type": "楽天損保の現状2026 単体ソルベンシー・マージン比率追補資料(2026-10-30, 15p)",
+        "doc_date": "2026-10-30"
+      },
       "duration_approx": {
         "derived": true,
         "shock_bp": 50,
@@ -57693,10 +61872,25 @@
           "economic_value_not_cashflow",
           "ufr_parallel"
         ],
-        "status": "not_computable",
-        "reason": "yen +-50bp scenarios not disclosed (up: not_in_source, down: not_in_source)",
-        "assets": null,
-        "liabilities": null
+        "assets": {
+          "v0": 210628,
+          "d_up": 2.0,
+          "d_down": 2.1,
+          "d_avg": 2.05,
+          "d_down_minus_up": 0.1,
+          "reason": null,
+          "flags": []
+        },
+        "liabilities": {
+          "v0": 106045,
+          "d_up": 3.04,
+          "d_down": 3.17,
+          "d_avg": 3.1,
+          "d_down_minus_up": 0.13,
+          "reason": null,
+          "flags": []
+        },
+        "status": "computed"
       }
     },
     {
