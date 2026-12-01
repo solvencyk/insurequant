@@ -292,6 +292,7 @@
             </div>
           </div>
         </div>
+        <div class="small-muted" id="bsBasisNote" style="display:none;margin-top:8px"></div>
         <div class="bs-table-section" style="margin-top:20px">
           <div class="small-muted" id="bsTableCap"></div>
           <div id="bsTableStub" class="stub-msg" style="display:none"></div>
@@ -2909,9 +2910,9 @@
           `<span class="bs-l2-val">${r.value==null?'—':fmtEokKR(r.value/100)}</span>`;
         box.appendChild(div);
       });
-      if (total!=null){
-        const shown = rows.reduce((a,r)=> a + (r.value||0), 0);
-        const residual = total - shown;
+      const residual = total==null ? null : total - rows.reduce((a,r)=> a + (r.value||0), 0);
+      // 억원으로 반올림해 0인 잔차는 행을 만들지 않는다(음수면 "△0억원"으로 찍힘).
+      if (residual!=null && Math.round(Math.abs(residual/100))!==0){
         const div = document.createElement("div");
         div.className = "bs-l2-row bs-l2-row-residual";
         div.title = "주요 계정 하이라이트라 세부 목록이 전 계정을 망라하지 않음 — 총계에서 위 표시분을 뺀 나머지";
@@ -2984,6 +2985,32 @@
       return total;
     }
 
+    // 세부(경영공시 요약 재무상태표, 감독회계)와 총계의 표시 기준 차이 판정: 부채 세부 합이 부채총계를
+    // 1% 넘게 웃돌고, 그 초과분이 "계약자지분조정" 줄 안에서 설명되는 분기. 회사·분기 하드코딩 없음.
+    function eqAdjGapAt(company, qtr){
+      const total = eqTotal(company, qtr, "부채");
+      const adj = eqValByName(company, qtr, "부채", "계약자지분조정");
+      if (total==null || !(total>0) || adj==null) return false;
+      const excess = eqDetailRows(company, qtr, "부채").reduce((a,r)=> a + (r.value||0), 0) - total;
+      return excess > total*0.01 && adj >= excess;
+    }
+    // 화면에 보이는 분기(T자 최신 + 표의 열) 중 하나라도 해당하면 각주를 띄운다.
+    function renderBsBasisNote(host, company, shownPeriods){
+      const el = q(host, "#bsBasisNote");
+      if (!el) return;
+      const show = shownPeriods.some(p => eqAdjGapAt(company, p));
+      el.style.display = show ? "block" : "none";
+      el.innerHTML = "";
+      if (!show) return;
+      const asc = eqQuartersOf(company).slice().reverse();
+      // 최신 분기까지 끊기지 않고 이어지는 해당 구간의 시작 분기
+      let from = null;
+      for (let i=asc.length-1; i>=0 && eqAdjGapAt(company, asc[i]); i--) from = asc[i];
+      el.innerHTML = "* 자산·부채 세부 항목은 경영공시 요약 재무상태표(감독회계) 기준이라 합이 총계와 다를 수 있습니다.<br>"
+        + (from ? hEsc(from)+"부터는" : "일부 분기는")
+        + " 요약표가 부채에 두는 계약자지분조정의 일부를 재무제표 총계에서는 자본으로 보아, 부채 세부 합이 부채총계보다 큽니다.";
+    }
+
     function renderBsSection(host, company){
       const qtr = eqLatestQuarter(company);
       const capEl = q(host, "#bsCap"), stubEl = q(host, "#bsStub"), wrap = q(host, "#bsWrap");
@@ -2995,6 +3022,7 @@
       }
       stub(stubEl, false);
       if (wrap) wrap.style.display = "";
+      renderBsBasisNote(host, company, [qtr]);
       if (capEl) capEl.innerHTML = "기준 "+hEsc(qtr)+" · 단위 억원 · 음수 △"
         + '<span class="iq-help"><button type="button" class="iq-help-btn" aria-label="세부 펼치는 법" aria-describedby="help-bs-expand">?</button><span class="iq-help-pop iq-help-pop--right" role="tooltip" id="help-bs-expand">섹션 옆 <b>+</b> 를 누르면 세부가 펼쳐집니다.<br>세부는 주요 계정만 담아 전 계정을 망라하지 않습니다 &mdash; 총계에서 표시분을 뺀 나머지는 \'기타·미표시\' 행으로 따로 보여 줍니다.</span></span>';
 
@@ -3054,6 +3082,7 @@
       stub(stubEl, false);
       const periods = mode === "quarter" ? selectPeriods(ascAll, mode, hasQ, false) : eqYearPeriods(ascAll);
       if (!periods.length) return;
+      renderBsBasisNote(host, company, [eqLatestQuarter(company), ...periods].filter(Boolean));
 
       if (capEl) capEl.textContent = "표시 " + periods[0] + " ~ " + periods[periods.length-1] + " · " + (mode==="quarter"?"분기":"연도") + " 기준 · 단위 억원 · 음수 △";
 

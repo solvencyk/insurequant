@@ -1124,14 +1124,6 @@
       "as_of": "2025-12-31"
     },
     {
-      "company": "엠지손해보험",
-      "rcept_no": "20260406003175",
-      "status": "unavailable",
-      "note": "No sensitivity_analysis block in MVP extract",
-      "period": "FY2025",
-      "as_of": "2025-12-31"
-    },
-    {
       "company": "처브라이프생명보험",
       "rcept_no": "20260408003172",
       "status": "ok",
@@ -2062,6 +2054,55 @@
           "shock": "수준 2.62% 증가 / 인플레이션 0.26%p",
           "csm_delta": -56.0,
           "pl_impact": -4.0
+        }
+      ],
+      "_source": "master"
+    },
+    {
+      "company": "예별손해보험",
+      "rcept_no": null,
+      "status": "ok",
+      "period": "FY2025",
+      "as_of": "2025-12-31",
+      "table_kind": "sensitivity_analysis",
+      "unit": "억원",
+      "caption": "",
+      "scenarios": [
+        {
+          "risk": "사망률",
+          "shock": "3.27% 증가",
+          "csm_delta": -76.0,
+          "pl_impact": -13.0
+        },
+        {
+          "risk": "장해질병(정액보상+실손보상)",
+          "shock": "정액 3.40% & 실손 2.62% 증가",
+          "csm_delta": -1593.0,
+          "pl_impact": -209.0
+        },
+        {
+          "risk": "장기재물기타",
+          "shock": "4.19% 증가",
+          "csm_delta": -50.0,
+          "pl_impact": -7.0
+        },
+        {
+          "risk": "해지율(상승)",
+          "shock": "9.16% 증가",
+          "csm_delta": 288.0,
+          "pl_impact": -57.0
+        },
+        {
+          "risk": "해지율(하락)",
+          "shock": "9.16% 감소",
+          "csm_delta": -333.0,
+          "pl_impact": 51.0
+        },
+        {
+          "risk": "사업비(수준+인플레이션)",
+          "shock": "수준 2.62% 증가 / 인플레이션 0.26%p",
+          "csm_delta": -213.0,
+          "pl_impact": -27.0
         }
       ],
       "_source": "master"
