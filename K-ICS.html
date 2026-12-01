@@ -83,11 +83,11 @@
     .donut-caption .sub{display:block;color:var(--muted);font-size:12px;font-weight:400;margin-top:2px}
     .donut-caption .sub[hidden]{display:none}
     .capsec-row{display:flex;gap:24px;flex-wrap:wrap;justify-content:center;padding:8px 0}
-    /* 자본성증권 발행현황: 시점별 누적 막대 + 그 아래 큼직한 셀 2개(신종자본증권·후순위채). 큰 글씨는 줄바꿈 금지. */
-    .capsec-chart{position:relative;height:340px;border:1px solid var(--border);border-radius:8px;background:var(--bg);padding:12px 12px 8px}
+    /* 자본성증권 발행현황: 발행연도별 누적 막대(발행액) + 발행금리 선 + 그 아래 큼직한 셀 2개(신종자본증권·후순위채). 큰 글씨는 줄바꿈 금지. */
+    .capsec-chart{position:relative;height:390px;border:1px solid var(--border);border-radius:8px;background:var(--bg);padding:12px 12px 8px}
     .capsec-cells{margin-top:14px}
     .capsec-cell{flex:1 1 280px;max-width:360px;box-sizing:border-box;padding:14px 16px;border:1px solid var(--border);border-radius:10px;background:var(--bg);text-align:center}
-    .capsec-cell[hidden],#capsec-cells[hidden],.iq-help[hidden]{display:none}
+    .capsec-cell[hidden],#capsec-cells[hidden],#capsec-rate-note[hidden],.iq-help[hidden]{display:none}
     .capsec-title{display:block;color:var(--text);font-size:14px;font-weight:600}
     .capsec-rate{display:block;margin:6px 0 8px;color:var(--text);font-size:34px;font-weight:700;line-height:1.15;white-space:nowrap;font-variant-numeric:tabular-nums}
     .capsec-rate.is-none{color:var(--muted)}
@@ -149,7 +149,7 @@
       .chart-container{height:360px;padding:8px}
       .chart-container.dur-chart{height:320px}
       .forward-chart{height:340px;padding:8px}
-      .capsec-chart{height:300px;padding:8px 6px 4px}
+      .capsec-chart{height:360px;padding:8px 4px 4px}
       .sens-chart{height:260px}
       .table-container th:first-child,.table-container td:first-child{min-width:112px;max-width:40vw}
       table{font-size:12px}
@@ -288,7 +288,8 @@
     <div class="panel" id="sec-capsec" data-share-section="자본성증권 발행현황">
       <h2>자본성증권 발행현황</h2>
       <div id="capsec-placeholder" class="no-data">상단의 보험사를 선택하면 해당 보험사의 자본성증권 발행현황이 표시됩니다.</div>
-      <div class="capsec-chart" id="capsec-chart-wrap" style="display:none"><canvas id="capsec-chart" role="img" aria-label="시점별 자본성증권 발행현황 누적 막대 차트 (신종자본증권, 후순위채, 억원)"></canvas></div>
+      <div class="capsec-chart" id="capsec-chart-wrap" style="display:none"><canvas id="capsec-chart" role="img" aria-label="발행연도별 자본성증권 발행액 누적 막대(신종자본증권, 후순위채, 억원, 왼쪽 축)와 발행금리 꺾은선(신종자본증권, 후순위채, 퍼센트, 오른쪽 축) 차트"></canvas></div>
+      <div class="donut-note" id="capsec-rate-note" hidden>발행금리는 최초 표면금리(발행액 가중평균)이며 이후 금리 변동·스텝업은 반영하지 않습니다. 외화 발행분은 해당 통화 금리입니다.</div>
       <div id="capsec-cells" class="capsec-row capsec-cells" hidden>
         <div class="capsec-cell" id="capsec-cell-hybrid"></div>
         <div class="capsec-cell" id="capsec-cell-sub"></div>
@@ -1568,43 +1569,218 @@
       return { years, hybrid, sub, est, undated };
     }
 
-    function renderCapsecChart(series) {
+    // 발행금리 = (발행연도, 종류)별 Σ(액면×표면금리) / Σ액면 — 둘 다 있는 증권만. 금리 없는 증권은 평균에서 빼고 건수(missing)를 센다.
+    //  연도 범위·증권 선별은 capsecSeries 와 같다. 반환 { years, hybrid:[{n, missing, rate}], sub:[…] } (그 해 그 종류 금리가 없으면 rate null).
+    function capsecRateSeries(d, code) {
+      const base = capsecSeries(d, code);
+      if (!base) return null;
+      const by = new Map();
+      d.securities[code].forEach(b => {
+        const yr = capsecIssueYear(b);
+        const v = Number(b.face_eok);
+        if (!isFinite(yr) || !isFinite(v) || (b.tier !== 'hybrid' && b.tier !== 'subordinated')) return;
+        const key = yr + '|' + b.tier;
+        const e = by.get(key) || { n: 0, missing: 0, w: 0, wr: 0 };
+        by.set(key, e);
+        e.n += 1;
+        const c = b.coupon_pct;
+        if (c == null || c === '' || !isFinite(Number(c))) { e.missing += 1; return; }
+        if (b.face_eok == null || b.face_eok === '') return;
+        e.w += v; e.wr += v * Number(c);
+      });
+      const pick = tier => base.years.map(y => {
+        const e = by.get(y + '|' + tier);
+        return e ? { n: e.n, missing: e.missing, rate: e.w > 0 ? e.wr / e.w : null } : { n: 0, missing: 0, rate: null };
+      });
+      return { years: base.years, hybrid: pick('hybrid'), sub: pick('subordinated') };
+    }
+
+    // 막대 옅은 색: #rrggbb 에 알파를 붙인다(선과 같은 색, 막대만 옅게).
+    function capsecAlpha(color, alpha) { return /^#[0-9a-f]{6}$/i.test(color) ? color + alpha : color; }
+
+    // 축 눈금 간격(raw 이상인 첫 「보기 좋은」 값)
+    function capsecNiceStep(raw) {
+      if (!(raw > 0)) return 1;
+      const p = Math.pow(10, Math.floor(Math.log10(raw)));
+      const m = [1, 2, 2.5, 4, 5, 6, 8, 10].find(k => k * p >= raw - 1e-9);
+      return (m || 10) * p;
+    }
+
+    // 발행현황 차트 전용 그리기: ① 선 밑에 배경색 테두리 ② 금리 숫자(겹치면 생략) ③ 범례 모양(막대 = 칸, 금리 = 선+점)
+    function capsecChartPlugins(TH) {
+      const halo = {
+        id: 'capsecHalo',
+        beforeDatasetDraw(c, args) {
+          const ds = c.data.datasets[args.index];
+          if (ds.kind !== 'rate') return;
+          const idx = ds.data.map((v, i) => v == null ? -1 : i).filter(i => i >= 0);
+          const pts = idx.map(i => args.meta.data[i]);
+          const ctx = c.ctx;
+          ctx.save(); ctx.strokeStyle = TH.bg; ctx.lineCap = 'round';
+          for (let k = 1; k < pts.length; k++) {
+            ctx.lineWidth = idx[k] - idx[k - 1] > 1 ? 3.5 : 6;   // 발행 없는 해를 건너는 점선 구간은 얇게
+            ctx.beginPath(); ctx.moveTo(pts[k - 1].x, pts[k - 1].y); ctx.lineTo(pts[k].x, pts[k].y); ctx.stroke();
+          }
+          ctx.restore();
+        }
+      };
+      // 같은 해 두 점은 높은 쪽 숫자를 위, 낮은 쪽을 아래. 다른 숫자·점과 겹치면 반대쪽, 그래도 겹치면 생략(툴팁에 남는다). 최근 해부터 자리를 준다.
+      const values = {
+        id: 'capsecRateValues',
+        afterDatasetsDraw(c) {
+          const sets = c.data.datasets.map((d, i) => ({ d, i })).filter(s => s.d.kind === 'rate' && c.isDatasetVisible(s.i));
+          c.$capsecLabels = [];
+          if (!sets.length) return;
+          const x = c.scales.x, area = c.chartArea, n = c.data.labels.length, slot = (x.right - x.left) / n;
+          const ctx = c.ctx, fs = slot < 36 ? 10 : 11, h = fs + 4;
+          const items = [], taken = [];
+          for (let i = n - 1; i >= 0; i--) {
+            const col = sets.map(s => ({ v: s.d.data[i], el: c.getDatasetMeta(s.i).data[i], color: s.d.borderColor })).filter(p => p.v != null);
+            col.sort((a, b) => a.el.y - b.el.y);
+            col.forEach((p, j) => { items.push({ p, up: j === 0 }); taken.push({ x: p.el.x, y: p.el.y, w: 9, h: 9 }); });
+          }
+          const hit = (a, b) => Math.abs(a.x - b.x) * 2 < a.w + b.w && Math.abs(a.y - b.y) * 2 < a.h + b.h;
+          ctx.save();
+          ctx.font = '600 ' + fs + 'px ' + Chart.defaults.font.family;
+          ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+          items.forEach(({ p, up }) => {
+            const text = p.v.toFixed(2) + (slot >= 48 ? '%' : '');
+            const w = Math.ceil(ctx.measureText(text).width) + 6;
+            const cx = Math.min(Math.max(p.el.x, area.left + w / 2), area.right - w / 2);
+            const box = (up ? [-1, 1] : [1, -1])
+              .map(dir => ({ x: cx, y: p.el.y + dir * (h / 2 + 7), w: w + 1, h: h + 1 }))
+              .find(b => b.y - h / 2 >= area.top - 8 && b.y + h / 2 <= area.bottom && !taken.some(r => hit(r, b)));
+            if (!box) return;
+            taken.push(box);
+            c.$capsecLabels.push({ x: cx, y: box.y, w, h, text });
+            ctx.fillStyle = TH.bg; ctx.fillRect(cx - w / 2, box.y - h / 2, w, h);
+            ctx.strokeStyle = p.color; ctx.lineWidth = 1; ctx.strokeRect(cx - w / 2 + 0.5, box.y - h / 2 + 0.5, w - 1, h - 1);
+            ctx.fillStyle = TH.text; ctx.fillText(text, cx, box.y + 0.5);
+          });
+          ctx.restore();
+        }
+      };
+      const legendKeys = {
+        id: 'capsecLegendKeys',
+        afterDraw(c) {
+          const lg = c.legend;
+          if (!lg || !lg.legendItems) return;
+          const ctx = c.ctx, w = lg.options.labels.boxWidth;
+          lg.legendItems.forEach((item, k) => {
+            const box = lg.legendHitBoxes[k], ds = c.data.datasets[item.datasetIndex];
+            if (!box || !ds) return;
+            const cy = box.top + box.height / 2, mid = box.left + w / 2;
+            ctx.save();
+            ctx.globalAlpha = item.hidden ? 0.35 : 1;
+            if (ds.kind === 'rate') {
+              ctx.strokeStyle = ds.borderColor; ctx.lineWidth = 2;
+              ctx.beginPath(); ctx.moveTo(box.left, cy); ctx.lineTo(box.left + w, cy); ctx.stroke();
+              ctx.fillStyle = ds.borderColor; ctx.strokeStyle = TH.bg; ctx.lineWidth = 1.5;
+              Chart.helpers.drawPoint(ctx, { pointStyle: ds.pointStyle, radius: ds.pointStyle === 'triangle' ? 6 : 4.5, borderWidth: 1.5 }, mid, cy);
+            } else {
+              ctx.fillStyle = ds.backgroundColor; ctx.fillRect(mid - 8, cy - 6, 16, 12);
+            }
+            ctx.restore();
+          });
+        }
+      };
+      return [halo, values, legendKeys];
+    }
+
+    function renderCapsecChart(series, rates) {
       const wrap = document.getElementById('capsec-chart-wrap');
+      const note = document.getElementById('capsec-rate-note');
       const ctx = document.getElementById('capsec-chart');
       if (capsecChart) { capsecChart.destroy(); capsecChart = null; }
+      note.hidden = true;
       if (!series || !series.years.length) { wrap.style.display = 'none'; return; }
       wrap.style.display = 'block';
-      const TH = window.IQTheme ? IQTheme.chart() : { text: '#18181b', muted: '#63666b', grid: '#e4e4e2', primary: '#0f6e68', warn: '#c98a12' };
+      const TH = window.IQTheme ? IQTheme.chart() : { bg: '#ffffff', text: '#18181b', muted: '#63666b', grid: '#e4e4e2', primary: '#0f6e68', warn: '#c98a12' };
+      const narrow = window.innerWidth < 640;
+      const allRates = rates ? rates.hybrid.concat(rates.sub).map(e => e.rate).filter(v => v != null) : [];
+      const hasRate = allRates.length > 0;
+      note.hidden = !hasRate;
+      // 두 축 모두 0 에서 시작해 같은 5칸(눈금선 일치). 왼쪽 축은 여유를 둬 막대가 아래쪽 55% 안에 앉는다.
+      const TICKS = 5;
+      const maxStack = Math.max.apply(null, series.years.map((_, i) => series.hybrid[i] + series.sub[i]));
+      const stepEok = capsecNiceStep(maxStack / (hasRate ? 0.55 : 0.92) / TICKS);
+      const hi = hasRate ? Math.max.apply(null, allRates) : 0;
+      const stepPct = [1, 1.5, 2, 2.5, 3, 4].find(s => s * TICKS >= hi * 1.1) || capsecNiceStep(hi * 1.1 / TICKS);
+      // 아래 = 신종자본증권, 위 = 후순위채(쌓기). 발행 없는 해는 0. 막대는 선과 같은 색의 옅은 칠.
+      const bar = (label, tier, data, color) => ({ label, kind: 'amt', tier, data, solid: color, backgroundColor: capsecAlpha(color, '66'),
+        borderWidth: 0, stack: 'cap', yAxisID: 'y', order: 3, maxBarThickness: 72 });
+      // 발행 없는 해는 점이 없고, 그 해를 건너는 구간은 가는 점선(그 해의 금리가 아니다). order 가 작을수록 위에 그린다.
+      const line = (label, tier, data, color, shape, order) => ({ type: 'line', label, kind: 'rate', tier, data, yAxisID: 'y1', order,
+        borderColor: color, backgroundColor: color, borderWidth: 2, tension: 0, spanGaps: true, clip: false,
+        pointStyle: shape, pointRadius: shape === 'triangle' ? (narrow ? 5.5 : 6.5) : (narrow ? 4.5 : 5), pointHoverRadius: shape === 'triangle' ? 8.5 : 7,
+        pointBackgroundColor: color, pointBorderColor: TH.bg, pointBorderWidth: 1.5, pointHoverBorderColor: TH.bg, pointHoverBackgroundColor: color,
+        segment: { borderDash: c => (c.p0.skip || c.p1.skip) ? [3, 4] : undefined, borderWidth: c => (c.p0.skip || c.p1.skip) ? 1 : undefined } });
+      const datasets = [
+        bar('신종자본증권 발행액', 'hybrid', series.hybrid, TH.primary),
+        bar('후순위채 발행액', 'sub', series.sub, TH.warn)
+      ];
+      if (hasRate) datasets.push(
+        line('신종자본증권 발행금리', 'hybrid', rates.hybrid.map(e => e.rate), TH.primary, 'circle', 2),
+        line('후순위채 발행금리', 'sub', rates.sub.map(e => e.rate), TH.warn, 'triangle', 1));   // 삼각형을 위에 — 두 점이 가까워도 안 묻힌다
+      const tickFont = { size: narrow ? 10 : 12 };
       capsecChart = new Chart(ctx.getContext('2d'), {
         type: 'bar',
         data: {
           labels: series.years.map((y, i) => series.undated[i] === 'all' ? y + ' (' + CAPSEC_UNDATED + ')' : y),
-          // 아래 = 신종자본증권, 위 = 후순위채(쌓기). 발행 없는 해는 0.
-          datasets: [
-            { label: '신종자본증권', data: series.hybrid, backgroundColor: TH.primary, borderWidth: 0, stack: 'cap' },
-            { label: '후순위채', data: series.sub, backgroundColor: TH.warn, borderWidth: 0, stack: 'cap' }
-          ]
+          datasets
         },
+        plugins: capsecChartPlugins(TH),
         options: {
           responsive: true,
           maintainAspectRatio: false,
           interaction: { mode: 'index', intersect: false },
           scales: {
-            x: { stacked: true, grid: { display: false }, ticks: { color: TH.muted, maxRotation: 0, autoSkip: true } },
-            y: { stacked: true, beginAtZero: true, grid: { color: TH.grid }, ticks: { color: TH.muted, callback: (v) => fmtEokInt(v) },
-                 title: { display: true, text: '억원', color: TH.muted } }
+            // 좁은 화면에서 해가 많으면 눈금만 '24 로 줄여 해가 건너뛰어지지 않게 한다(라벨·툴팁은 전체 연도).
+            x: { stacked: true, grid: { display: false }, ticks: { color: TH.muted, maxRotation: 0, autoSkip: true, font: tickFont,
+                 callback: function (v) { return narrow && series.years.length > 6 && series.undated[v] !== 'all' ? "'" + series.years[v].slice(2) : this.getLabelForValue(v); } } },
+            y: { stacked: true, beginAtZero: true, min: 0, max: stepEok * TICKS, grid: { color: TH.grid },
+                 ticks: { color: TH.muted, stepSize: stepEok, font: tickFont, callback: (v) => fmtEokInt(v) },
+                 title: { display: true, text: narrow ? '억원' : '발행액(억원)', color: TH.muted, font: tickFont } },
+            y1: { display: hasRate, position: 'right', stacked: false, beginAtZero: true, min: 0, max: stepPct * TICKS, grid: { drawOnChartArea: false },
+                  ticks: { color: TH.muted, stepSize: stepPct, font: tickFont, callback: (v) => v.toFixed(1) + '%' },
+                  title: { display: !narrow, text: '발행금리(%)', color: TH.muted, font: tickFont } }
           },
           plugins: {
-            legend: { position: window.innerWidth < 640 ? 'bottom' : 'top', labels: { color: TH.text } },
+            legend: {
+              position: narrow ? 'bottom' : 'top',
+              labels: {
+                color: TH.text, boxWidth: 26, boxHeight: 12, padding: narrow ? 8 : 16, font: { size: narrow ? 11 : 12 },
+                sort: (a, b) => a.datasetIndex - b.datasetIndex,
+                // 기본 색 상자는 비우고 capsecLegendKeys 가 막대 칸 / 선+점을 그린다.
+                generateLabels: c => Chart.defaults.plugins.legend.labels.generateLabels(c)
+                  .map(it => Object.assign(it, { fillStyle: 'transparent', strokeStyle: 'transparent', lineWidth: 0, pointStyle: undefined }))
+              }
+            },
             tooltip: {
+              usePointStyle: true,
+              boxPadding: 4,
               footerFont: { size: 11, weight: '400' },
+              filter: (it) => !(it.dataset.kind === 'rate' && it.raw == null),
+              itemSort: (a, b) => (a.datasetIndex % 2 - b.datasetIndex % 2) || (a.datasetIndex - b.datasetIndex),
               callbacks: {
                 title: (items) => {
                   if (!items.length) return '';
                   const i = items[0].dataIndex, u = series.undated[i];
                   return series.years[i] + '년 발행' + (u ? ' (' + CAPSEC_UNDATED + (u === 'some' ? ' 증권 포함' : '') + ')' : '');
                 },
-                label: (c) => c.dataset.label + ': ' + fmtEokInt(c.parsed.y) + '억',
+                label: (c) => {
+                  if (c.dataset.kind === 'rate') return c.dataset.label + ': ' + c.parsed.y.toFixed(2) + '%';
+                  const e = rates ? rates[c.dataset.tier][c.dataIndex] : null;
+                  return c.dataset.label + ': ' + fmtEokInt(c.parsed.y) + '억' + (e ? ' (' + e.n + '건)' : '');
+                },
+                labelPointStyle: (c) => ({ pointStyle: c.dataset.kind === 'rate' ? c.dataset.pointStyle : 'rect', rotation: 0 }),
+                labelColor: (c) => { const col = c.dataset.solid || c.dataset.borderColor; return { borderColor: col, backgroundColor: col }; },
+                afterBody: (items) => {
+                  if (!items.length || !rates) return [];
+                  const i = items[0].dataIndex;
+                  return [['신종자본증권', rates.hybrid[i]], ['후순위채', rates.sub[i]]]
+                    .filter(x => x[1].missing).map(x => x[0] + ' 금리 없는 ' + x[1].missing + '건은 평균에서 제외');
+                },
                 footer: (items) => (items.length && series.est && series.est[items[0].dataIndex]) ? '추정(원장 미갱신)' : []
               }
             }
@@ -1718,13 +1894,14 @@
       if (!company) {
         placeholder.style.display = 'block';
         document.getElementById('capsec-chart-wrap').style.display = 'none';
+        document.getElementById('capsec-rate-note').hidden = true;
         cells.hidden = true;
         if (capsecChart) { capsecChart.destroy(); capsecChart = null; }
         return;
       }
       placeholder.style.display = 'none';
       const code = capsecCompanyCode(company);
-      renderCapsecChart(capsecSeries(capsecTimelineData, code));
+      renderCapsecChart(capsecSeries(capsecTimelineData, code), capsecRateSeries(capsecTimelineData, code));
       renderSecuritiesCells(capsecTimelineData && code ? capsecCells(capsecTimelineData, code) : null);
     }
 
