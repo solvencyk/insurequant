@@ -298,7 +298,7 @@
       <h2>자본성증권 발행현황</h2>
       <div id="capsec-placeholder" class="no-data">상단의 보험사를 선택하면 해당 보험사의 자본성증권 발행현황이 표시됩니다.</div>
       <div class="capsec-chart" id="capsec-chart-wrap" style="display:none"><canvas id="capsec-chart" role="img" aria-label="발행연도별 자본성증권 발행액 누적 막대(신종자본증권, 후순위채, 억원, 왼쪽 축)와 발행금리 꺾은선(신종자본증권, 후순위채, 퍼센트, 오른쪽 축) 차트"></canvas></div>
-      <div class="donut-note" id="capsec-rate-note" hidden>발행금리는 최초 표면금리(발행액 가중평균)이며 이후 금리 변동·스텝업은 반영하지 않습니다. 외화 발행분은 해당 통화 금리입니다.</div>
+      <div class="donut-note" id="capsec-rate-note" hidden><span id="capsec-basis"></span>발행금리는 최초 표면금리(발행액 가중평균)이며 이후 금리 변동·스텝업은 반영하지 않습니다. 외화 발행분은 해당 통화 금리입니다.</div>
       <div class="table-container" id="capsec-table" hidden></div>
     </div>
 
@@ -1549,9 +1549,15 @@
       if (b.issue_date) return parseInt(String(b.issue_date).slice(0, 4), 10);
       return b.issue_date_undisclosed === true && Number.isInteger(b.issue_year) ? b.issue_year : NaN;
     }
-    function capsecSeries(d, code) {
+    // 화면에 싣는 증권 = 기준일에 잔액이 남은 것(owner 2026-12-01: 3분기 말에 상환이 끝난 증권은 차트·표에서 뺀다).
+    //  잔액이 비어 있는(null) 증권은 상환이 확인된 것이 아니라서 남긴다.
+    function capsecLive(d, code) {
       const list = d && d.securities && code ? d.securities[code] : null;
-      if (!Array.isArray(list) || !list.length) return null;
+      return Array.isArray(list) ? list.filter(b => b.outstanding_eok !== 0) : [];
+    }
+    function capsecSeries(d, code) {
+      const list = capsecLive(d, code);
+      if (!list.length) return null;
       const by = new Map();
       list.forEach(b => {
         const y = capsecIssueYear(b);
@@ -1581,7 +1587,7 @@
       const base = capsecSeries(d, code);
       if (!base) return null;
       const by = new Map();
-      d.securities[code].forEach(b => {
+      capsecLive(d, code).forEach(b => {
         const yr = capsecIssueYear(b);
         const v = Number(b.face_eok);
         if (!isFinite(yr) || !isFinite(v) || (b.tier !== 'hybrid' && b.tier !== 'subordinated')) return;
@@ -1763,8 +1769,7 @@
     //  발행 연도만 공시한 증권은 그 해의 처음에 놓는다. 날짜는 만들지 않는다.
     const CAPSEC_TIERS = [['hybrid', '신종자본'], ['subordinated', '후순위']];
     function capsecTableRows(d, code) {
-      const list = d && d.securities && code ? d.securities[code] : null;
-      if (!Array.isArray(list)) return [];
+      const list = capsecLive(d, code);
       const key = b => b.issue_date ? String(b.issue_date) : capsecIssueYear(b) + '-00-00';
       return CAPSEC_TIERS.map(([tier, label]) => ({ tier, label, list: list
         .filter(b => b.tier === tier && isFinite(capsecIssueYear(b)) && isFinite(Number(b.face_eok)))
@@ -1825,10 +1830,13 @@
       const code = capsecCompanyCode(company);
       const series = capsecSeries(capsecTimelineData, code);
       // 파일은 읽었는데 그 회사의 증권이 없으면 빈 패널 대신 한 줄. 파일이 없으면 아무것도 그리지 않는다.
-      placeholder.textContent = '발행 내역이 없습니다.';
+      placeholder.textContent = '잔액이 있는 발행 내역이 없습니다.';
       placeholder.style.display = capsecTimelineData && !series ? 'block' : 'none';
       renderCapsecChart(series, capsecRateSeries(capsecTimelineData, code));
       renderCapsecTable(capsecTableRows(capsecTimelineData, code));
+      // 기준일 = 이 회사에서 화면에 실린 증권의 가장 늦은 잔액 기준일(대부분 분기말, 연 1회 공시사는 결산일)
+      const asOf = capsecLive(capsecTimelineData, code).map(b => b.as_of || '').sort().pop();
+      document.getElementById('capsec-basis').textContent = asOf ? asOf + ' 현재 잔액이 있는 증권 기준입니다. ' : '';
     }
 
     // ===== 금리 민감도 패널 (시장금리 평행이동 충격) =====
