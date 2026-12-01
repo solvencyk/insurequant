@@ -82,16 +82,21 @@
     .donut-caption{margin-top:8px;color:var(--text);font-size:14px;font-weight:600}
     .donut-caption .sub{display:block;color:var(--muted);font-size:12px;font-weight:400;margin-top:2px}
     .donut-caption .sub[hidden]{display:none}
-    .capsec-row{display:flex;gap:24px;flex-wrap:wrap;justify-content:center;padding:8px 0}
-    /* 자본성증권 발행현황: 발행연도별 누적 막대(발행액) + 발행금리 선 + 그 아래 큼직한 셀 2개(신종자본증권·후순위채). 큰 글씨는 줄바꿈 금지. */
+    /* 자본성증권 발행현황: 발행연도별 누적 막대(발행액) + 발행금리 선 + 그 아래 증권별 표. */
     .capsec-chart{position:relative;height:390px;border:1px solid var(--border);border-radius:8px;background:var(--bg);padding:12px 12px 8px}
-    .capsec-cells{margin-top:14px}
-    .capsec-cell{flex:1 1 280px;max-width:360px;box-sizing:border-box;padding:14px 16px;border:1px solid var(--border);border-radius:10px;background:var(--bg);text-align:center}
-    .capsec-cell[hidden],#capsec-cells[hidden],#capsec-rate-note[hidden],.iq-help[hidden]{display:none}
-    .capsec-title{display:block;color:var(--text);font-size:14px;font-weight:600}
-    .capsec-rate{display:block;margin:6px 0 8px;color:var(--text);font-size:34px;font-weight:700;line-height:1.15;white-space:nowrap;font-variant-numeric:tabular-nums}
-    .capsec-rate.is-none{color:var(--muted)}
-    .capsec-line{display:block;color:var(--muted);font-size:13px;line-height:1.6}
+    #capsec-table[hidden],#capsec-rate-note[hidden],.iq-help[hidden]{display:none}
+    /* 표는 이 페이지의 .table-container 그대로(테두리·머리글 바탕은 common.css). 구분 칸이 rowspan 이라 첫 열 고정은 끄고, 가로 스크롤 없이 화면 폭에 맞춘다. */
+    #capsec-table{position:relative;margin-top:16px}
+    #capsec-table table{width:100%;min-width:0;font-variant-numeric:tabular-nums}
+    #capsec-table th,#capsec-table td{position:static;box-shadow:none;min-width:0;max-width:none;white-space:nowrap;text-align:center;vertical-align:middle;background:transparent}
+    #capsec-table thead th{white-space:normal;word-break:keep-all}
+    #capsec-table tbody th{background:var(--bg);font-weight:600}
+    #capsec-table td.num{text-align:right}
+    #capsec-table tr.capsec-group-start>*{border-top:2px solid var(--muted)}
+    #capsec-table tr.capsec-subtotal td{font-weight:700;background:var(--bg)}
+    #capsec-table sup.capsec-est{margin-left:1px;font-size:.8em;line-height:0}
+    /* 스크린샷 공유(이미지) 중에는 고정폭 숫자를 끈다 — 이미지 변환기가 날짜의 「-」 앞뒤를 벌려 그린다 */
+    [data-iq-shot-root] #capsec-table table{font-variant-numeric:normal}
     .donut-note{margin-top:8px;color:var(--muted);font-size:12px;line-height:1.5}
     .donut-note .capsec-gf{font-size:11.5px;opacity:.85}
     .no-data{text-align:center;padding:40px 20px;color:var(--muted);font-size:14px}
@@ -156,10 +161,14 @@
       th,td{padding:4px 6px}
       .donut-row{gap:12px}
       .donut-wrap{height:200px}
-      .capsec-row{gap:12px}
+      #capsec-table th,#capsec-table td{padding:4px}
       /* ? 도움말 팝오버: 안 보여도(opacity:0) 폭 340px 이 문서 스크롤 폭을 넓혀 모바일 레이아웃 뷰포트가 커지고 우하단 고정 버튼이 화면 밖으로 밀렸다. 모바일은 ? 아래 한 줄 폭(양옆 8px)으로 연다. fixed 는 .panel 의 transform 때문에 안 먹는다. */
       .iq-help{position:static}
       .iq-help-pop{left:8px;right:8px;top:auto;margin-top:28px;width:auto;max-width:none}
+    }
+    @media (max-width:400px){
+      #capsec-table table{font-size:11.5px}
+      #capsec-table th,#capsec-table td{padding:4px 2px}
     }
   </style>
 </head>
@@ -290,10 +299,7 @@
       <div id="capsec-placeholder" class="no-data">상단의 보험사를 선택하면 해당 보험사의 자본성증권 발행현황이 표시됩니다.</div>
       <div class="capsec-chart" id="capsec-chart-wrap" style="display:none"><canvas id="capsec-chart" role="img" aria-label="발행연도별 자본성증권 발행액 누적 막대(신종자본증권, 후순위채, 억원, 왼쪽 축)와 발행금리 꺾은선(신종자본증권, 후순위채, 퍼센트, 오른쪽 축) 차트"></canvas></div>
       <div class="donut-note" id="capsec-rate-note" hidden>발행금리는 최초 표면금리(발행액 가중평균)이며 이후 금리 변동·스텝업은 반영하지 않습니다. 외화 발행분은 해당 통화 금리입니다.</div>
-      <div id="capsec-cells" class="capsec-row capsec-cells" hidden>
-        <div class="capsec-cell" id="capsec-cell-hybrid"></div>
-        <div class="capsec-cell" id="capsec-cell-sub"></div>
-      </div>
+      <div class="table-container" id="capsec-table" hidden></div>
     </div>
 
     <div class="panel" id="sec-sens" data-share-section="금리 민감도">
@@ -1524,7 +1530,7 @@
       note.innerHTML = noteHtml;
     }
 
-    // ===== 하단 패널: 자본성증권 발행현황(시점별 누적 막대) + 큼직한 셀 2개 =====
+    // ===== 하단 패널: 자본성증권 발행현황(발행연도별 누적 막대 + 증권별 표) =====
 
     // 회사 이름(셀렉트 값) → 회사 코드. 코드는 화면에 안 나오고 타임라인 JSON 의 키로만 쓴다.
     function capsecCompanyCode(name) {
@@ -1537,7 +1543,7 @@
     //   call_date, coupon_pct, face_eok, outstanding_eok, as_of } ] } }. 가로 = 발행연도(첫 해~마지막 해, 발행 없는 해는 0),
     // 세로 = 그 해 발행한 증권의 face_eok 합. 누적 = 신종자본증권 위에 후순위채를 쌓는다(시간 누적 아님).
     // 발행일 미공시·발행 연도만 공시: issue_date null, issue_year, issue_date_undisclosed:true (콜일도 미공시면 call_date null, call_year).
-    //  화면은 연도만 쓰고 「일자 미공시」를 붙인다 — 날짜를 만들지 않는다.
+    //  차트는 연도만 쓰고 「일자 미공시」를 붙이고 표는 「2022년」으로 쓴다 — 날짜를 만들지 않는다.
     const CAPSEC_UNDATED = '일자 미공시';
     function capsecIssueYear(b) {
       if (b.issue_date) return parseInt(String(b.issue_date).slice(0, 4), 10);
@@ -1753,120 +1759,76 @@
       });
     }
 
-    // 큼직한 셀 2개(신종자본증권 / 후순위채) 값 — 타임라인 JSON 의 증권 단위 목록에서 계산한다.
-    //  최근 발행금리: 잔액이 남은 증권 중 issue_date 가 가장 늦은 증권의 coupon_pct(같은 날 여럿이면 잔액이 큰 쪽).
-    //   발행일 미공시 증권은 「그 해의 날짜 있는 증권보다 늦지 않은 것」으로 본다(연도가 더 늦으면 그 증권).
-    //  총발행액: 그 tier 모든 증권의 face_eok 합(차트 막대 합계와 같다)
-    //  콜 상환 도래일: 잔액 > 0 이고 call_date >= 기준일 인 증권 중 가장 이른 콜일 한 건(같은 날 여럿이면 잔액 합).
-    //   콜일 미공시(call_year 만)는 그 해 말까지 후보 — 날짜 있는 콜이 같은 해나 더 이르면 날짜 쪽을 쓴다
-    //  기준일 = 파일 전체 as_of 의 최댓값(분기말). tier 에 증권이 하나도 없으면 null.
-    function capsecCells(d, code) {
+    // 증권별 표 — 막대가 더하는 것과 같은 증권 전부(상환돼 잔액 0 인 것 포함). 신종자본증권 → 후순위채, 그 안에서 발행일 오름차순.
+    //  발행 연도만 공시한 증권은 그 해의 처음에 놓는다. 날짜는 만들지 않는다.
+    const CAPSEC_TIERS = [['hybrid', '신종자본'], ['subordinated', '후순위']];
+    function capsecTableRows(d, code) {
       const list = d && d.securities && code ? d.securities[code] : null;
-      if (!Array.isArray(list) || !list.length) return { hybrid: null, subordinated: null, as_of: null };
-      let ref = '';
-      Object.keys(d.securities).forEach(k => (d.securities[k] || []).forEach(b => { if (b.as_of && b.as_of > ref) ref = b.as_of; }));
-      const tierOf = (tier) => {
-        const all = list.filter(b => b.tier === tier);
-        if (!all.length) return null;
-        const bs = all.filter(b => Number(b.outstanding_eok) > 0);   // 금리·콜은 잔액이 남은 증권 기준
-        // 정렬 키 = 발행일. 발행일 미공시(연도만)는 「연도-00-00」 — 같은 해의 날짜 있는 증권보다 앞에 둔다.
-        const issueKey = b => b.issue_date || (isFinite(capsecIssueYear(b)) ? capsecIssueYear(b) + '-00-00' : '');
-        const dated = bs.filter(b => issueKey(b));
-        let latest = null;
-        dated.forEach(b => {
-          if (!latest || issueKey(b) > issueKey(latest) ||
-              (issueKey(b) === issueKey(latest) && Number(b.outstanding_eok) > Number(latest.outstanding_eok))) latest = b;
-        });
-        const total = all.reduce((a, b) => a + (isFinite(Number(b.face_eok)) ? Number(b.face_eok) : 0), 0);
-        // 잔액이 비어 있는(null·빈 칸·숫자가 아닌 표식, 예: 원장 미갱신) 증권도 콜일은 후보로 둔다 — 날짜만 보이고 금액은 생략.
-        //  잔액이 0 으로 확정된(상환 끝) 증권은 종전대로 후보가 아니다. 날짜 모양(YYYY-MM-DD)이 아닌 콜일은 후보가 아니다.
-        const amtOf = b => (b.outstanding_eok == null || b.outstanding_eok === '' || !isFinite(Number(b.outstanding_eok))) ? null : Number(b.outstanding_eok);
-        const isDate = x => typeof x === 'string' && /^\d{4}-\d{2}-\d{2}/.test(x);
-        const calls = all.filter(b => isDate(b.call_date) && b.call_date >= ref && (amtOf(b) == null || amtOf(b) > 0));
-        // 콜일 미공시(연도만) 증권: 그 해 12월 31일까지 후보
-        const yearCalls = all.filter(b => !isDate(b.call_date) && Number.isInteger(b.call_year) && (b.call_year + '-12-31') >= ref &&
-                                          (amtOf(b) == null || amtOf(b) > 0));
-        const sumOf = same => same.some(b => amtOf(b) == null) ? null : same.reduce((a, b) => a + amtOf(b), 0);
-        const firstDate = calls.length ? calls.map(b => b.call_date).sort()[0] : null;
-        const firstYear = yearCalls.length ? Math.min.apply(null, yearCalls.map(b => b.call_year)) : null;
-        let nextDate = null, nextYear = null, nextEok = null;
-        if (firstDate && (firstYear == null || Number(firstDate.slice(0, 4)) <= firstYear)) {
-          nextDate = firstDate;
-          nextEok = sumOf(calls.filter(b => b.call_date === nextDate));
-        } else if (firstYear != null) {
-          nextYear = firstYear;
-          nextEok = sumOf(yearCalls.filter(b => b.call_year === nextYear));
-        }
-        const asOfs = bs.map(b => b.as_of).filter(Boolean).sort();
-        return {
-          latest_coupon_pct: latest && latest.coupon_pct != null ? latest.coupon_pct : null,
-          latest_issue_date: latest ? (latest.issue_date || latest.issue_year + '년 (' + CAPSEC_UNDATED + ')') : null,
-          issued_total_eok: Math.round(total),
-          next_call_date: nextDate, next_call_year: nextYear, next_call_eok: nextEok == null ? null : Math.round(nextEok),
-          balance_as_of: asOfs.length ? asOfs[0] : null
-        };
-      };
-      return { hybrid: tierOf('hybrid'), subordinated: tierOf('subordinated'), as_of: ref || null };
+      if (!Array.isArray(list)) return [];
+      const key = b => b.issue_date ? String(b.issue_date) : capsecIssueYear(b) + '-00-00';
+      return CAPSEC_TIERS.map(([tier, label]) => ({ tier, label, list: list
+        .filter(b => b.tier === tier && isFinite(capsecIssueYear(b)) && isFinite(Number(b.face_eok)))
+        .sort((a, b) => key(a) < key(b) ? -1 : key(a) > key(b) ? 1 : 0) })).filter(g => g.list.length);
     }
 
-    // 큼직한 셀 2개 — 신종자본증권 / 후순위채(제목은 공시 표기). tier 객체가 null 이면 셀은 두고 가운데 '—'.
-    // 타임라인 JSON 이 없으면(sum 이 null) 영역을 숨긴다(빈 상자 금지).
-    function renderSecuritiesCells(sum) {
-      const wrap = document.getElementById('capsec-cells');
-      if (!sum) { wrap.hidden = true; return; }
-      wrap.hidden = false;
-      const esc = (x) => String(x).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-      const cell = (id, idx, title, t) => {
-        const el = document.getElementById(id);
-        if (!t) {
-          el.innerHTML = `<span class="capsec-title">${title}</span><span class="capsec-rate is-none" aria-label="${title} 없음">—</span>`;
-          return;
-        }
-        const rate = t.latest_coupon_pct == null ? '—' : Number(t.latest_coupon_pct).toFixed(2) + '%';
-        const issued = t.issued_total_eok == null ? '—' : fmtEokInt(t.issued_total_eok) + '억';
-        // 콜일만 있고 금액이 없거나(null·빈 칸·표식) 날짜 모양이 아니면 날짜만 / 대시로 그린다.
-        const callOk = typeof t.next_call_date === 'string' && /^\d{4}-\d{2}-\d{2}/.test(t.next_call_date);
-        const callAmt = (t.next_call_eok != null && t.next_call_eok !== '' && isFinite(Number(t.next_call_eok))) ? Number(t.next_call_eok) : null;
-        // 콜일 미공시(연도만)는 「2027년 (일자 미공시 · 459억)」
-        const callYear = !callOk && Number.isInteger(t.next_call_year) ? t.next_call_year : null;
-        const call = callOk
-          ? esc(t.next_call_date) + (callAmt == null ? '' : ' (' + fmtEokInt(callAmt) + '억)')
-          : callYear != null
-            ? callYear + '년 (' + CAPSEC_UNDATED + (callAmt == null ? '' : ' · ' + fmtEokInt(callAmt) + '억') + ')'
-            : '—';
-        const tip = [];
-        if (t.latest_issue_date) tip.push('최근 발행일 ' + esc(t.latest_issue_date));
-        const asOf = t.balance_as_of || sum.as_of;   // 그 증권 잔액의 가장 오래된 기준일(없으면 파일 기준일)
-        if (asOf) tip.push(esc(asOf) + ' 기준');
-        const hid = 'help-capsec-sum-' + idx;
-        const help = tip.length
-          ? `<span class="iq-help"><button type="button" class="iq-help-btn" aria-label="${title} 기준" aria-describedby="${hid}">?</button><span class="iq-help-pop" role="tooltip" id="${hid}">${tip.join(' · ')}</span></span>`
-          : '';
-        el.innerHTML = `<span class="capsec-title">${title}${help}</span>`
-          + `<span class="capsec-rate${t.latest_coupon_pct == null ? ' is-none' : ''}">${rate}</span>`
-          + `<span class="capsec-line">총발행액 : ${issued}</span>`
-          + `<span class="capsec-line">콜 상환 도래일 : ${call}</span>`;
+    // 일 단위가 있으면 YYYY-MM-DD, 연월까지면 YYYY-MM, 연도만 공시면 「2022년」, 없으면 「—」.
+    function capsecDateText(date, year) {
+      const m = /^\d{4}-\d{2}(-\d{2})?/.exec(typeof date === 'string' ? date : '');
+      if (m) return m[0];
+      return Number.isInteger(year) ? year + '년' : '—';
+    }
+
+    function renderCapsecTable(groups) {
+      const wrap = document.getElementById('capsec-table');
+      wrap.hidden = !groups.length;
+      if (!groups.length) { wrap.innerHTML = ''; return; }
+      const has = v => v != null && v !== '' && isFinite(Number(v));
+      // 추정 표시(owner 2026-12-01): * = 콜일을 발행일+5년으로 계산, ** = 원문에서 확정하지 못한 날짜. 표에 실제로 붙은 표시만 아래에 설명한다.
+      const used = { computed: false, unverified: false };
+      const mark = (text, kind) => {
+        if (!kind || text === '—') return text;
+        used[kind] = true;
+        return text + `<sup class="capsec-est">${kind === 'unverified' ? '**' : '*'}</sup>`;
       };
-      cell('capsec-cell-hybrid', 'hybrid', '신종자본증권', sum.hybrid);
-      cell('capsec-cell-sub', 'sub', '후순위채', sum.subordinated);
+      const body = groups.map((g, gi) => g.list.map((b, i) => {
+        // 콜일이 공시끼리 엇갈리는 증권(call_date_unconfirmed)은 일(日)을 확정으로 보이지 않게 연월까지만.
+        const call = b.call_date_unconfirmed === true && b.call_date ? String(b.call_date).slice(0, 7) : b.call_date;
+        const head = i === 0 ? `<th scope="rowgroup" rowspan="${g.list.length + 1}">${g.label}</th>` : '';
+        return `<tr${i === 0 && gi > 0 ? ' class="capsec-group-start"' : ''}>${head}`
+          + `<td>${mark(durEsc(capsecDateText(b.issue_date, capsecIssueYear(b))), b.dates_unverified ? 'unverified' : null)}</td>`
+          + `<td class="num">${has(b.face_eok) ? fmtEokInt(Number(b.face_eok)) : '—'}</td>`
+          + `<td class="num">${has(b.coupon_pct) ? Number(b.coupon_pct).toFixed(2) + '%' : '—'}</td>`
+          + `<td>${mark(durEsc(capsecDateText(call, b.call_year)), b.dates_unverified || b.call_date_unconfirmed === true ? 'unverified' : b.call_date_computed ? 'computed' : null)}</td></tr>`;
+      }).join('')
+        // 묶음의 마지막 줄 = 그 종류의 총발행액(액면 합 = 막대 합)
+        + `<tr class="capsec-subtotal"><td>총발행액</td><td class="num">${fmtEokInt(g.list.reduce((a, b) => a + Number(b.face_eok), 0))}</td><td></td><td></td></tr>`);
+      wrap.innerHTML = '<table><caption class="sr-only">자본성증권 발행 내역: 신종자본증권, 후순위채 순서이며 각각 발행일자 순</caption>'
+        + '<thead><tr><th scope="col">구분</th><th scope="col">발행일자</th><th scope="col">액면금액<wbr>(억원)</th>'
+        + '<th scope="col">발행금리</th><th scope="col">콜 상환 예정일</th></tr></thead>'
+        + body.map(rows => `<tbody>${rows}</tbody>`).join('') + '</table>'
+        + (used.computed ? '<div class="donut-note">* 추정: 공시에 콜 상환 날짜가 없어 발행일에 5년을 더해 계산했습니다.</div>' : '')
+        + (used.unverified ? '<div class="donut-note">** 추정: 공시 원문에서 확정하지 못한 날짜입니다(원문 미확인 또는 공시끼리 불일치).</div>' : '');
     }
 
     function updateCapsecPanel() {
       const company = document.getElementById('company').value;
       const placeholder = document.getElementById('capsec-placeholder');
-      const cells = document.getElementById('capsec-cells');
       if (!company) {
+        placeholder.textContent = '상단의 보험사를 선택하면 해당 보험사의 자본성증권 발행현황이 표시됩니다.';
         placeholder.style.display = 'block';
         document.getElementById('capsec-chart-wrap').style.display = 'none';
         document.getElementById('capsec-rate-note').hidden = true;
-        cells.hidden = true;
+        renderCapsecTable([]);
         if (capsecChart) { capsecChart.destroy(); capsecChart = null; }
         return;
       }
-      placeholder.style.display = 'none';
       const code = capsecCompanyCode(company);
-      renderCapsecChart(capsecSeries(capsecTimelineData, code), capsecRateSeries(capsecTimelineData, code));
-      renderSecuritiesCells(capsecTimelineData && code ? capsecCells(capsecTimelineData, code) : null);
+      const series = capsecSeries(capsecTimelineData, code);
+      // 파일은 읽었는데 그 회사의 증권이 없으면 빈 패널 대신 한 줄. 파일이 없으면 아무것도 그리지 않는다.
+      placeholder.textContent = '발행 내역이 없습니다.';
+      placeholder.style.display = capsecTimelineData && !series ? 'block' : 'none';
+      renderCapsecChart(series, capsecRateSeries(capsecTimelineData, code));
+      renderCapsecTable(capsecTableRows(capsecTimelineData, code));
     }
 
     // ===== 금리 민감도 패널 (시장금리 평행이동 충격) =====
@@ -2589,7 +2551,7 @@
       })
       .catch(() => {});
 
-    // 발행현황(누적 막대 + 큼직한 셀 2개의 원천, 증권 단위). 없거나 실패하면 이 패널의 차트·셀만 숨는다.
+    // 발행현황(누적 막대 + 증권별 표의 원천, 증권 단위). 없거나 실패하면 이 패널의 차트·표만 숨는다.
     fetch('kics_capital_securities_timeline.json')
       .then(r => r.ok ? r.json() : null)
       .then(d => {
