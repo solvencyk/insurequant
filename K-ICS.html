@@ -1606,7 +1606,7 @@
       return (m || 10) * p;
     }
 
-    // 발행현황 차트 전용 그리기: ① 선 밑에 배경색 테두리 ② 금리 숫자(겹치면 생략) ③ 범례 모양(막대 = 칸, 금리 = 선+점)
+    // 발행현황 차트 전용 그리기: ① 선 밑에 배경색 테두리 ② 범례 모양(막대 = 칸, 금리 = 선+점). 금리 숫자는 상시 표시 없이 커서(터치) 툴팁에만(owner 2026-12-01).
     function capsecChartPlugins(TH) {
       const halo = {
         id: 'capsecHalo',
@@ -1621,42 +1621,6 @@
             ctx.lineWidth = idx[k] - idx[k - 1] > 1 ? 3.5 : 6;   // 발행 없는 해를 건너는 점선 구간은 얇게
             ctx.beginPath(); ctx.moveTo(pts[k - 1].x, pts[k - 1].y); ctx.lineTo(pts[k].x, pts[k].y); ctx.stroke();
           }
-          ctx.restore();
-        }
-      };
-      // 같은 해 두 점은 높은 쪽 숫자를 위, 낮은 쪽을 아래. 다른 숫자·점과 겹치면 반대쪽, 그래도 겹치면 생략(툴팁에 남는다). 최근 해부터 자리를 준다.
-      const values = {
-        id: 'capsecRateValues',
-        afterDatasetsDraw(c) {
-          const sets = c.data.datasets.map((d, i) => ({ d, i })).filter(s => s.d.kind === 'rate' && c.isDatasetVisible(s.i));
-          c.$capsecLabels = [];
-          if (!sets.length) return;
-          const x = c.scales.x, area = c.chartArea, n = c.data.labels.length, slot = (x.right - x.left) / n;
-          const ctx = c.ctx, fs = slot < 36 ? 10 : 11, h = fs + 4;
-          const items = [], taken = [];
-          for (let i = n - 1; i >= 0; i--) {
-            const col = sets.map(s => ({ v: s.d.data[i], el: c.getDatasetMeta(s.i).data[i], color: s.d.borderColor })).filter(p => p.v != null);
-            col.sort((a, b) => a.el.y - b.el.y);
-            col.forEach((p, j) => { items.push({ p, up: j === 0 }); taken.push({ x: p.el.x, y: p.el.y, w: 9, h: 9 }); });
-          }
-          const hit = (a, b) => Math.abs(a.x - b.x) * 2 < a.w + b.w && Math.abs(a.y - b.y) * 2 < a.h + b.h;
-          ctx.save();
-          ctx.font = '600 ' + fs + 'px ' + Chart.defaults.font.family;
-          ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-          items.forEach(({ p, up }) => {
-            const text = p.v.toFixed(2) + (slot >= 48 ? '%' : '');
-            const w = Math.ceil(ctx.measureText(text).width) + 6;
-            const cx = Math.min(Math.max(p.el.x, area.left + w / 2), area.right - w / 2);
-            const box = (up ? [-1, 1] : [1, -1])
-              .map(dir => ({ x: cx, y: p.el.y + dir * (h / 2 + 7), w: w + 1, h: h + 1 }))
-              .find(b => b.y - h / 2 >= area.top - 8 && b.y + h / 2 <= area.bottom && !taken.some(r => hit(r, b)));
-            if (!box) return;
-            taken.push(box);
-            c.$capsecLabels.push({ x: cx, y: box.y, w, h, text });
-            ctx.fillStyle = TH.bg; ctx.fillRect(cx - w / 2, box.y - h / 2, w, h);
-            ctx.strokeStyle = p.color; ctx.lineWidth = 1; ctx.strokeRect(cx - w / 2 + 0.5, box.y - h / 2 + 0.5, w - 1, h - 1);
-            ctx.fillStyle = TH.text; ctx.fillText(text, cx, box.y + 0.5);
-          });
           ctx.restore();
         }
       };
@@ -1684,7 +1648,7 @@
           });
         }
       };
-      return [halo, values, legendKeys];
+      return [halo, legendKeys];
     }
 
     function renderCapsecChart(series, rates) {
