@@ -15,14 +15,13 @@
      id         기간 식별자. 「일주일간 보지 않기」를 누르면 이 값과 만료 시각을 localStorage 'iq_notice_snooze' 에 적어 7일간 안 뜬다. 그냥 닫으면 이번 탭 세션에서만 안 뜬다.
      showFrom   이 날짜(YYYY-MM-DD, 포함)부터 뜬다. 그 전에는 코드가 배포돼 있어도 안 뜬다(owner 2026-10-25: 즉시 켬, 시작일 10월 25일).
      hideAfter  이 날짜(YYYY-MM-DD, 포함)가 지나면 저절로 안 뜬다. 지난 안내가 남아 있지 않게 하는 안전장치.
+     lines      안내 문구 목록. 비어 있으면 기간 안이어도 어디에도 안 뜬다(알릴 것이 없을 때).
      두 날짜 모두 방문자 브라우저의 로컬 달력 날짜로 비교한다(시간대 변환 없음). 한국 방문자는 한국 시각 기준으로
      0시에 켜지고, 다른 시간대 방문자는 자기 달력 날짜가 showFrom 이 되는 때부터 보인다. */
   var NOTICE = {
     id: '2026-3Q',
     title: '2026 3분기 업데이트 안내',
-    lines: [
-      '2026.3Q 신계약 CSM배수는 월납 신규매출 자료 확보 후 업데이트 예정'
-    ],
+    lines: [],   // 2026-12-01: 3Q 신계약 CSM배수를 적재해 「업데이트 예정」 안내를 내렸다
     showFrom: '2026-10-25',
     hideAfter: '2026-12-31'
   };
@@ -860,7 +859,7 @@
     document.head.appendChild(st);
   }
   function mountNotice(){
-    if(!noticeEligible() || noticeOutOfWindow() || noticeSeen() || document.getElementById('iqNotice')) return;
+    if(!NOTICE.lines.length || !noticeEligible() || noticeOutOfWindow() || noticeSeen() || document.getElementById('iqNotice')) return;
     noticeCss();
     var prev = document.activeElement;
     var back = secEl('div', 'iq-modal-backdrop iq-notice'); back.id = 'iqNotice';

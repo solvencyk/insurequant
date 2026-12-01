@@ -292,7 +292,8 @@
     // D-2 후속(20260818, owner): X축(신계약CSM)은 이 상수와 분리됐다 — CSM_waterfall
     // 항목2(wfNbItem)가 소스라 이 배수 마스터보다 최신(2026.2Q)이라서다. NB_TARGET_Q는 이제 Y축
     // (배수) 전용 — X축 기준은 buildBubbleData()가 wfNbItem에서 회사별 최신으로 자동 도출한다.
-    const NB_TARGET_Q = '2026.2Q';
+    // 2026-12-01: KIDI 202609 적재(NB_CSM_multiple.json 2026.3Q 24행)로 2026.3Q 로 올린다.
+    const NB_TARGET_Q = '2026.3Q';
     // 푸터 "최신 공시 분기" — 이 페이지가 쓰는 두 마스터(K-ICS 트리맵 · CSM 버블) 중 더 최신 쪽으로
     // 데이터에서 도출(하드코딩 금지). 둘은 독립 로드라 각자 끝나는 대로 갱신.
     let _footerKicsQ = null, _footerWfQ = null;
@@ -1240,7 +1241,11 @@
             lines.push(`NB CSM 배수: ${d.multiple.toFixed(2)}× (${yNote})`);
             lines.push(`기말 CSM: ${d.closing != null ? Math.round(d.closing).toLocaleString() + '억' : '—'} (${cq})`);
             if (d.lagQ) lines.push(`⚠ ${d.lagQ} 미공시`);
-            if (d.multEstimated) lines.push(`⚠ ${NB_TARGET_Q} 미공시 — 연1회 공시사(배수)`);
+            if (d.multEstimated) {
+              // 「연1회 공시사」는 이월한 배수가 직전 연도 값일 때만. 같은 해의 앞 분기 값이면(2026.3Q KB라이프: 신계약 CSM 미접수) 그렇게 쓰지 않는다.
+              if (Math.floor(qkey(d.multPeriod) / 10) < Math.floor(qkey(NB_TARGET_Q) / 10)) lines.push(`⚠ ${NB_TARGET_Q} 미공시 — 연1회 공시사(배수)`);
+              else if (!d.lagQ) lines.push(`⚠ ${NB_TARGET_Q} 배수 미산출`);
+            }
             return lines.join('<br/>');
           }
         }),
