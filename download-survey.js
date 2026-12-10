@@ -42,6 +42,8 @@
     { name: "자본성증권발행현황", file: "public_exports/자본성증권발행현황.json", code: "CAPSEC", label: "자본성증권 발행현황 (증권별)" },
     { name: "자본비율전망", file: "public_exports/자본비율전망.json", code: "FWD", label: "자본비율 5년 전망 (2026~2030)" },
     { name: "금리듀레이션갭", file: "public_exports/금리듀레이션갭.json", code: "DGAP", label: "K-ICS 금리 듀레이션 갭" },
+    // 2026-12-10 추가. K-ICS.html 듀레이션 패널 「참고 금리」(국고채, 분기말)의 원천 — 듀레이션 산식과 별개인 참고 자료.
+    { name: "참고금리", file: "public_exports/참고금리.json", code: "REFRATE", label: "K-ICS 참고 금리 (국고채, 분기말)" },
     { name: "보험계약부채", file: "public_exports/보험계약부채.json", code: "ILP", label: "보험계약부채 (잔여보장·발생사고요소)" },
     { name: "보험금예실차비율", file: "public_exports/보험금예실차비율.json", code: "AE", label: "보험금 예실차비율 (연말 공시)" },
     // 2026-11-07 추가. IFRS17.html 섹션 2 구분 보기(유배당·무배당·변액)의 원천. 순서는 MASTERS 와 같다.

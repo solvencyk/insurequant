@@ -134,6 +134,33 @@
       #help-dur{top:auto;margin-top:28px;max-width:min(440px,100%)}
       #help-dur.iq-help-pop--up{margin-top:0}
     }
+    /* 참고 금리(국고채 10년): 기간 줄 오른쪽 끝의 토글(기본 꺼짐) · 켜면 차트가 위(자산·부채 듀레이션 선)·아래(갭 막대 + 금리 선) 두 개로 나뉘고 표 맨 아래에 금리 구간이 붙는다.
+       상태는 색만이 아니라 체크 상자·테두리 굵기·aria-pressed 로도 나타낸다. 새 색은 없고 common.css 토큰만 쓴다. */
+    .dur-pane{position:relative}
+    .dur-pane[hidden]{display:none}
+    .chart-container.dur-chart:not(.split) #dur-pane1{height:100%}
+    .chart-container.dur-chart.split{height:auto}
+    .chart-container.dur-chart.split #dur-pane1{height:170px}
+    .chart-container.dur-chart.split #dur-pane2{height:200px;border-top:1px solid var(--border);margin-top:2px;padding-top:2px}
+    .dur-chips{margin-left:auto}
+    .dur-chips[hidden]{display:none}
+    .dur-chip{display:inline-flex;align-items:center;gap:7px;min-height:36px;padding:6px 12px 6px 10px;border:1px solid var(--control-border);border-radius:999px;background:var(--bg);color:var(--muted);font:inherit;font-size:13.5px;font-weight:500;line-height:1.2;cursor:pointer;transition:background var(--t-fast,.15s),border-color var(--t-fast,.15s)}
+    .dur-chip:hover{border-color:var(--primary);color:var(--text)}
+    .dur-chip[aria-pressed="true"]{border:2px solid var(--primary);padding:5px 11px 5px 9px;background:var(--card);color:var(--text);font-weight:600}
+    .dur-chip:focus-visible,.dur-tag-btn:focus-visible{outline:2px solid var(--primary);outline-offset:2px}
+    .dur-chip .ck{flex:none;display:inline-flex;align-items:center;justify-content:center;width:16px;height:16px;border:1.5px solid var(--control-border);border-radius:4px;background:var(--bg);color:transparent}
+    .dur-chip[aria-pressed="true"] .ck{border-color:var(--primary);background:var(--primary);color:var(--on-primary)}
+    .dur-chip .ck svg{width:11px;height:11px;display:block}
+    .dur-chip .sw{flex:none;width:28px;height:14px;display:block;overflow:visible}
+    .dur-chip[aria-pressed="false"] .sw{opacity:.55}
+    .dur-chip .short{display:none}
+    #dur-table tr.dur-ref-title th,#dur-table tr.dur-ref-title td{border-top:2px solid var(--muted);background:var(--card);font-weight:600;font-size:12px;color:var(--muted)}
+    #dur-table tr.dur-ref-sub th{padding-left:24px;color:var(--muted);font-size:12px}
+    #dur-table tr.dur-ref-sub td{color:var(--muted);font-size:12px}
+    .dur-tag-btn{display:inline-flex;align-items:center;gap:3px;margin-left:6px;padding:0 7px;min-height:20px;border:1px solid var(--control-border);border-radius:999px;background:var(--bg);color:var(--muted);font:inherit;font-size:11px;line-height:16px;cursor:pointer;vertical-align:1px}
+    .dur-tag-btn:hover{border-color:var(--primary);color:var(--text)}
+    .dur-tag-btn[aria-expanded="true"]{border:2px solid var(--primary);padding:0 6px;color:var(--text);font-weight:600;background:var(--card)}
+    .dur-tag-btn .pm{font-weight:700;font-size:12px}
     .sens-kpi{display:inline-block;border:1px solid var(--border);border-radius:8px;background:var(--bg);padding:8px 14px;font-size:13px}
     .sens-kpi-delta{font-weight:700;font-size:16px;font-variant-numeric:tabular-nums;margin-left:4px}
     .sens-kpi .sub{display:block;color:var(--muted);font-size:11px;font-weight:400;margin-top:2px}
@@ -153,6 +180,13 @@
       .panel h2{font-size:17px}
       .chart-container{height:360px;padding:8px}
       .chart-container.dur-chart{height:320px}
+      .chart-container.dur-chart.split #dur-pane1{height:150px}
+      .chart-container.dur-chart.split #dur-pane2{height:215px}
+      #sec-dur .controls{flex-wrap:nowrap}
+      .dur-chip{font-size:12.5px;padding:5px 9px 5px 7px;gap:5px;min-height:34px}
+      .dur-chip[aria-pressed="true"]{padding:4px 8px 4px 6px}
+      .dur-chip .sw,.dur-chip .long{display:none}
+      .dur-chip .short{display:inline}
       .forward-chart{height:340px;padding:8px}
       .capsec-chart{height:360px;padding:8px 4px 4px}
       .sens-chart{height:260px}
@@ -330,8 +364,12 @@
               <option value="year">연도</option>
             </select>
           </div>
+          <div class="dur-chips" id="dur-chips" hidden></div>
         </div>
-        <div class="chart-container dur-chart" id="dur-chart-wrap"><canvas id="dur-chart" role="img" aria-label="자산·부채 듀레이션(선)과 듀레이션 갭(막대) 추이 차트"></canvas></div>
+        <div class="chart-container dur-chart" id="dur-chart-wrap">
+          <div class="dur-pane" id="dur-pane1"><canvas id="dur-chart" role="img" aria-label="자산·부채 듀레이션(선)과 듀레이션 갭(막대) 추이 차트"></canvas></div>
+          <div class="dur-pane" id="dur-pane2" hidden><canvas id="dur-chart2" role="img" aria-label="듀레이션 갭과 국고채 10년 금리 추이 차트"></canvas></div>
+        </div>
         <div class="dur-meta" id="dur-meta"></div>
         <div class="table-container" id="dur-table" tabindex="0" role="region" aria-label="자산·부채 듀레이션 기간별 표(좁은 화면에서는 가로로 스크롤)"></div>
         <ul class="dur-foot" id="dur-foot"></ul>
@@ -1938,9 +1976,36 @@
     // 산식(데이터 쪽 정의): D = (V_금리하락 − V_금리상승) ÷ (2% × V_충격전), 갭 = D_자산 − 부채/금리부자산 × D_부채.
     // 자산 쪽 V 는 금리부자산(자산총계 − 주식·부동산), 부채 쪽은 부채총계 그대로다. 듀레이션·비율·갭은 데이터 값을
     // 그대로 표시하고(화면 재계산 없음), 화면에서 하는 계산은 순자산(자산총계 − 부채총계)과 충격전 대비 변화·변화율뿐이다.
-    let durGapLoaded = false, durChart = null;
+    let durGapLoaded = false, durChart = null, durChart2 = null, durNoAnim = false;
     const DUR_SHOCKS = ['평균회귀', '금리상승', '금리하락', '금리평탄', '금리경사'];
     const durSubOpen = { asset: false, excl: false, ib: false, liab: false, net: false };
+
+    // 참고 금리(국고채): kics_ref_rates.json(공시분기별 한 행). 듀레이션·갭 산식과 무관한 참고 정보이고, 파일이 없거나 값이 없으면 이 기능만 조용히 숨는다.
+    // 토글 = 차트에 10년물 선 + 표 맨 아래 「국고채 10년 (%)」 행(기본 꺼짐). 표의 「참고 ±」 칩 = 3·5·10·20·30년과 「20년−3년 (bp)」 펼침.
+    // 보기(반기·연도)가 고른 공시분기마다 그 분기 자신의 행을 쓴다 — 연도 보기는 연말(4Q) 행과 최신 분기 행이다.
+    let durRates = null;
+    const durRate = { on: false, all: false };
+    const DUR_TENORS = [['국고채3년', '3년'], ['국고채5년', '5년'], ['국고채10년', '10년'], ['국고채20년', '20년'], ['국고채30년', '30년']];
+    function durRateAt(q, key) {
+      const r = durRates && durRates[q];
+      return r ? durVal(r, key) : null;
+    }
+    // 보이는 분기 중 10년 값이 하나라도 있어야 토글을 낸다.
+    function durRateAvailable(periods) {
+      return periods.some(q => durRateAt(q, '국고채10년') != null);
+    }
+    // 금리 값은 소수 셋째 자리까지(JSON 숫자라 3.650 이 3.65 로 읽히므로 자리를 고정한다). 음수는 △.
+    const durRatePct = v => v == null ? '—' : durFixed(v, 3);
+    // bp 차이: 셋째 자리 % 값을 정수(천분의 1 %)로 바꿔 빼서 부동소수점 잡음을 없앤다. 1bp = 0.01%p.
+    function durBp(a, b) {
+      if (a == null || b == null) return null;
+      return (Math.round(a * 1000) - Math.round(b * 1000)) / 10;
+    }
+    function durSigned(b, dp) {
+      if (b == null) return '—';
+      const s = Math.abs(b).toFixed(dp);
+      return /[1-9]/.test(s) ? (b < 0 ? '△' : '+') + s : s;
+    }
 
     function durEsc(s) {
       return String(s).replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
@@ -1959,6 +2024,7 @@
 
     function durDestroyChart() {
       if (durChart) { durChart.destroy(); durChart = null; }
+      if (durChart2) { durChart2.destroy(); durChart2 = null; }
     }
 
     function durHideAll(msg) {
@@ -1992,19 +2058,39 @@
         }
         const rows = periods.map(q => all.find(r => r['공시분기'] === q));
         const hasEx = rows.some(durHasExclusion);
+        const rateAvail = durRateAvailable(periods), rateOn = durRate.on && rateAvail;
         document.getElementById('dur-placeholder').style.display = 'none';
         document.getElementById('dur-body').style.display = '';
-        renderDurationMeta(hasEx);
-        renderDurationTable(periods, rows, hasEx);
-        renderDurationChart(company, periods, rows);
+        renderDurationPick(periods);
+        renderDurationMeta(hasEx, rateOn, rateAvail);
+        renderDurationTable(periods, rows, hasEx, rateOn);
+        renderDurationChart(company, periods, rows, rateOn);
       } catch (err) {
         console.error('renderDurationSection failed', err);
         durHideAll('자산·부채 듀레이션을 불러오는 중 오류가 발생했습니다.');
       }
     }
 
+    // 기간 줄 오른쪽 끝의 「참고 금리」 토글(button + aria-pressed). 금리 자료가 없거나 이 회사가 보는 분기에 값이 없으면 통째로 숨긴다.
+    const DUR_CHECK = '<span class="ck" aria-hidden="true"><svg viewBox="0 0 12 12" focusable="false"><path d="M2 6.4 L4.8 9 L10 3.2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>';
+    const DUR_RATE_SWATCH = '<svg class="sw" viewBox="0 0 28 14" aria-hidden="true" focusable="false"><line x1="1" y1="7" x2="27" y2="7" stroke="var(--ink-strong)" stroke-width="2.5" stroke-dasharray="7 4"/><path d="M14 2 L19 7 L14 12 L9 7 Z" fill="var(--ink-strong)"/></svg>';
+    function renderDurationPick(periods) {
+      const box = document.getElementById('dur-chips');
+      if (!durRateAvailable(periods)) { box.hidden = true; box.innerHTML = ''; return; }
+      box.hidden = false;
+      box.innerHTML = '<button type="button" class="dur-chip" id="dur-rate-toggle" aria-label="참고 금리 (국고채 10년) 표시" title="참고 금리: 국고채 10년" aria-pressed="' + durRate.on + '">'
+        + DUR_CHECK + DUR_RATE_SWATCH + '<span class="long">참고 금리 (국고채 10년)</span><span class="short">참고 금리</span></button>';
+      document.getElementById('dur-rate-toggle').addEventListener('click', () => {
+        durRate.on = !durRate.on;
+        durNoAnim = true; // 켜고 끌 때 차트가 새로 자라는 모션 없이 바로 바뀐다
+        renderDurationSection();
+        const b = document.getElementById('dur-rate-toggle');
+        if (b) b.focus();
+      });
+    }
+
     // 출처 한 줄 + 이 섹션의 유일한 「?」 + 단위.
-    function renderDurationMeta(hasEx) {
+    function renderDurationMeta(hasEx, rateOn, rateAvail) {
       const base = hasEx ? '금리부자산' : '자산총계';
       const head = t => '<b class="dur-help-h">' + t + '</b>';
       const help = head('산식')
@@ -2019,6 +2105,9 @@
         + head('표')
         + '금액 행은 충격전 값입니다. +를 눌러 나오는 칸의 아랫줄은 충격전 대비 변화(변화율)이며, 충격전이 0 이하이면 변화율은 뺍니다.<br>'
         + '순자산 = 자산총계 − 부채총계(화면 계산). 반올림 때문에 끝자리가 1 차이 날 수 있습니다.'
+        + (rateAvail ? head('참고 금리')
+          + '금융투자협회 채권정보센터 채권시가평가수익률(평가사 5사 평균) 중 국고채 값이며, 각 공시 시점의 마지막 영업일 기준입니다. 참고 정보이며 듀레이션 산식(공시 시나리오 ÷2%)과 별개입니다.<br>'
+          + '위쪽 「참고 금리」를 켜면 차트가 위·아래 둘로 나뉩니다. 위는 자산·부채 듀레이션, 아래는 듀레이션 갭(왼쪽 축)과 국고채 10년(오른쪽 축, %)입니다. 표 맨 아래에도 국고채 10년(%)이 나옵니다. 표의 「참고」를 누르면 3·5·10·20·30년(%)과 20년−3년 차이(bp)가 모두 보입니다. 1bp = 0.01%p 입니다.' : '')
         + (hasEx ? '<br>주식·부동산 0 은 공시 표의 해당 행에 금액이 없다는 뜻이며, 보유하지 않는다는 뜻은 아닙니다. 공시 표에 담는 범위가 회사·분기마다 다를 수 있습니다.' : '')
         + head('기준')
         + '자료: 정기경영공시 「금리위험액 현황」<br>'
@@ -2027,13 +2116,13 @@
             : '금리충격(K-ICS 상승·하락, 만기별 크기가 다름)이 달라, 개정안(시장금리 ±100bp) 기준 값과 정확히 같지 않을 수 있습니다.');
       document.getElementById('dur-meta').innerHTML =
         '<span>자료: 정기경영공시 「금리위험액 현황」 · 듀레이션·갭은 자체 산출'
-        + '<span class="iq-help"><button type="button" class="iq-help-btn" aria-label="자산·부채 듀레이션 산식과 기준" aria-describedby="help-dur">?</button>'
+        + '<span class="iq-help"><button type="button" class="iq-help-btn" aria-label="' + (rateAvail ? '자산·부채 듀레이션 산식과 참고 금리 설명' : '자산·부채 듀레이션 산식과 기준') + '" aria-describedby="help-dur">?</button>'
         + '<span class="iq-help-pop" role="tooltip" id="help-dur">' + help + '</span></span></span>'
-        + '<span>(단위: 억원, 듀레이션은 년)</span>';
+        + '<span>(단위: 억원, 듀레이션은 년' + (rateOn ? ', 금리는 %' : '') + ')</span>';
     }
 
     // 기간별 표(과거 → 최신). 금액 단위는 억원 그대로라 환산하지 않는다. 변화율은 충격전이 0 이하이면 뺀다.
-    function renderDurationTable(periods, rows, hasEx) {
+    function renderDurationTable(periods, rows, hasEx, rateOn) {
       const col = prefix => (row, s) => durVal(row, prefix + '_' + s);
       const netOf = (row, s) => {
         const a = durVal(row, '자산_' + s), l = durVal(row, '부채_' + s);
@@ -2077,7 +2166,7 @@
         return {nums, texts, cells: empty.length ? empty : ['듀레이션갭']};
       });
 
-      let html = '<table><caption class="sr-only">기간별 듀레이션 갭·자산 듀레이션·부채 듀레이션과 자산·부채 금액(억원, 충격전)</caption>'
+      let html = '<table><caption class="sr-only">기간별 듀레이션 갭·자산 듀레이션·부채 듀레이션' + (rateOn ? '·참고 금리(국고채)' : '') + '과 자산·부채 금액(억원, 충격전)</caption>'
         + '<thead><tr><th scope="col">항목명</th>' + periods.map(q => '<th scope="col">' + durEsc(q) + '</th>').join('') + '</tr></thead><tbody>';
       metrics.forEach(m => {
         html += '<tr' + (m.cls ? ' class="' + m.cls + '"' : '') + '><th scope="row">' + m.label + '</th>';
@@ -2122,10 +2211,30 @@
           html += '</tr>';
         });
       });
+      // 참고 금리 구간(표 맨 아래): 켜면 국고채 10년 한 행, 소제목의 「참고 ±」 칩을 누르면 3·5·10·20·30년과 20년−3년.
+      if (rateOn) {
+        html += '<tr class="dur-ref-title"><th scope="row">참고 금리<button type="button" class="dur-tag-btn" id="dur-ref-btn" aria-expanded="' + durRate.all + '" aria-label="참고 금리 '
+          + (durRate.all ? '10년만 보기' : '3·5·10·20·30년 모두 보기') + '">참고 <span class="pm" aria-hidden="true">' + (durRate.all ? '−' : '+') + '</span></button></th>'
+          + '<td colspan="' + periods.length + '"></td></tr>';
+        DUR_TENORS.filter(t => durRate.all || t[0] === '국고채10년').forEach(t => {
+          html += '<tr><th scope="row">국고채 ' + t[1] + ' (%)</th>' + periods.map(q => '<td>' + durRatePct(durRateAt(q, t[0])) + '</td>').join('') + '</tr>';
+        });
+        if (durRate.all) {
+          html += '<tr class="dur-ref-sub"><th scope="row">20년−3년 (bp)</th>'
+            + periods.map(q => '<td>' + durSigned(durBp(durRateAt(q, '국고채20년'), durRateAt(q, '국고채3년')), 1) + '</td>').join('') + '</tr>';
+        }
+      }
       html += '</tbody></table>';
 
       const tbl = document.getElementById('dur-table');
       tbl.innerHTML = html;
+      const refBtn = document.getElementById('dur-ref-btn');
+      if (refBtn) refBtn.addEventListener('click', () => {
+        durRate.all = !durRate.all;
+        renderDurationSection();
+        const b = document.getElementById('dur-ref-btn');
+        if (b) b.focus();
+      });
       tbl.querySelectorAll('.subtoggle').forEach(btn => {
         btn.addEventListener('click', () => {
           const g = btn.dataset.group;
@@ -2139,7 +2248,8 @@
         });
       });
       document.getElementById('dur-foot').innerHTML = notes.map((n, i) =>
-        '<li>' + (i + 1) + ') ' + n.periods.map(durEsc).join(', ') + ': ' + durEsc(n.text) + '</li>').join('');
+        '<li>' + (i + 1) + ') ' + n.periods.map(durEsc).join(', ') + ': ' + durEsc(n.text) + '</li>').join('')
+        + (rateOn ? '<li>참고 금리: 금융투자협회 채권정보센터 채권시가평가수익률(평가사 5사 평균), 분기말 영업일 기준</li>' : '');
     }
 
     // 선 색 — 맨 위 지급여력비율 추이 차트의 민트·핑크. Deep 은 같은 색의 진한 톤(밝은 바탕에서 점 테두리).
@@ -2187,14 +2297,14 @@
     }
 
     // 오른쪽 축(막대): 0 을 반드시 품는다(막대는 0 에서 시작). 막대와 값 글자가 아래쪽 구역 안에 들어오게 위를 비운다.
-    function durBarScale(vals, hasLines) {
+    function durBarScale(vals, hasLines, topOverride) {
       if (!vals.length) return {min: 0, max: 1, ticks: []};
       let lo = Math.min(0, ...vals), hi = Math.max(0, ...vals);
       if (hi - lo < DUR_BAND.minSpan) {
         const add = DUR_BAND.minSpan - (hi - lo);
         if (lo === 0) hi += add; else if (hi === 0) lo -= add; else { lo -= add / 2; hi += add / 2; }
       }
-      const top = hasLines ? DUR_BAND.barTop : 0.97;
+      const top = topOverride != null ? topOverride : (hasLines ? DUR_BAND.barTop : 0.97);
       const b0 = lo < 0 ? DUR_BAND.label : 0;
       const b1 = top - (hi > 0 ? DUR_BAND.label : 0);
       const R = (hi - lo) / (b1 - b0);
@@ -2230,6 +2340,38 @@
       }
     };
 
+    // 금리 켬(2분할)의 아래 차트: 왼쪽 축 = 갭 막대(0 기준, 아래 구역), 오른쪽 축 = 국고채 10년(위 구역, 눈금 표시). 두 구역이 서로 겹치지 않게 나눈다.
+    const DUR_SPLIT = {barTop: 0.46, rate: [0.58, 0.97]};
+    function durRateScale(vals) {
+      let lo = Math.min(...vals), hi = Math.max(...vals);
+      if (hi - lo < 0.2) { const mid = (hi + lo) / 2; lo = mid - 0.1; hi = mid + 0.1; }
+      const b = DUR_SPLIT.rate;
+      const R = (hi - lo) / ((b[1] - 0.1) - b[0]), min = lo - b[0] * R;
+      return {min, max: min + R, ticks: durTicks(lo, hi, 2, min + (b[0] - 0.03) * R, min + b[1] * R)};
+    }
+    // 두 차트의 plot 좌우가 같아야 같은 분기가 같은 세로선에 선다: 양쪽 y 축 폭을 고정한다(창 폭이 바뀌어도 afterFit 이 매번 다시 읽는다).
+    const durSplitAxisW = () => window.innerWidth <= 640 ? 60 : 72;
+
+    // 금리 선의 직접 표시: 점 위 값(소수 셋째 자리, 좁으면 글자를 줄이고 그래도 안 들어가면 적지 않는다 — 툴팁·표에는 남는다).
+    const durRateLabelPlugin = {
+      id: 'durRateLabel',
+      afterDatasetsDraw(c, args, opts) {
+        const i = c.data.datasets.findIndex(d => d.durRate);
+        if (i < 0 || !c.isDatasetVisible(i)) return;
+        const ds = c.data.datasets[i], pts = c.getDatasetMeta(i).data, ctx = c.ctx;
+        const room = c.scales.x.width / Math.max(1, pts.length) - 2;
+        const texts = ds.data.map(v => v == null ? null : durFixed(v, 3));
+        ctx.save();
+        const fam = Chart.defaults.font.family;
+        const size = [11, 10, 9].find(sz => { ctx.font = '600 ' + sz + 'px ' + fam; return texts.every(t => t == null || ctx.measureText(t).width <= room); });
+        if (size) {
+          ctx.font = '600 ' + size + 'px ' + fam; ctx.fillStyle = opts.color; ctx.textAlign = 'center'; ctx.textBaseline = 'bottom';
+          texts.forEach((t, k) => { if (t != null && pts[k]) ctx.fillText(t, pts[k].x, pts[k].y - ds.pointRadius - 4); });
+        }
+        ctx.restore();
+      }
+    };
+
     // 범례 표시: 선 계열 = 실제 선 모양 + 점 모양, 갭 = 막대 한 칸. 기본 상자는 투명하게 두고 그 자리에 그린다.
     const durLegendPlugin = {
       id: 'durLegend',
@@ -2259,12 +2401,14 @@
       }
     };
 
-    // 혼합 차트: 듀레이션 갭 = 오른쪽 축 막대(0 기준, 키컬러 한 색), 자산 듀레이션(민트 실선·원)과
+    // 혼합 차트(금리 꺼짐 = 기본): 듀레이션 갭 = 오른쪽 축 막대(0 기준, 키컬러 한 색), 자산 듀레이션(민트 실선·원)과
     // 부채 듀레이션(핑크 실선·세모) = 왼쪽 축 선. 값이 없으면 선을 끊고 막대를 비운다(0 아님). 극단값도 자르지 않는다.
-    function renderDurationChart(company, periods, rows) {
+    // 금리 켬(참고 금리 토글) = 두 차트로 나눈다: 위 = 자산·부채 듀레이션 선(왼쪽 축 년), 아래 = 갭 막대(왼쪽 축 년, 0 기준) + 국고채 10년 선(오른쪽 축 %).
+    function renderDurationChart(company, periods, rows, rateOn) {
       durDestroyChart();
       const wrap = document.getElementById('dur-chart-wrap');
       const canvas = document.getElementById('dur-chart');
+      const pane1 = document.getElementById('dur-pane1'), pane2 = document.getElementById('dur-pane2');
       const TH = window.IQTheme ? IQTheme.chart()
         : {dark: false, bg: '#ffffff', text: '#18181b', muted: '#63666b', grid: '#e4e4e2', primary: '#0f6e68'};
       const C = DUR_COLOR;
@@ -2291,8 +2435,16 @@
       wrap.style.display = '';
       const lineVals = datasets[1].data.concat(datasets[2].data).filter(v => v != null);
       const barVals = gap.filter(v => v != null);
-      const left = durLineScale(lineVals, barVals.length > 0);
-      const right = durBarScale(barVals, lineVals.length > 0);
+      // 참고 금리(국고채 10년): 값이 하나도 없으면 그리지 않는다(그때는 금리 꺼짐과 같은 단일 차트).
+      const rateVals = periods.map(q => durRateAt(q, '국고채10년'));
+      const rv = rateVals.filter(v => v != null);
+      const split = !!rateOn && rv.length > 0;
+      // 단일 ↔ 2분할은 같은 작업 안에서 클래스·차트를 함께 바꿔 중간 상태가 그려지지 않는다. 토글로 바뀐 직후에는 막대·선이 자라는 애니메이션도 끈다.
+      const noAnim = split || durNoAnim;
+      durNoAnim = false;
+      wrap.classList.toggle('split', split);
+      pane2.hidden = !split;
+      pane1.hidden = split && lineVals.length === 0;
       // 눈금: 값이 아주 작은 회사에서도 눈금이 같은 숫자로 뭉개지지 않게 소수 넷째 자리까지 허용한다.
       const axisNum = v => (v < 0 ? '△' : '') + Math.abs(v).toLocaleString('ko-KR', {maximumFractionDigits: 4});
       const yScale = (s, position, title, align, grid) => ({
@@ -2303,44 +2455,143 @@
         border: {display: false},
         grid: Object.assign({drawTicks: false}, grid)
       });
-      canvas.setAttribute('aria-label', shortName(company) + ' 자산·부채 듀레이션 추이 차트 ('
-        + periods[0] + '~' + periods[periods.length - 1] + '). 자산 듀레이션은 민트색 실선과 원, 부채 듀레이션은 핑크색 실선과 세모로 왼쪽 축에, '
-        + '듀레이션 갭은 오른쪽 축의 녹색 막대(0 위는 양수, 아래는 음수)로 표시합니다. 값은 아래 표와 같습니다.');
-      durChart = new Chart(canvas.getContext('2d'), {
+      if (!split) {
+        const left = durLineScale(lineVals, barVals.length > 0);
+        const right = durBarScale(barVals, lineVals.length > 0);
+        canvas.setAttribute('aria-label', shortName(company) + ' 자산·부채 듀레이션 추이 차트 ('
+          + periods[0] + '~' + periods[periods.length - 1] + '). 자산 듀레이션은 민트색 실선과 원, 부채 듀레이션은 핑크색 실선과 세모로 왼쪽 축에, '
+          + '듀레이션 갭은 오른쪽 축의 녹색 막대(0 위는 양수, 아래는 음수)로 표시합니다. 값은 아래 표와 같습니다.');
+        durChart = new Chart(canvas.getContext('2d'), {
+          type: 'bar',
+          data: {labels: periods, datasets},
+          plugins: [durBarValuePlugin, durLegendPlugin],
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            ...(noAnim ? {animation: false} : {}),
+            plugins: {
+              durBarValue: {color: TH.text},
+              legend: {position: 'top', labels: {
+                boxWidth: 30, boxHeight: 12,
+                sort: (a, b) => a.datasetIndex - b.datasetIndex,
+                generateLabels: c => Chart.defaults.plugins.legend.labels.generateLabels(c)
+                  .map(it => Object.assign(it, {fillStyle: 'transparent', strokeStyle: 'transparent', lineWidth: 0, lineDash: []}))
+              }},
+              tooltip: {
+                mode: 'index',
+                intersect: false,
+                usePointStyle: true,
+                itemSort: (a, b) => a.datasetIndex - b.datasetIndex,
+                callbacks: {
+                  label: c => c.dataset.label + ': ' + (c.parsed.y == null ? '—' : durFixed(c.parsed.y, 2) + '년'),
+                  labelPointStyle: c => ({pointStyle: c.dataset.type === 'bar' ? 'rect' : c.dataset.pointStyle, rotation: 0}),
+                  labelColor: c => ({borderColor: c.dataset.borderColor,
+                    backgroundColor: c.dataset.type === 'bar' ? c.dataset.backgroundColor : c.dataset.borderColor})
+                }
+              }
+            },
+            scales: {
+              y: yScale(left, 'left', '듀레이션 (년)', 'end', {color: TH.grid}),
+              y1: yScale(right, 'right', '듀레이션 갭 (년)', 'start',
+                {color: c => (c.tick && c.tick.value === 0) ? TH.muted : TH.grid}),
+              x: {offset: true, grid: {display: false}}
+            },
+            interaction: {mode: 'index', intersect: false}
+          }
+        });
+        return;
+      }
+
+      // ---- 금리 켬: 위 차트(자산·부채 듀레이션 선) + 아래 차트(갭 막대 + 국고채 10년 선) ----
+      const ink = TH.ink || TH.text;
+      const fixedAxis = (s, position, title, align, grid, color) => ({
+        type: 'linear', position, min: s.min, max: s.max, display: true,
+        title: {display: s.ticks.length > 0, text: title, align, color},
+        afterBuildTicks: scale => { scale.ticks = s.ticks.map(value => ({value})); },
+        afterFit: scale => { scale.width = durSplitAxisW(); },
+        ticks: {callback: v => axisNum(v), autoSkip: false, padding: 6, color},
+        border: {display: false},
+        grid: Object.assign({drawTicks: false}, grid)
+      });
+      const spacerAxis = () => ({type: 'linear', position: 'right', display: true, min: 0, max: 1,
+        afterBuildTicks: scale => { scale.ticks = []; }, afterFit: scale => { scale.width = durSplitAxisW(); },
+        border: {display: false}, grid: {display: false}});
+      const yearLabel = c => c.dataset.label + ': ' + (c.parsed.y == null ? '—' : durFixed(c.parsed.y, 2) + '년');
+      const tipCommon = {
+        mode: 'index', intersect: false, usePointStyle: true,
+        itemSort: (a, b) => a.datasetIndex - b.datasetIndex
+      };
+      const pointOf = c => ({pointStyle: c.dataset.type === 'bar' ? 'rect' : c.dataset.pointStyle, rotation: 0});
+      const colorOf = c => ({borderColor: c.dataset.borderColor,
+        backgroundColor: c.dataset.type === 'bar' ? c.dataset.backgroundColor : c.dataset.borderColor});
+      const span = periods[0] + '~' + periods[periods.length - 1];
+
+      // 위: 자산·부채 듀레이션 선. x 라벨은 아래 차트에만 둔다(지면 절약). 범례는 기존 단일 차트와 같은 선 모양 표시.
+      if (lineVals.length) {
+        const top = durLineScale(lineVals, false);
+        canvas.setAttribute('aria-label', shortName(company) + ' 자산·부채 듀레이션 추이 차트 (' + span
+          + '). 자산 듀레이션은 민트색 실선과 원, 부채 듀레이션은 핑크색 실선과 세모로 왼쪽 축에 표시합니다. 아래 차트에 듀레이션 갭과 참고 금리가 이어집니다. 값은 아래 표와 같습니다.');
+        durChart = new Chart(canvas.getContext('2d'), {
+          type: 'line',
+          data: {labels: periods, datasets: datasets.slice(1)},
+          plugins: [durLegendPlugin],
+          options: {
+            responsive: true, maintainAspectRatio: false, animation: false,
+            layout: {padding: {top: 0, bottom: 2}},
+            plugins: {
+              legend: {position: 'top', labels: {
+                boxWidth: 30, boxHeight: 12, padding: 4,
+                sort: (a, b) => a.datasetIndex - b.datasetIndex,
+                generateLabels: c => Chart.defaults.plugins.legend.labels.generateLabels(c)
+                  .map(it => Object.assign(it, {fillStyle: 'transparent', strokeStyle: 'transparent', lineWidth: 0, lineDash: []}))
+              }},
+              tooltip: Object.assign({}, tipCommon, {callbacks: {label: yearLabel, labelPointStyle: pointOf, labelColor: colorOf}})
+            },
+            interaction: {mode: 'index', intersect: false},
+            scales: {
+              x: {display: false, offset: true},
+              y: fixedAxis(top, 'left', '듀레이션 (년)', 'center', {color: TH.grid}, TH.muted),
+              y1: spacerAxis()
+            }
+          }
+        });
+      }
+
+      // 아래: 갭 막대(왼쪽 축, 0 기준, 아래 구역) + 국고채 10년(오른쪽 축 %, 위 구역, 눈금 표시)
+      const canvas2 = document.getElementById('dur-chart2');
+      const gapDs = Object.assign({}, datasets[0], {yAxisID: 'y'});
+      const rateDs = {type: 'line', label: '참고 금리 (국고채 10년)', data: rateVals, yAxisID: 'y1', durRate: true,
+        borderColor: ink, backgroundColor: ink, borderWidth: 2, borderDash: [7, 4], pointStyle: 'rectRot', pointRadius: 5, pointHoverRadius: 7,
+        pointBackgroundColor: ink, pointBorderColor: TH.bg, pointBorderWidth: 1, tension: 0, fill: false, spanGaps: false, order: 3, clip: false};
+      const gapScale = barVals.length ? durBarScale(barVals, true, DUR_SPLIT.barTop) : {min: 0, max: 1, ticks: []};
+      const rateScale = durRateScale(rv);
+      canvas2.setAttribute('aria-label', shortName(company) + ' 듀레이션 갭과 참고 금리 추이 차트 (' + span
+        + '). 듀레이션 갭은 왼쪽 축의 녹색 막대(0 위는 양수, 아래는 음수), 국고채 10년 금리는 오른쪽 축(%)의 점선과 마름모로 점마다 값을 적어 표시합니다. 값은 아래 표와 같습니다.');
+      durChart2 = new Chart(canvas2.getContext('2d'), {
         type: 'bar',
-        data: {labels: periods, datasets},
-        plugins: [durBarValuePlugin, durLegendPlugin],
+        data: {labels: periods, datasets: [gapDs, rateDs]},
+        plugins: [durBarValuePlugin, durRateLabelPlugin],
         options: {
-          responsive: true,
-          maintainAspectRatio: false,
+          responsive: true, maintainAspectRatio: false, animation: false,
+          layout: {padding: {top: 4}},
           plugins: {
             durBarValue: {color: TH.text},
-            legend: {position: 'top', labels: {
-              boxWidth: 30, boxHeight: 12,
-              sort: (a, b) => a.datasetIndex - b.datasetIndex,
-              generateLabels: c => Chart.defaults.plugins.legend.labels.generateLabels(c)
-                .map(it => Object.assign(it, {fillStyle: 'transparent', strokeStyle: 'transparent', lineWidth: 0, lineDash: []}))
-            }},
-            tooltip: {
-              mode: 'index',
-              intersect: false,
-              usePointStyle: true,
-              itemSort: (a, b) => a.datasetIndex - b.datasetIndex,
-              callbacks: {
-                label: c => c.dataset.label + ': ' + (c.parsed.y == null ? '—' : durFixed(c.parsed.y, 2) + '년'),
-                labelPointStyle: c => ({pointStyle: c.dataset.type === 'bar' ? 'rect' : c.dataset.pointStyle, rotation: 0}),
-                labelColor: c => ({borderColor: c.dataset.borderColor,
-                  backgroundColor: c.dataset.type === 'bar' ? c.dataset.backgroundColor : c.dataset.borderColor})
-              }
-            }
+            durRateLabel: {color: ink},
+            legend: {display: false},
+            tooltip: Object.assign({}, tipCommon, {callbacks: {
+              label: c => c.dataset.durRate
+                ? c.dataset.label + ': ' + (c.parsed.y == null ? '—' : durFixed(c.parsed.y, 3) + '%')
+                : yearLabel(c),
+              labelPointStyle: pointOf, labelColor: colorOf
+            }})
           },
+          interaction: {mode: 'index', intersect: false},
           scales: {
-            y: yScale(left, 'left', '듀레이션 (년)', 'end', {color: TH.grid}),
-            y1: yScale(right, 'right', '듀레이션 갭 (년)', 'start',
-              {color: c => (c.tick && c.tick.value === 0) ? TH.muted : TH.grid}),
-            x: {offset: true, grid: {display: false}}
-          },
-          interaction: {mode: 'index', intersect: false}
+            x: {offset: true, grid: {display: false}},
+            y: fixedAxis(gapScale, 'left', '듀레이션 갭 (년)', 'center',
+              {color: c => (c.tick && c.tick.value === 0) ? TH.muted : TH.grid}, TH.muted),
+            y1: fixedAxis(rateScale, 'right', '국고채 10년 (%)', 'center', {display: false}, ink)
+          }
         }
       });
     }
@@ -2590,6 +2841,16 @@
         renderDurationSection(); // 회사 선택 이후 도착한 경우 1회 재렌더
       })
       .catch(() => { durGapLoaded = true; renderDurationSection(); });
+    // 참고 금리 마스터(국고채, 공시분기별). 실패(404·형식 불일치)하면 금리 기능만 조용히 숨고 나머지 패널은 그대로다.
+    fetch('kics_ref_rates.json')
+      .then(r => { if (!r.ok) throw new Error('kics_ref_rates ' + r.status); return r.json(); })
+      .then(d => {
+        const by = {};
+        (Array.isArray(d) ? d : []).forEach(r => { if (r && typeof r['공시분기'] === 'string') by[r['공시분기']] = r; });
+        durRates = Object.keys(by).length ? by : null;
+        if (durRates) renderDurationSection();
+      })
+      .catch(() => { durRates = null; });
 
     fetch(jsonPath)
       .then(response => response.json())
