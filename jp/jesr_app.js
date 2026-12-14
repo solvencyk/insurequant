@@ -68,7 +68,8 @@
   function verifyBadgeHtml(vv){
     if(!vv || !vv.state || vv.state === 'verified') return '';
     var m = VERIFY_META[vv.state] || VERIFY_META.unverified;
-    var tip = vv.reason ? (m.label+'：'+vv.reason) : m.label;
+    // 내부 게이트 reason(한국어 운영 메모)은 방문자 화면에 노출하지 않는다(owner 2026-12-14: '예외' 문구 노출 지적).
+    var tip = (vv.state === 'exempt') ? m.label+'：公表資料が画像形式のため、原本との文字照合は行わず、算術整合性の検証のみ実施しています。' : m.label+'：公表資料との照合が完了していない値です。';
     return ' <span class="verify-badge verify-badge--'+m.cat+'" title="'+esc(tip)+'"><span class="vb-ic" aria-hidden="true">'+esc(m.mark)+'</span><span class="vb-tx">'+esc(m.label)+'</span></span>';
   }
 
