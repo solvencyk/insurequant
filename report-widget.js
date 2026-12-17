@@ -120,6 +120,11 @@
       el("div", { class: "iq-field" }, [el("label", { text: "오류 대상 회사 " }, [el("span", { class: "iq-hint", text: "(중복 선택 가능)" })]), companyGrid]),
       el("div", { class: "iq-field" }, [el("label", { text: "오류 대상 분기 " }, [el("span", { class: "iq-hint", text: "(중복 선택 가능)" })]), quarterGrid]),
       el("div", { class: "iq-field" }, [el("label", { text: "오류 사항" }), detail]),
+      // 개인정보 고지(2026-12-17): 저장 위치(국외)·보유기간·입력 금지·삭제 문의처. 상세는 처리방침 1~3·7항.
+      el("div", { class: "iq-hint", style: "margin:-2px 0 12px;line-height:1.5" }, [
+        document.createTextNode("오류 확인을 위해 Google Sheets(미국)에 3년간 저장되고 운영자에게 알림 메일(Gmail)로도 전달되며, 이름·연락처 등 개인정보는 입력하지 마세요. 삭제·개인정보 문의는 insurequant@gmail.com으로 보내주세요. "),
+        el("a", { href: "privacy.html", target: "_blank", rel: "noopener", text: "개인정보처리방침" })
+      ]),
       honeypot, errorMsg, submitBtn
     ]);
 
