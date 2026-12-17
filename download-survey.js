@@ -86,8 +86,10 @@
   var SECTORS = ["보험사", "재보험사", "증권·운용", "컨설팅·회계", "학계", "언론", "감독기관", "기타"];
   // 주 타겟층(계리사) 감안 — 보험사 내 부서 구분. 선택 항목(필수 아님).
   var DEPARTMENTS = ["계리(Valuation)", "리스크관리(RM)", "기획", "상품개발", "자산운용", "언더라이팅", "재무/회계", "기타"];
-  var PURPOSES = ["업계 동향·현안 파악", "경쟁사 비교·내부 보고", "거래처 발굴·선별", "투자 판단 참고", "학술논문 작성", "기사·리포트 작성", "개인 관심"];
-  var DONE_KEY = "iqSurveyDone_v1";
+  var PURPOSES = ["업계 동향·현안 파악", "경쟁사 비교·내부 보고", "거래처 발굴·선별", "시장·업계 동향 참고", "학술논문 작성", "기사·리포트 작성", "개인 관심"];
+  // v2(2026-12-17): 개인정보 고지·동의 문구가 바뀌어(보유기간 3년·Google 미국 저장·동의 거부권) 이미 v1 로 완료한 방문자도
+  // 한 번은 전체 양식(동의 체크 포함)을 다시 거치게 한다. 회사명·부서 프리필(AFFIL_KEY 등)은 그대로라 체크만 다시 하면 된다.
+  var DONE_KEY = "iqSurveyDone_v2";
   var AFFIL_KEY = "iqSurveyAffil_v1";
   // 내부 방문은 방명록 행을 수집기로 보내지 않는다(owner 2026-10-19). 판정은 theme.js shInternal() 과 같다:
   // 주소에 iq_internal=1 이거나 이 브라우저 localStorage iq_internal=1. 다운로드와 설문 화면은 그대로 동작한다.
@@ -371,7 +373,9 @@
     var purposeSelect = el("select", { class: "iq-select", id: "iqdl-purpose" },
       [el("option", { value: "", text: "선택 안 함" })].concat(PURPOSES.map(function (p) { return el("option", { value: p, text: p }); })));
     var consentCb = el("input", { type: "checkbox", id: "iqdl-consent" });
-    var errorMsg = el("div", { class: "iq-form-error", id: "iqdl-error", text: "회사명(또는 비공개 체크), 시트 1개 이상, 안내사항 확인이 필요합니다. 보험업계가 아니거나 비공개를 택하셨다면 업권도 알려주세요." });
+    // 개인정보 수집·이용·국외 이전 동의(consentCb)와 이용안내 확인(termsCb)은 성격이 달라 체크를 나눈다(2026-12-17).
+    var termsCb = el("input", { type: "checkbox", id: "iqdl-terms" });
+    var errorMsg = el("div", { class: "iq-form-error", id: "iqdl-error", text: "회사명(또는 비공개 체크), 시트 1개 이상, 개인정보 수집·이용 동의와 이용안내 확인이 필요합니다. 보험업계가 아니거나 비공개를 택하셨다면 업권도 알려주세요." });
     var submitBtn = el("button", { class: "iq-btn", type: "submit", text: "다운로드" });
     var honeypot = el("input", { type: "text", name: "website", tabindex: "-1", autocomplete: "off", style: "position:absolute;left:-9999px;width:1px;height:1px;opacity:0" });
 
@@ -388,13 +392,21 @@
       el("div", { class: "iq-field" }, [el("label", { text: "다운로드할 데이터 " }, [el("span", { class: "iq-hint", text: "(중복 선택 가능)" })]), sheetGrid]),
       el("div", { class: "iq-field" }, [el("label", { text: "사용 목적 " }, [el("span", { class: "iq-hint", text: "(선택)" })]), purposeSelect]),
       el("div", { class: "iq-disclaimer" }, [document.createTextNode(DISCLAIMER_TEXT)]),
-      el("div", { class: "iq-disclaimer" }, [document.createTextNode("제출 정보(보험사명·업권·부서 등)는 이용 현황 파악과 데이터 품질 개선 참고용으로만 사용하며, 외부에 제공하지 않습니다.")]),
+      // 개인정보 고지(2026-12-17): 항목·목적·보관 위치(국외)·보유기간·동의 거부권과 불이익. 상세는 처리방침 1~3항.
+      el("div", { class: "iq-disclaimer" }, [document.createTextNode("제출 정보(회사명·업권·부서·선택한 데이터·사용 목적)는 이용 현황 파악과 데이터 품질 개선 용도로만 사용합니다. Google LLC(미국)의 Google Sheets·Apps Script에 수집일로부터 3년간 저장되며, 그 외 외부 제3자에게 제공하지 않습니다.")]),
+      el("div", { class: "iq-disclaimer" }, [document.createTextNode("개인정보 수집·이용과 국외 이전에 동의하지 않으실 수 있으며, 동의하지 않으시면 .xlsx 다운로드를 이용하실 수 없습니다(화면 열람은 가능합니다).")]),
       el("div", { class: "iq-field", style: "margin-bottom:0" }, [
-        // 이용안내 링크: 체크박스는 기존 1개 그대로(owner 2026-09-11, 진입장벽 낮게). 라벨 문구와 링크만 손봤다.
+        // 체크 2개(2026-12-17): ① 개인정보 수집·이용·국외 이전 동의(처리방침 링크) ② 이용안내 확인. 성격이 다른 둘을 한 칸에 묶지 않는다.
         // <a> 는 label 안의 interactive content 라 클릭해도 체크박스가 토글되지 않고 링크만 열린다.
         el("label", { class: "iq-check-row", for: "iqdl-consent" }, [
           consentCb,
-          document.createTextNode("위 안내사항과 "),
+          document.createTextNode("(필수) "),
+          el("a", { href: "privacy.html", target: "_blank", rel: "noopener", text: "개인정보처리방침" }),
+          document.createTextNode("에 따른 개인정보 수집·이용 및 국외 이전(Google LLC, 미국)에 동의합니다")
+        ]),
+        el("label", { class: "iq-check-row", for: "iqdl-terms", style: "margin-top:6px" }, [
+          termsCb,
+          document.createTextNode("(필수) 위 안내사항과 "),
           el("a", { href: "privacy.html#terms", target: "_blank", rel: "noopener", text: "이용안내" }),
           document.createTextNode("(데이터 이용 조건)를 확인했습니다")
         ])
@@ -456,7 +468,7 @@
       var sheets = selectedSheets(sheetGrid);
       // 업권은 둘 중 하나라도 켜지면 필수(보험사면 자명하므로 안 묻는다).
       var needSector = isAnon || isNonIns;
-      var ok = (affilVal !== "") && sheets.length > 0 && consentCb.checked && (!needSector || sectorSel.value !== "");
+      var ok = (affilVal !== "") && sheets.length > 0 && consentCb.checked && termsCb.checked && (!needSector || sectorSel.value !== "");
       if (!ok) { errorMsg.classList.add("show"); return; }
       errorMsg.classList.remove("show");
       submitBtn.disabled = true;
@@ -489,7 +501,11 @@
     var submitBtn = el("button", { class: "iq-btn", type: "submit", text: "다운로드" });
     var again = el("button", { type: "button", class: "iq-anon-link", text: "방명록 다시 작성" });
     var form = el("form", {}, [
-      el("p", { class: "small-muted", style: "margin-top:0" }, [document.createTextNode("이전에 남겨주신 정보로 진행합니다(매번 기록됩니다).")]),
+      el("p", { class: "small-muted", style: "margin-top:0" }, [
+        document.createTextNode("이전에 남겨주신 정보로 진행합니다. 매번 기록되며 Google Sheets(미국)에 3년간 저장됩니다. 자세한 내용은 "),
+        el("a", { href: "privacy.html", target: "_blank", rel: "noopener", text: "개인정보처리방침" }),
+        document.createTextNode("을 확인해 주세요.")
+      ]),
       el("div", { class: "iq-field" }, [el("label", { text: "다운로드할 데이터 " }, [el("span", { class: "iq-hint", text: "(중복 선택 가능)" })]), sheetGrid]),
       errorMsg, submitBtn,
       el("div", { style: "text-align:center;margin-top:10px" }, [again])
