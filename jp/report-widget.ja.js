@@ -13,9 +13,9 @@
   ];
   var SHEET_PREFIX = "JP:";
 
-  // 会社・期の選択肢は jesr_esr.json(13社 + _meta.as_of)と jesr_detail.json(詳細 2社)から動的に組み立てる —
+  // 会社・期の選択肢は jesr_esr.json(全収録会社 + _meta.as_of)と jesr_detail.json(会社別詳細)から動的に組み立てる —
   // 四半期リテラルをハードコードすると更新漏れが起きる(claude-agent-designer.md「분기 리터럴 하드코딩 금지」)。
-  // fetch に失敗したときだけ下の静的リストにフォールバックする(2026-09-12 時点の値)。
+  // 読み込み完了前と fetch に失敗したときだけ下の静的リストを使う(2026-09-12 時点の一部会社のみ。全社は動的取得側が正)。
   var FALLBACK_COMPANIES = ["au損害保険", "ライフネット生命保険", "SOMPOホールディングス", "朝日生命保険", "富国生命保険",
     "東京海上ホールディングス", "T&Dホールディングス", "かんぽ生命保険", "MS&ADインシュアランスグループHD",
     "明治安田生命保険", "住友生命保険", "日本生命保険", "ソニーフィナンシャルグループ", "明治安田損害保険"];
@@ -95,7 +95,7 @@
     return fetch(url, { cache: "no-store" }).then(function (r) { if (!r.ok) throw new Error("http " + r.status); return r.json(); });
   }
 
-  // 会社一覧(ランキング 13 社 + 詳細ページの会社、重複除去)と期(_meta.as_of → 会計年度四半期)。
+  // 会社一覧(ランキング収録会社 + 詳細ページの会社、重複除去)と期(_meta.as_of → 会計年度四半期)。
   function loadOptions() {
     var esrP = fetchJson("jesr_esr.json").catch(function () { return null; });
     var detP = fetchJson("jesr_detail.json").catch(function () { return null; });

@@ -10,7 +10,6 @@
   function byId(id){ return document.getElementById(id); }
   function setHidden(id, v){ var el = byId(id); if(el) el.hidden = v; }
   var PRIMARY_URL = 'jesr_detail.json';
-  var FIXTURE_URL = '_fixture_jesr_detail.json';
 
   var SCOPE_LABEL = {group:'連結', solo:'単体'};
   // jp/index.html と同じ算定基準ラベル(owner 2026-09-13、§5.2 관례대로 공유 모듈 없이 파일별 복사).
@@ -174,18 +173,12 @@
       .trim();
   }
 
-  // ---- 데이터 로드: 계약 파일이 없으면(publishing 병행작업 중) 임시 fixture로 폴백.
-  // 진짜 jesr_detail.json 이 생기면 이 fetch 가 그대로 성공해 fixture 는 자동으로 안 쓰인다
-  // (inbox 20260912T1120Z 지시: fixture는 publishing 결과물 도착 후 삭제).
+  // ---- 데이터 로드(jesr_detail.json — publishing 산출물, 읽기 전용).
   function loadDetail(){
     return fetch(PRIMARY_URL, {cache:'no-store'})
-      .then(function(r){ if(!r.ok) throw new Error('http '+r.status); return r.json(); })
-      .catch(function(){
-        return fetch(FIXTURE_URL, {cache:'no-store'})
-          .then(function(r){ if(!r.ok) throw new Error('fixture http '+r.status); return r.json(); });
-      });
+      .then(function(r){ if(!r.ok) throw new Error('http '+r.status); return r.json(); });
   }
-  // jp/index.html 이 쓰는 헤드라인 13사(jesr_esr.json) — 여기서는 드롭다운 확장(상세 없는
+  // jp/index.html 이 쓰는 헤드라인 전 사(jesr_esr.json) — 여기서는 드롭다운 확장(상세 없는
   // 회사의 기본 페이지)에 쓴다. publishing 산출물, 읽기 전용(inbox 20260912T1420Z).
   var ESR_URL = 'jesr_esr.json';
   function loadEsr(){
@@ -205,7 +198,7 @@
     console.error('jesr_detail.json load failed', err);
   });
 
-  // ENTRIES = 드롭다운 14사(헤드라인13 + 상세만 있는 明治安田損保). key = 상세(jesr_detail.json)
+  // ENTRIES = 드롭다운(헤드라인 전 사 + 헤드라인에 없고 상세만 있는 회사). key = 상세(jesr_detail.json)
   // 가 있으면 그 id, 없으면 company_jp 그대로(옵션 value 는 URLSearchParams 가 자동 인코딩/
   // 디코딩하므로 encodeURIComponent 를 여기서 또 하지 않는다 — jp/index.html 쪽 링크는 href
   // 문자열 조립이라 거기서만 encodeURIComponent 한다). 정렬 = jp/index.html 과 동일 2단 버킷 +
@@ -573,16 +566,6 @@
     }
 
   }
-
-  var MKT_SUB = [
-    {key:'rc_mkt_interest', ja:'金利リスク'},
-    {key:'rc_mkt_spread', ja:'スプレッドリスク'},
-    {key:'rc_mkt_equity', ja:'株式リスク'},
-    {key:'rc_mkt_property', ja:'不動産リスク'},
-    {key:'rc_mkt_fx', ja:'為替リスク'},
-    {key:'rc_mkt_concentration', ja:'資産集中リスク'},
-  ];
-  // 市場リスク 별도 패널은 2026-09-13 owner 지시로 폐지 — 하위 리스크는 適格資本・所要資本 표의 [+] 로 전개된다.
 
   function renderSensitivity(c){
     var body = document.getElementById('sensTableBody'); if(!body) return;
@@ -1163,9 +1146,6 @@
   // custom renderItem 方式(0線を跨ぐ棒も正しく描ける — reference_waterfall_zero_crossing)。
   var PL_ACCOUNTING_BASIS_JA = {
     jgaap: '日本基準(J-GAAP)', ifrs: 'IFRS', ifrs17: 'IFRS17', us_gaap: '米国会計基準(US-GAAP)'
-  };
-  var PL_RATIO_JA = {
-    pl_loss_ratio_pct: '損害率', pl_expense_ratio_pct: '事業費率', pl_combined_ratio_pct: '合算率'
   };
   var PL_PCT_KEYS = {pl_loss_ratio_pct:1, pl_expense_ratio_pct:1, pl_combined_ratio_pct:1};
 

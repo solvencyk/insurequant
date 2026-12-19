@@ -70,7 +70,6 @@
        cursor:pointer/:active 는 jesr.html 신설(inbox 20260912T1420Z)로 다시 넣었다 — 행 클릭
        → jesr.html?company= 이동(루트 index.html 877~948행 goToDetailRow 패턴과 동일). */
     .map-list{display:block}
-    .li-sector{font-size:12px;color:var(--muted);font-weight:700;margin:14px 0 6px;padding-left:2px}
     .li-row{display:flex;align-items:center;gap:8px;padding:7px 8px;border:1px solid var(--border);border-radius:8px;margin-bottom:6px;background:var(--bg);cursor:pointer}
     .li-row:active{background:var(--card)}
     .li-name{flex:0 0 36%;display:flex;align-items:center;min-width:0;font-size:13px;font-weight:600}
@@ -158,11 +157,6 @@
     .rank-group-title{font-size:14px;font-weight:700;color:var(--text);margin:20px 0 10px}
     .rank-group-title:first-of-type{margin-top:2px}
     .rank-group-count{font-weight:400;color:var(--muted);font-size:12px;margin-left:4px}
-    .more-btn{display:block;width:100%;margin:8px 0 4px;padding:9px;background:var(--card);border:var(--bd);border-radius:var(--r-md);color:var(--text);font-size:13px;font-family:var(--font-sans);cursor:pointer;text-align:center;font-weight:500;transition:background .15s}
-    .more-btn:hover{background:var(--border)}
-    /* [hidden] 특이도 함정(claude-agent-designer.md §4): .more-btn{display:block} 이 UA 기본
-       [hidden]{display:none} 을 특이도 동점+등장순서로 이겨버리므로 명시 가드 필요 */
-    .more-btn[hidden]{display:none}
 
 
     /* 표 (業種 2섹션 각각 별도 table, .esr-table 공통 클래스) */
@@ -442,11 +436,6 @@
       return (tr.high_pct != null) ? (tr.low_pct + '～' + tr.high_pct + '%') : (tr.low_pct + '%以上');
     }
 
-    function esc(s){
-      return String(s==null?'':s).replace(/[&<>"']/g, function(c){
-        return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];
-      });
-    }
     // 내부 파이프라인 메모(한국어)가 doc_type 등 화면 표기 필드에 섞여 들어오는 경우가 있어
     // 화면 표시 직전에만 한글 토큰을 제거한다(원본 JSON은 건드리지 않음).
     function jaOnly(s){
@@ -483,12 +472,6 @@
       else if(m<=9){ fy = y; q = 2; }
       else { fy = y; q = 3; }
       return fy + '年度 ' + q + 'Q';
-    }
-    // basis가 표준(J-ICS)과 다르면 표에 짧은 표식을 남긴다(예: "J-ICS_VaR99.5" -> "VaR99.5").
-    function basisNote(basis){
-      if(!basis || basis==='J-ICS') return null;
-      var suffix = basis.replace(/^J-ICS[_-]?/, '');
-      return '算定基準:' + (suffix || basis);
     }
     // owner 지시 1: 2단 버킷 정렬. category 가 HD上場/相互会社/上場 로 시작하면 버킷A(주요 시장
     // 플레이어), 그 외(子会社/独立 등)는 버킷B. 각 버킷 안에서 esr_pct 내림차순, A 전체가 먼저.
@@ -578,15 +561,11 @@
     }
 
     // 一覧表 회사명 -> jesr.html 링크 판정용(inbox 20260912T1120Z). null=아직 로딩중(링크 보류),
-    // {}=상세 없음(로드 실패 포함). jesr_detail.json 이 없으면(publishing 병행작업 중) fixture로
-    // 폴백 — 진짜 파일이 생기면 그대로 성공해 fixture는 자동으로 안 쓰인다.
+    // {}=상세 없음(로드 실패 포함).
     var detailMap = null;
     function loadDetailMap(){
-      function tryFetch(url){
-        return fetch(url, {cache:'no-store'}).then(function(r){ if(!r.ok) throw new Error('http '+r.status); return r.json(); });
-      }
-      tryFetch('jesr_detail.json')
-        .catch(function(){ return tryFetch('_fixture_jesr_detail.json'); })
+      fetch('jesr_detail.json', {cache:'no-store'})
+        .then(function(r){ if(!r.ok) throw new Error('http '+r.status); return r.json(); })
         .then(function(d){
           var map = {};
           (d.companies||[]).forEach(function(c){ if(c.company_en) map[c.company_en] = c.id; });
@@ -607,8 +586,6 @@
         ['A','B'].forEach(function(suf){
           var c = document.getElementById('esrList'+suf);
           if(c) c.innerHTML = '<div class="jp-err">データを読み込めませんでした。時間をおいて再度お試しください。</div>';
-          var tb = document.getElementById('esrTableBody'+suf);
-          if(tb) tb.innerHTML = '<tr><td colspan="7" class="small-muted">データを読み込めませんでした。</td></tr>';
         });
         console.error('jesr_esr.json load failed', err);
       });
@@ -877,9 +854,8 @@
     // 항상 적용(티켓 지시 — 루트는 모바일에서만 fold, jp는 기존부터 양쪽 다 적용해 그대로 유지).
     function renderGroup(key){
       var full = groupData[key], c = cap(key);
-      var rc = document.getElementById('rankCount'+c), tc = null;
+      var rc = document.getElementById('rankCount'+c);
       if(rc) rc.textContent = '（'+full.length+'社）';
-      if(tc) tc.textContent = '（'+full.length+'社）';
       renderList(key);
       updateMoreButtons(key);
     }

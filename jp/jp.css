@@ -42,9 +42,7 @@
 #capReqTable td .subtoggle{margin-left:6px}
 
 /* 워터폴 */
-#chartWaterfall{width:100%;height:320px}
 #chartProfitWaterfall{width:100%;height:320px}
-.profit-ratio-row td{border-top:2px solid var(--border)}
 .repro-badge{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:700;padding:3px 9px;border-radius:var(--r-pill);border:1px solid var(--border);cursor:help}
 .repro-badge.ok{color:#166534;background:#dcfce7;border-color:#bbf7d0}
 .repro-badge.warn{color:#92400e;background:#fef3c7;border-color:#fde68a}
@@ -72,13 +70,9 @@
 .verify-badge--exempt{color:#1e3a8a;background:#eff6ff}
 .verify-badge--exempt .vb-ic{background:#1d4ed8}
 
-/* 시장리스크 세부/감응도 미니바 (jp/index.html 의 .li-row 패턴 재사용) */
-.mini-row{display:flex;align-items:center;gap:8px;padding:6px 4px;border-bottom:1px solid var(--border)}
-.mini-row:last-child{border-bottom:none}
-.mini-name{flex:0 0 34%;font-size:13px;font-weight:600;color:var(--text)}
+/* 감응도 미니바 (jesr_app.js 의 renderSensitivity 가 쓴다) */
 .mini-track{flex:1 1 auto;height:12px;background:var(--border);border-radius:6px;overflow:hidden}
 .mini-bar{height:100%;border-radius:6px;min-width:2px;background:var(--primary)}
-.mini-val{flex:0 0 76px;text-align:right;font-size:13px;font-weight:700;font-variant-numeric:tabular-nums}
 
 .sens-row.base{background:rgba(13,110,253,0.06)}
 .sens-delta.pos{color:var(--pos)}
@@ -101,14 +95,6 @@
   .jcard .jcard-lab{font-size:10px}
   .esr-table{font-size:12px}
   .esr-table th,.esr-table td{padding:5px 6px}
-  /* nit③ 2026-09-12: 適格資本 구성표는 min-width 520px 때문에 375px 에서 금액·構成比 열이 화면 밖으로
-     밀려 가로 스크롤 전엔 안 보였다. 이 표만 최소폭을 풀고 긴 항목명을 줄바꿈, 숫자열은 줄바꿈 금지. */
-  #capitalTable{min-width:0}
-  #capitalTable td:first-child,#capitalTable th:first-child{overflow-wrap:anywhere}
-  #capitalTable td.num,#capitalTable th.num{white-space:nowrap}
-  #capitalTable td.subitem{padding-left:14px}
-  .mini-name{flex-basis:30%}
-  .mini-val{flex-basis:60px;font-size:12px}
 }
 
 /* 상세 3페이지 탭 (한국 K-ICS | IFRS17 | 기타공시 와 같은 자리, common.css .tabs/.tab 재사용) */
