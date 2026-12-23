@@ -2886,20 +2886,20 @@
   "status": "ok",
   "baseline": {
    "capital_eok": 20253.0,
-   "basic_capital_eok": 5066.62,
+   "basic_capital_eok": 7780.01,
    "scr_post_eok": 13016.0,
    "scr_pre_eok": 16803.0,
    "ratio_post_pct": 155.6,
-   "basic_ratio_post_pct": 38.93
+   "basic_ratio_post_pct": 59.77
   },
   "baseline_quarter": "2026.3Q",
   "baseline_2025_4Q": {
    "capital_eok": 20253.0,
-   "basic_capital_eok": 5066.62,
+   "basic_capital_eok": 7780.01,
    "scr_post_eok": 13016.0,
    "scr_pre_eok": 16803.0,
    "ratio_post_pct": 155.6,
-   "basic_ratio_post_pct": 38.93
+   "basic_ratio_post_pct": 59.77
   },
   "outstanding_bonds_total_eok": 6430.0,
   "outstanding_tier1_eok": 0,
@@ -2907,10 +2907,10 @@
    {
     "year": 2026,
     "capital_eok": 20253.0,
-    "basic_capital_eok": 5066.6,
+    "basic_capital_eok": 7780.0,
     "scr_eok": 13016.0,
     "ratio_pct": 155.6,
-    "basic_ratio_pct": 38.93,
+    "basic_ratio_pct": 59.77,
     "cumulative_bond_dedu_eok": 0.0,
     "cumulative_tier1_dedu_eok": 0,
     "hybrid_remaining_eok": 0.0,
@@ -2924,15 +2924,16 @@
     "hybrid_tier1type_remaining_eok": 0.0,
     "hybrid_tier2type_remaining_eok": 0.0,
     "hybrid_limit_tier1type_eok": 1301.6,
-    "basic_ratio_if_tier2_type_pct": null
+    "basic_ratio_if_tier2_type_pct": null,
+    "tac_runoff_eok": 0.0
    },
    {
     "year": 2027,
-    "capital_eok": 19623.0,
-    "basic_capital_eok": 5066.6,
+    "capital_eok": 19235.4,
+    "basic_capital_eok": 7392.4,
     "scr_eok": 13647.2,
-    "ratio_pct": 143.79,
-    "basic_ratio_pct": 37.13,
+    "ratio_pct": 140.95,
+    "basic_ratio_pct": 54.17,
     "cumulative_bond_dedu_eok": 630.0,
     "cumulative_tier1_dedu_eok": 0,
     "hybrid_remaining_eok": 0.0,
@@ -2946,15 +2947,16 @@
     "hybrid_tier1type_remaining_eok": 0.0,
     "hybrid_tier2type_remaining_eok": 0.0,
     "hybrid_limit_tier1type_eok": 1364.7,
-    "basic_ratio_if_tier2_type_pct": null
+    "basic_ratio_if_tier2_type_pct": null,
+    "tac_runoff_eok": 387.6
    },
    {
     "year": 2028,
-    "capital_eok": 18323.0,
-    "basic_capital_eok": 5066.6,
+    "capital_eok": 17547.7,
+    "basic_capital_eok": 7004.7,
     "scr_eok": 14278.3,
-    "ratio_pct": 128.33,
-    "basic_ratio_pct": 35.48,
+    "ratio_pct": 122.9,
+    "basic_ratio_pct": 49.06,
     "cumulative_bond_dedu_eok": 1930.0,
     "cumulative_tier1_dedu_eok": 0,
     "hybrid_remaining_eok": 0.0,
@@ -2968,15 +2970,16 @@
     "hybrid_tier1type_remaining_eok": 0.0,
     "hybrid_tier2type_remaining_eok": 0.0,
     "hybrid_limit_tier1type_eok": 1427.8,
-    "basic_ratio_if_tier2_type_pct": null
+    "basic_ratio_if_tier2_type_pct": null,
+    "tac_runoff_eok": 775.3
    },
    {
     "year": 2029,
-    "capital_eok": 15323.0,
-    "basic_capital_eok": 5066.6,
+    "capital_eok": 14160.1,
+    "basic_capital_eok": 6617.1,
     "scr_eok": 14909.5,
-    "ratio_pct": 102.77,
-    "basic_ratio_pct": 33.98,
+    "ratio_pct": 94.97,
+    "basic_ratio_pct": 44.38,
     "cumulative_bond_dedu_eok": 4930.0,
     "cumulative_tier1_dedu_eok": 0,
     "hybrid_remaining_eok": 0.0,
@@ -2990,15 +2993,16 @@
     "hybrid_tier1type_remaining_eok": 0.0,
     "hybrid_tier2type_remaining_eok": 0.0,
     "hybrid_limit_tier1type_eok": 1491.0,
-    "basic_ratio_if_tier2_type_pct": null
+    "basic_ratio_if_tier2_type_pct": null,
+    "tac_runoff_eok": 1162.9
    },
    {
     "year": 2030,
-    "capital_eok": 13823.0,
-    "basic_capital_eok": 5066.6,
+    "capital_eok": 12272.4,
+    "basic_capital_eok": 6229.4,
     "scr_eok": 15540.7,
-    "ratio_pct": 88.95,
-    "basic_ratio_pct": 32.6,
+    "ratio_pct": 78.97,
+    "basic_ratio_pct": 40.08,
     "cumulative_bond_dedu_eok": 6430.0,
     "cumulative_tier1_dedu_eok": 0,
     "hybrid_remaining_eok": 0.0,
@@ -3012,7 +3016,8 @@
     "hybrid_tier1type_remaining_eok": 0.0,
     "hybrid_tier2type_remaining_eok": 0.0,
     "hybrid_limit_tier1type_eok": 1554.1,
-    "basic_ratio_if_tier2_type_pct": null
+    "basic_ratio_if_tier2_type_pct": null,
+    "tac_runoff_eok": 1550.6
    }
   ],
   "type_unconfirmed": false,
@@ -3022,6 +3027,8 @@
    "tier2": 0
   },
   "hybrid_classification": [],
+  "tac_amount_eok": 2713.52,
+  "tac_runoff_note": "자본감소분 경과조치 적용금액이 해마다 줄어 2033년에 없어지는 것을 지급여력금액과 기본자본에 반영",
   "bond_coverage": "dart_listed",
   "confidence": {
    "level": "high",
@@ -3236,20 +3243,20 @@
   "status": "ok",
   "baseline": {
    "capital_eok": 18475.0,
-   "basic_capital_eok": -7658.81,
+   "basic_capital_eok": 16.05,
    "scr_post_eok": 10232.0,
    "scr_pre_eok": 15038.0,
    "ratio_post_pct": 180.56,
-   "basic_ratio_post_pct": -74.85
+   "basic_ratio_post_pct": 0.16
   },
   "baseline_quarter": "2026.3Q",
   "baseline_2025_4Q": {
    "capital_eok": 18475.0,
-   "basic_capital_eok": -7658.81,
+   "basic_capital_eok": 16.05,
    "scr_post_eok": 10232.0,
    "scr_pre_eok": 15038.0,
    "ratio_post_pct": 180.56,
-   "basic_ratio_post_pct": -74.85
+   "basic_ratio_post_pct": 0.16
   },
   "outstanding_bonds_total_eok": 6303.6,
   "outstanding_tier1_eok": 2410.0,
@@ -3257,10 +3264,10 @@
    {
     "year": 2026,
     "capital_eok": 18475.0,
-    "basic_capital_eok": -7658.8,
+    "basic_capital_eok": 16.1,
     "scr_eok": 10232.0,
     "ratio_pct": 180.56,
-    "basic_ratio_pct": 0.0,
+    "basic_ratio_pct": 0.16,
     "cumulative_bond_dedu_eok": 0.0,
     "cumulative_tier1_dedu_eok": 0.0,
     "hybrid_remaining_eok": 2410.0,
@@ -3269,19 +3276,20 @@
     "hybrid_limit_eok": 1534.8,
     "scr_interp_progress": 0.0,
     "capacity_exhausted": false,
-    "basic_capacity_exhausted": true,
+    "basic_capacity_exhausted": false,
     "hybrid_legacy_remaining_eok": 0.0,
     "hybrid_tier1type_remaining_eok": 0.0,
     "hybrid_tier2type_remaining_eok": 2410.0,
     "hybrid_limit_tier1type_eok": 1023.2,
-    "basic_ratio_if_tier2_type_pct": null
+    "basic_ratio_if_tier2_type_pct": null,
+    "tac_runoff_eok": 0.0
    },
    {
     "year": 2027,
-    "capital_eok": 18475.0,
-    "basic_capital_eok": -7658.8,
+    "capital_eok": 17378.6,
+    "basic_capital_eok": -1080.3,
     "scr_eok": 11033.0,
-    "ratio_pct": 167.45,
+    "ratio_pct": 157.51,
     "basic_ratio_pct": 0.0,
     "cumulative_bond_dedu_eok": 0.0,
     "cumulative_tier1_dedu_eok": 0.0,
@@ -3296,14 +3304,15 @@
     "hybrid_tier1type_remaining_eok": 0.0,
     "hybrid_tier2type_remaining_eok": 2410.0,
     "hybrid_limit_tier1type_eok": 1103.3,
-    "basic_ratio_if_tier2_type_pct": null
+    "basic_ratio_if_tier2_type_pct": null,
+    "tac_runoff_eok": 1096.4
    },
    {
     "year": 2028,
-    "capital_eok": 14402.5,
-    "basic_capital_eok": -7658.8,
+    "capital_eok": 12209.7,
+    "basic_capital_eok": -2176.7,
     "scr_eok": 11834.0,
-    "ratio_pct": 121.7,
+    "ratio_pct": 103.17,
     "basic_ratio_pct": 0.0,
     "cumulative_bond_dedu_eok": 4072.5,
     "cumulative_tier1_dedu_eok": 2160.0,
@@ -3318,14 +3327,15 @@
     "hybrid_tier1type_remaining_eok": 0.0,
     "hybrid_tier2type_remaining_eok": 250.0,
     "hybrid_limit_tier1type_eok": 1183.4,
-    "basic_ratio_if_tier2_type_pct": null
+    "basic_ratio_if_tier2_type_pct": null,
+    "tac_runoff_eok": 2192.8
    },
    {
     "year": 2029,
-    "capital_eok": 12171.4,
-    "basic_capital_eok": -7658.8,
+    "capital_eok": 8882.2,
+    "basic_capital_eok": -3273.1,
     "scr_eok": 12635.0,
-    "ratio_pct": 96.33,
+    "ratio_pct": 70.3,
     "basic_ratio_pct": 0.0,
     "cumulative_bond_dedu_eok": 6303.6,
     "cumulative_tier1_dedu_eok": 2410.0,
@@ -3340,14 +3350,15 @@
     "hybrid_tier1type_remaining_eok": 0.0,
     "hybrid_tier2type_remaining_eok": 0.0,
     "hybrid_limit_tier1type_eok": 1263.5,
-    "basic_ratio_if_tier2_type_pct": null
+    "basic_ratio_if_tier2_type_pct": null,
+    "tac_runoff_eok": 3289.2
    },
    {
     "year": 2030,
-    "capital_eok": 12171.4,
-    "basic_capital_eok": -7658.8,
+    "capital_eok": 7785.8,
+    "basic_capital_eok": -4369.5,
     "scr_eok": 13436.0,
-    "ratio_pct": 90.59,
+    "ratio_pct": 57.95,
     "basic_ratio_pct": 0.0,
     "cumulative_bond_dedu_eok": 6303.6,
     "cumulative_tier1_dedu_eok": 2410.0,
@@ -3362,7 +3373,8 @@
     "hybrid_tier1type_remaining_eok": 0.0,
     "hybrid_tier2type_remaining_eok": 0.0,
     "hybrid_limit_tier1type_eok": 1343.6,
-    "basic_ratio_if_tier2_type_pct": null
+    "basic_ratio_if_tier2_type_pct": null,
+    "tac_runoff_eok": 4385.6
    }
   ],
   "type_unconfirmed": false,
@@ -3391,6 +3403,8 @@
     "type_source": "registry"
    }
   ],
+  "tac_amount_eok": 7674.78,
+  "tac_runoff_note": "자본감소분 경과조치 적용금액이 해마다 줄어 2033년에 없어지는 것을 지급여력금액과 기본자본에 반영",
   "bond_coverage": "dart_listed",
   "confidence": {
    "level": "high",
@@ -4628,20 +4642,20 @@
   "status": "ok",
   "baseline": {
    "capital_eok": 21369.0,
-   "basic_capital_eok": 1812.27,
+   "basic_capital_eok": 13035.5,
    "scr_post_eok": 10168.0,
    "scr_pre_eok": 13244.0,
    "ratio_post_pct": 210.16,
-   "basic_ratio_post_pct": 17.82
+   "basic_ratio_post_pct": 128.2
   },
   "baseline_quarter": "2026.3Q",
   "baseline_2025_4Q": {
    "capital_eok": 21369.0,
-   "basic_capital_eok": 1812.27,
+   "basic_capital_eok": 13035.5,
    "scr_post_eok": 10168.0,
    "scr_pre_eok": 13244.0,
    "ratio_post_pct": 210.16,
-   "basic_ratio_post_pct": 17.82
+   "basic_ratio_post_pct": 128.2
   },
   "outstanding_bonds_total_eok": 6780.0,
   "outstanding_tier1_eok": 1000.0,
@@ -4649,10 +4663,10 @@
    {
     "year": 2026,
     "capital_eok": 21369.0,
-    "basic_capital_eok": 1812.3,
+    "basic_capital_eok": 13035.5,
     "scr_eok": 10168.0,
     "ratio_pct": 210.16,
-    "basic_ratio_pct": 17.82,
+    "basic_ratio_pct": 128.2,
     "cumulative_bond_dedu_eok": 0.0,
     "cumulative_tier1_dedu_eok": 0.0,
     "hybrid_remaining_eok": 1000.0,
@@ -4666,15 +4680,16 @@
     "hybrid_tier1type_remaining_eok": 0.0,
     "hybrid_tier2type_remaining_eok": 600.0,
     "hybrid_limit_tier1type_eok": 1016.8,
-    "basic_ratio_if_tier2_type_pct": null
+    "basic_ratio_if_tier2_type_pct": null,
+    "tac_runoff_eok": 0.0
    },
    {
     "year": 2027,
-    "capital_eok": 18969.0,
-    "basic_capital_eok": 1412.3,
+    "capital_eok": 17365.7,
+    "basic_capital_eok": 11032.2,
     "scr_eok": 10680.7,
-    "ratio_pct": 177.6,
-    "basic_ratio_pct": 13.22,
+    "ratio_pct": 162.59,
+    "basic_ratio_pct": 103.29,
     "cumulative_bond_dedu_eok": 2400.0,
     "cumulative_tier1_dedu_eok": 400.0,
     "hybrid_remaining_eok": 600.0,
@@ -4688,15 +4703,16 @@
     "hybrid_tier1type_remaining_eok": 0.0,
     "hybrid_tier2type_remaining_eok": 600.0,
     "hybrid_limit_tier1type_eok": 1068.1,
-    "basic_ratio_if_tier2_type_pct": null
+    "basic_ratio_if_tier2_type_pct": null,
+    "tac_runoff_eok": 1603.3
    },
    {
     "year": 2028,
-    "capital_eok": 16289.0,
-    "basic_capital_eok": 1412.3,
+    "capital_eok": 13082.3,
+    "basic_capital_eok": 9428.8,
     "scr_eok": 11193.3,
-    "ratio_pct": 145.52,
-    "basic_ratio_pct": 12.62,
+    "ratio_pct": 116.88,
+    "basic_ratio_pct": 84.24,
     "cumulative_bond_dedu_eok": 5080.0,
     "cumulative_tier1_dedu_eok": 1000.0,
     "hybrid_remaining_eok": 0.0,
@@ -4710,15 +4726,16 @@
     "hybrid_tier1type_remaining_eok": 0.0,
     "hybrid_tier2type_remaining_eok": 0.0,
     "hybrid_limit_tier1type_eok": 1119.3,
-    "basic_ratio_if_tier2_type_pct": null
+    "basic_ratio_if_tier2_type_pct": null,
+    "tac_runoff_eok": 3206.7
    },
    {
     "year": 2029,
-    "capital_eok": 14589.0,
-    "basic_capital_eok": 1412.3,
+    "capital_eok": 9779.0,
+    "basic_capital_eok": 7825.5,
     "scr_eok": 11706.0,
-    "ratio_pct": 124.63,
-    "basic_ratio_pct": 12.06,
+    "ratio_pct": 83.54,
+    "basic_ratio_pct": 66.85,
     "cumulative_bond_dedu_eok": 6780.0,
     "cumulative_tier1_dedu_eok": 1000.0,
     "hybrid_remaining_eok": 0.0,
@@ -4732,15 +4749,16 @@
     "hybrid_tier1type_remaining_eok": 0.0,
     "hybrid_tier2type_remaining_eok": 0.0,
     "hybrid_limit_tier1type_eok": 1170.6,
-    "basic_ratio_if_tier2_type_pct": null
+    "basic_ratio_if_tier2_type_pct": null,
+    "tac_runoff_eok": 4810.0
    },
    {
     "year": 2030,
-    "capital_eok": 14589.0,
-    "basic_capital_eok": 1412.3,
+    "capital_eok": 8175.7,
+    "basic_capital_eok": 6222.2,
     "scr_eok": 12218.7,
-    "ratio_pct": 119.4,
-    "basic_ratio_pct": 11.56,
+    "ratio_pct": 66.91,
+    "basic_ratio_pct": 50.92,
     "cumulative_bond_dedu_eok": 6780.0,
     "cumulative_tier1_dedu_eok": 1000.0,
     "hybrid_remaining_eok": 0.0,
@@ -4754,7 +4772,8 @@
     "hybrid_tier1type_remaining_eok": 0.0,
     "hybrid_tier2type_remaining_eok": 0.0,
     "hybrid_limit_tier1type_eok": 1221.9,
-    "basic_ratio_if_tier2_type_pct": null
+    "basic_ratio_if_tier2_type_pct": null,
+    "tac_runoff_eok": 6413.3
    }
   ],
   "type_unconfirmed": false,
@@ -4783,6 +4802,8 @@
     "type_source": "registry"
    }
   ],
+  "tac_amount_eok": 11223.3,
+  "tac_runoff_note": "자본감소분 경과조치 적용금액이 해마다 줄어 2033년에 없어지는 것을 지급여력금액과 기본자본에 반영",
   "bond_coverage": "dart_listed",
   "confidence": {
    "level": "high",
@@ -5307,20 +5328,20 @@
   "status": "ok",
   "baseline": {
    "capital_eok": 10574.0,
-   "basic_capital_eok": -113.84,
+   "basic_capital_eok": 82.81,
    "scr_post_eok": 7402.0,
    "scr_pre_eok": 8245.0,
    "ratio_post_pct": 142.85,
-   "basic_ratio_post_pct": -1.54
+   "basic_ratio_post_pct": 1.12
   },
   "baseline_quarter": "2026.3Q",
   "baseline_2025_4Q": {
    "capital_eok": 10574.0,
-   "basic_capital_eok": -113.84,
+   "basic_capital_eok": 82.81,
    "scr_post_eok": 7402.0,
    "scr_pre_eok": 8245.0,
    "ratio_post_pct": 142.85,
-   "basic_ratio_post_pct": -1.54
+   "basic_ratio_post_pct": 1.12
   },
   "outstanding_bonds_total_eok": 3298.8,
   "outstanding_tier1_eok": 3298.8,
@@ -5328,10 +5349,10 @@
    {
     "year": 2026,
     "capital_eok": 10574.0,
-    "basic_capital_eok": -113.8,
+    "basic_capital_eok": 82.8,
     "scr_eok": 7402.0,
     "ratio_pct": 142.85,
-    "basic_ratio_pct": 0.0,
+    "basic_ratio_pct": 1.12,
     "cumulative_bond_dedu_eok": 0.0,
     "cumulative_tier1_dedu_eok": 0.0,
     "hybrid_remaining_eok": 3298.8,
@@ -5340,20 +5361,21 @@
     "hybrid_limit_eok": 1110.3,
     "scr_interp_progress": 0.0,
     "capacity_exhausted": false,
-    "basic_capacity_exhausted": true,
+    "basic_capacity_exhausted": false,
     "hybrid_legacy_remaining_eok": 0.0,
     "hybrid_tier1type_remaining_eok": 3298.8,
     "hybrid_tier2type_remaining_eok": 0.0,
     "hybrid_limit_tier1type_eok": 740.2,
-    "basic_ratio_if_tier2_type_pct": null
+    "basic_ratio_if_tier2_type_pct": null,
+    "tac_runoff_eok": 0.0
    },
    {
     "year": 2027,
-    "capital_eok": 10574.0,
-    "basic_capital_eok": -99.8,
+    "capital_eok": 10545.9,
+    "basic_capital_eok": 68.7,
     "scr_eok": 7542.5,
-    "ratio_pct": 140.19,
-    "basic_ratio_pct": 0.0,
+    "ratio_pct": 139.82,
+    "basic_ratio_pct": 0.91,
     "cumulative_bond_dedu_eok": 0.0,
     "cumulative_tier1_dedu_eok": 0.0,
     "hybrid_remaining_eok": 3298.8,
@@ -5362,20 +5384,21 @@
     "hybrid_limit_eok": 1131.4,
     "scr_interp_progress": 0.1667,
     "capacity_exhausted": false,
-    "basic_capacity_exhausted": true,
+    "basic_capacity_exhausted": false,
     "hybrid_legacy_remaining_eok": 0.0,
     "hybrid_tier1type_remaining_eok": 3298.8,
     "hybrid_tier2type_remaining_eok": 0.0,
     "hybrid_limit_tier1type_eok": 754.2,
-    "basic_ratio_if_tier2_type_pct": null
+    "basic_ratio_if_tier2_type_pct": null,
+    "tac_runoff_eok": 28.1
    },
    {
     "year": 2028,
-    "capital_eok": 8775.2,
-    "basic_capital_eok": -85.7,
+    "capital_eok": 8719.0,
+    "basic_capital_eok": 54.7,
     "scr_eok": 7683.0,
-    "ratio_pct": 114.22,
-    "basic_ratio_pct": 0.0,
+    "ratio_pct": 113.48,
+    "basic_ratio_pct": 0.71,
     "cumulative_bond_dedu_eok": 1798.8,
     "cumulative_tier1_dedu_eok": 1798.8,
     "hybrid_remaining_eok": 1500.0,
@@ -5384,20 +5407,21 @@
     "hybrid_limit_eok": 1152.5,
     "scr_interp_progress": 0.3333,
     "capacity_exhausted": false,
-    "basic_capacity_exhausted": true,
+    "basic_capacity_exhausted": false,
     "hybrid_legacy_remaining_eok": 0.0,
     "hybrid_tier1type_remaining_eok": 1500.0,
     "hybrid_tier2type_remaining_eok": 0.0,
     "hybrid_limit_tier1type_eok": 768.3,
-    "basic_ratio_if_tier2_type_pct": null
+    "basic_ratio_if_tier2_type_pct": null,
+    "tac_runoff_eok": 56.2
    },
    {
     "year": 2029,
-    "capital_eok": 8775.2,
-    "basic_capital_eok": -71.7,
+    "capital_eok": 8690.9,
+    "basic_capital_eok": 40.6,
     "scr_eok": 7823.5,
-    "ratio_pct": 112.17,
-    "basic_ratio_pct": 0.0,
+    "ratio_pct": 111.09,
+    "basic_ratio_pct": 0.52,
     "cumulative_bond_dedu_eok": 1798.8,
     "cumulative_tier1_dedu_eok": 1798.8,
     "hybrid_remaining_eok": 1500.0,
@@ -5406,20 +5430,21 @@
     "hybrid_limit_eok": 1173.5,
     "scr_interp_progress": 0.5,
     "capacity_exhausted": false,
-    "basic_capacity_exhausted": true,
+    "basic_capacity_exhausted": false,
     "hybrid_legacy_remaining_eok": 0.0,
     "hybrid_tier1type_remaining_eok": 1500.0,
     "hybrid_tier2type_remaining_eok": 0.0,
     "hybrid_limit_tier1type_eok": 782.4,
-    "basic_ratio_if_tier2_type_pct": null
+    "basic_ratio_if_tier2_type_pct": null,
+    "tac_runoff_eok": 84.4
    },
    {
     "year": 2030,
-    "capital_eok": 8775.2,
-    "basic_capital_eok": -57.6,
+    "capital_eok": 8662.8,
+    "basic_capital_eok": 26.5,
     "scr_eok": 7964.0,
-    "ratio_pct": 110.19,
-    "basic_ratio_pct": 0.0,
+    "ratio_pct": 108.77,
+    "basic_ratio_pct": 0.33,
     "cumulative_bond_dedu_eok": 1798.8,
     "cumulative_tier1_dedu_eok": 1798.8,
     "hybrid_remaining_eok": 1500.0,
@@ -5428,12 +5453,13 @@
     "hybrid_limit_eok": 1194.6,
     "scr_interp_progress": 0.6667,
     "capacity_exhausted": false,
-    "basic_capacity_exhausted": true,
+    "basic_capacity_exhausted": false,
     "hybrid_legacy_remaining_eok": 0.0,
     "hybrid_tier1type_remaining_eok": 1500.0,
     "hybrid_tier2type_remaining_eok": 0.0,
     "hybrid_limit_tier1type_eok": 796.4,
-    "basic_ratio_if_tier2_type_pct": null
+    "basic_ratio_if_tier2_type_pct": null,
+    "tac_runoff_eok": 112.5
    }
   ],
   "type_unconfirmed": false,
@@ -5462,6 +5488,8 @@
     "type_source": "registry"
    }
   ],
+  "tac_amount_eok": 196.85,
+  "tac_runoff_note": "자본감소분 경과조치 적용금액이 해마다 줄어 2033년에 없어지는 것을 지급여력금액과 기본자본에 반영",
   "bond_coverage": "dart_listed",
   "confidence": {
    "level": "low",
@@ -6400,20 +6428,20 @@
   "status": "ok",
   "baseline": {
    "capital_eok": 9865.0,
-   "basic_capital_eok": 542.56,
+   "basic_capital_eok": 1681.45,
    "scr_post_eok": 5098.0,
    "scr_pre_eok": 6895.0,
    "ratio_post_pct": 193.51,
-   "basic_ratio_post_pct": 10.64
+   "basic_ratio_post_pct": 32.98
   },
   "baseline_quarter": "2026.3Q",
   "baseline_2025_4Q": {
    "capital_eok": 9865.0,
-   "basic_capital_eok": 542.56,
+   "basic_capital_eok": 1681.45,
    "scr_post_eok": 5098.0,
    "scr_pre_eok": 6895.0,
    "ratio_post_pct": 193.51,
-   "basic_ratio_post_pct": 10.64
+   "basic_ratio_post_pct": 32.98
   },
   "outstanding_bonds_total_eok": 3593.1,
   "outstanding_tier1_eok": 0,
@@ -6421,10 +6449,10 @@
    {
     "year": 2026,
     "capital_eok": 9365.7,
-    "basic_capital_eok": 542.6,
+    "basic_capital_eok": 1681.5,
     "scr_eok": 5098.0,
     "ratio_pct": 183.71,
-    "basic_ratio_pct": 10.64,
+    "basic_ratio_pct": 32.98,
     "cumulative_bond_dedu_eok": 499.3,
     "cumulative_tier1_dedu_eok": 0,
     "hybrid_remaining_eok": 0.0,
@@ -6438,15 +6466,16 @@
     "hybrid_tier1type_remaining_eok": 0.0,
     "hybrid_tier2type_remaining_eok": 0.0,
     "hybrid_limit_tier1type_eok": 509.8,
-    "basic_ratio_if_tier2_type_pct": null
+    "basic_ratio_if_tier2_type_pct": null,
+    "tac_runoff_eok": 0.0
    },
    {
     "year": 2027,
-    "capital_eok": 8267.7,
-    "basic_capital_eok": 542.6,
+    "capital_eok": 8105.0,
+    "basic_capital_eok": 1518.8,
     "scr_eok": 5397.5,
-    "ratio_pct": 153.18,
-    "basic_ratio_pct": 10.05,
+    "ratio_pct": 150.16,
+    "basic_ratio_pct": 28.14,
     "cumulative_bond_dedu_eok": 1597.3,
     "cumulative_tier1_dedu_eok": 0,
     "hybrid_remaining_eok": 0.0,
@@ -6460,15 +6489,16 @@
     "hybrid_tier1type_remaining_eok": 0.0,
     "hybrid_tier2type_remaining_eok": 0.0,
     "hybrid_limit_tier1type_eok": 539.8,
-    "basic_ratio_if_tier2_type_pct": null
+    "basic_ratio_if_tier2_type_pct": null,
+    "tac_runoff_eok": 162.7
    },
    {
     "year": 2028,
-    "capital_eok": 6271.9,
-    "basic_capital_eok": 542.6,
+    "capital_eok": 5946.5,
+    "basic_capital_eok": 1356.1,
     "scr_eok": 5697.0,
-    "ratio_pct": 110.09,
-    "basic_ratio_pct": 9.52,
+    "ratio_pct": 104.38,
+    "basic_ratio_pct": 23.8,
     "cumulative_bond_dedu_eok": 3593.1,
     "cumulative_tier1_dedu_eok": 0,
     "hybrid_remaining_eok": 0.0,
@@ -6482,15 +6512,16 @@
     "hybrid_tier1type_remaining_eok": 0.0,
     "hybrid_tier2type_remaining_eok": 0.0,
     "hybrid_limit_tier1type_eok": 569.7,
-    "basic_ratio_if_tier2_type_pct": null
+    "basic_ratio_if_tier2_type_pct": null,
+    "tac_runoff_eok": 325.4
    },
    {
     "year": 2029,
-    "capital_eok": 6271.9,
-    "basic_capital_eok": 542.6,
+    "capital_eok": 5783.8,
+    "basic_capital_eok": 1193.4,
     "scr_eok": 5996.5,
-    "ratio_pct": 104.59,
-    "basic_ratio_pct": 9.05,
+    "ratio_pct": 96.45,
+    "basic_ratio_pct": 19.9,
     "cumulative_bond_dedu_eok": 3593.1,
     "cumulative_tier1_dedu_eok": 0,
     "hybrid_remaining_eok": 0.0,
@@ -6504,15 +6535,16 @@
     "hybrid_tier1type_remaining_eok": 0.0,
     "hybrid_tier2type_remaining_eok": 0.0,
     "hybrid_limit_tier1type_eok": 599.6,
-    "basic_ratio_if_tier2_type_pct": null
+    "basic_ratio_if_tier2_type_pct": null,
+    "tac_runoff_eok": 488.1
    },
    {
     "year": 2030,
-    "capital_eok": 6271.9,
-    "basic_capital_eok": 542.6,
+    "capital_eok": 5621.1,
+    "basic_capital_eok": 1030.7,
     "scr_eok": 6296.0,
-    "ratio_pct": 99.62,
-    "basic_ratio_pct": 8.62,
+    "ratio_pct": 89.28,
+    "basic_ratio_pct": 16.37,
     "cumulative_bond_dedu_eok": 3593.1,
     "cumulative_tier1_dedu_eok": 0,
     "hybrid_remaining_eok": 0.0,
@@ -6526,7 +6558,8 @@
     "hybrid_tier1type_remaining_eok": 0.0,
     "hybrid_tier2type_remaining_eok": 0.0,
     "hybrid_limit_tier1type_eok": 629.6,
-    "basic_ratio_if_tier2_type_pct": null
+    "basic_ratio_if_tier2_type_pct": null,
+    "tac_runoff_eok": 650.8
    }
   ],
   "type_unconfirmed": false,
@@ -6536,6 +6569,8 @@
    "tier2": 0
   },
   "hybrid_classification": [],
+  "tac_amount_eok": 1138.89,
+  "tac_runoff_note": "자본감소분 경과조치 적용금액이 해마다 줄어 2033년에 없어지는 것을 지급여력금액과 기본자본에 반영",
   "bond_coverage": "dart_listed",
   "confidence": {
    "level": "high",
