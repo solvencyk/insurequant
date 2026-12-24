@@ -2,7 +2,7 @@
   "_meta": {
     "as_of": "2026-03-31",
     "as_of_label_ja": "2026年3月31日",
-    "generated_at": "2026-12-01T11:56:15Z",
+    "generated_at": "2026-12-24T14:13:38Z",
     "built_from": [
       "fy2025_esr_census_20260912.csv",
       "jesr_sources_2026Q1.csv"
@@ -681,13 +681,13 @@
       "preliminary": false,
       "total_assets_bn_jpy": null,
       "target_pct": null,
-      "doc_type": "単体ベースのソルベンシー・マージン比率について(2026年9月公開, ディスクロージャー誌 別冊, Last-Modified 2026-09-03)",
-      "doc_date": "2026-09-03",
-      "source_url": "https://www.sonysonpo.co.jp/company/pdf/ar_2026_esr.pdf",
-      "notes": "[중복행 주의] jp_insurers.csv 69번째 데이터행=24번째 데이터행(part1 담당범위)과 동일회사. 2026年1月末 시점 구기준 SMR=684.2%(스니펫 확인, 회계연도말 아닌 중간시점·구기준이라 FY2025 확정치로 사용 불가). FY2025(2026-03-31) 신기준 수치는 미확인. [2026-10-30 편입(10월 말 재조회, 증거 J-ESR/fy2025_esr_resweep_20261030.json)] 헤드라인 미변경, 신규 단체 248.2% 는 FAQ 페이지에서만 확인, 1차 공지 미개봉(소니 사이트 403) — owner 결정 대기(기준 혼재) [2026-10-30 저녁 편입(브라우저 pdf.js 열람)] 1차 PDF 12쪽에서 적격자본 82,823 / 소요자본 33,360 = 248.2%(단체) 확인. 오전 보고의 「10월 공시」가 아니라 9월 3일 공개분이었다. 한국 IP 에서 파이썬 403 이라 원문 대조는 사람이 받은 PDF 가 필요하다.",
+      "doc_type": "ソニーフィナンシャルグループ 損害保険事業スモールミーティング資料(規制ESR 単体, 2026-12-11)",
+      "doc_date": "2026-12-11",
+      "source_url": "https://www.sonyfg.co.jp/ja/financial_info/ir_event/261211_01.pdf",
+      "notes": "[중복행 주의] jp_insurers.csv 69번째 데이터행=24번째 데이터행(part1 담당범위)과 동일회사. 2026年1月末 시점 구기준 SMR=684.2%(스니펫 확인, 회계연도말 아닌 중간시점·구기준이라 FY2025 확정치로 사용 불가). FY2025(2026-03-31) 신기준 수치는 미확인. [2026-10-30 편입(10월 말 재조회, 증거 J-ESR/fy2025_esr_resweep_20261030.json)] 헤드라인 미변경, 신규 단체 248.2% 는 FAQ 페이지에서만 확인, 1차 공지 미개봉(소니 사이트 403) — owner 결정 대기(기준 혼재) [2026-10-30 저녁 편입(브라우저 pdf.js 열람)] 1차 PDF 12쪽에서 적격자본 82,823 / 소요자본 33,360 = 248.2%(단체) 확인. 오전 보고의 「10월 공시」가 아니라 9월 3일 공개분이었다. 한국 IP 에서 파이썬 403 이라 원문 대조는 사람이 받은 PDF 가 필요하다. [2026-12-24 출처 교체] 종전 1차 문서(https://www.sonysonpo.co.jp/company/pdf/ar_2026_esr.pdf)의 사이트가 우리 조회를 거부해, 같은 수치를 싣는 모회사 ソニーFG IR 자료 p25 의 規制ESR 단체 248.2%(適格資本 828억엔 / 所要資本 333억엔) 로 바꿨다.",
       "value_verified": {
-        "state": "exempt",
-        "reason": "2026-12-01 の再確認では発行元サイトにアクセスできず原典を開けなかった(回線を変えた再試行でも同じ)。2026-11-03 の確認では掲載値が原典と一致しており、掲載値と出典URLはその後変えていない。2026-12-31 までの期限付き。"
+        "state": "verified",
+        "reason": null
       },
       "target_range": null
     },
@@ -1143,13 +1143,13 @@
       "preliminary": false,
       "total_assets_bn_jpy": null,
       "target_pct": null,
-      "doc_type": "Mitsui Direct DISCLOSURE 2026, section 7 PDF (disclosure2026_7.pdf), Last-Modified 2026-10-28",
-      "doc_date": "2026-10-28",
-      "source_url": "https://www.mitsui-direct.co.jp/download/pdf/disclosure/disclosure2026_7.pdf",
-      "notes": "본문 61p 직접 PDF 열람 확인. p13/p41: '単体ソルベンシー・マージン比率 新基準 － － － －(注)', FY2025수치는 미공표. 별도로 p9에 'ESR 2030年度 180%以上'라는 장기 KPI 목표치가 있으나 이는 미래 목표이지 FY2025 실적이 아님(혼동 주의). [2026-10-30 편입(10월 말 재조회, 증거 J-ESR/fy2025_esr_resweep_20261030.json)] 신기준 확정 206.1% (적격자본·소요자본 구성표 포함, 증거: Opened PDF p3-4. Eligible 16,993 / required 8,241 (JPY mn) printed as 206.1%, solo, new basis. Tier1 16,110, Tier2 882, risk items listed. Prior-year column is ) [종전 doc_type: ディスクロージャー誌(三井ダイレクト損害保険の現状2026, 全体版)]",
+      "doc_type": "MS&ADインシュアランスグループホールディングス ソルベンシー・マージン比率の開示(国内保険会社単体, 2026-10-30)",
+      "doc_date": "2026-10-30",
+      "source_url": "https://www.ms-ad-hd.com/ja/ir/financial/solvency/main/01111119/teaserItems1/00/linkList/0/link/20261030_j.pdf",
+      "notes": "본문 61p 직접 PDF 열람 확인. p13/p41: '単体ソルベンシー・マージン比率 新基準 － － － －(注)', FY2025수치는 미공표. 별도로 p9에 'ESR 2030年度 180%以上'라는 장기 KPI 목표치가 있으나 이는 미래 목표이지 FY2025 실적이 아님(혼동 주의). [2026-10-30 편입(10월 말 재조회, 증거 J-ESR/fy2025_esr_resweep_20261030.json)] 신기준 확정 206.1% (적격자본·소요자본 구성표 포함, 증거: Opened PDF p3-4. Eligible 16,993 / required 8,241 (JPY mn) printed as 206.1%, solo, new basis. Tier1 16,110, Tier2 882, risk items listed. Prior-year column is ) [종전 doc_type: ディスクロージャー誌(三井ダイレクト損害保険の現状2026, 全体版)] [2026-12-24 출처 교체] 종전 1차 문서(https://www.mitsui-direct.co.jp/download/pdf/disclosure/disclosure2026_7.pdf)의 사이트가 우리 조회를 거부해, 같은 수치를 싣는 모회사 MS&AD 공시 p4 의 三井ダイレクト 단체 표(適格資本 16,993 / 所要資本 8,241 백만엔 = 206.1%). 점검기가 잡는 p3 은 값이 같은 あいおい 표이므로 이 회사의 근거는 p4 다 로 바꿨다.",
       "value_verified": {
-        "state": "exempt",
-        "reason": "2026-12-01 の再確認では発行元サイトにアクセスできず原典を開けなかった(回線を変えた再試行でも同じ)。2026-11-03 の確認では掲載値が原典と一致しており、掲載値と出典URLはその後変えていない。2026-12-31 までの期限付き。"
+        "state": "verified",
+        "reason": null
       },
       "target_range": null
     },
@@ -1189,13 +1189,13 @@
       "preliminary": false,
       "total_assets_bn_jpy": null,
       "target_pct": null,
-      "doc_type": "ディスクロージャー誌(アクサ生命 2026 Annual Report, 2026-07-29 게시)",
-      "doc_date": "2026-07-29",
-      "source_url": "https://www2.axa.co.jp/info/ir/annual/pdf/AL_all_2026.pdf",
-      "notes": "신기준(경제가치기준) 단체 ソルベンシー・マージン比率(문서 표기 「規制ESR」=告示等に則り算出するESR). 인쇄 p87 要約(単体ベース) 適格資本の額(A) 1,211,256百万/所要資本の額(B) 597,114百万 = 202.8%(재계산 202.86). 전기(2024年度)는 「―」(신기준 첫해), 구기준 761.1% 등 FY2021-24는 비연속. 게시일 근거=HTTP Last-Modified 2026-07-29(2026-10-20 직접 재확인, PDF 81p). [2026-10-20 편입(9-12 census 누락 재조회, 증거 J-ESR/fy2025_esr_resweep_20261020.json)] [근거 페이지: PDF p3 (社長メッセージ 202.8%), p26 (主要指標 新基準), p27 (規制ESR 202.8%), p45 (인쇄 p87 要約 単体ベース 適格資本/所要資本)] [주의: Extracted by the integrator (not in the 19-row extraction batch); the resweep verifier had independently reported the same values. | p3 also prints 202.8 for the AXA group Solvency II ratio (same number by coincidence of the letter text; the Japan ESR is the table value). | Internal model (Solvency II) is used only for economic capital management (p21); p50 states the internal-model approach is not applied to the regulatory ratio, so regulatory_standard. No preliminary, transitional or adjusted wording found. | No consolidated ratio printed.]",
+      "doc_type": "アクサ・ホールディングス・ジャパンの現状 2026(子会社アクサ生命 単体, 2026年7月)",
+      "doc_date": "2026-07",
+      "source_url": "https://www.axa-direct.co.jp/assets/pdf/annual_report_holdings_2026.pdf",
+      "notes": "신기준(경제가치기준) 단체 ソルベンシー・マージン比率(문서 표기 「規制ESR」=告示等に則り算出するESR). 인쇄 p87 要約(単体ベース) 適格資本の額(A) 1,211,256百万/所要資本の額(B) 597,114百万 = 202.8%(재계산 202.86). 전기(2024年度)는 「―」(신기준 첫해), 구기준 761.1% 등 FY2021-24는 비연속. 게시일 근거=HTTP Last-Modified 2026-07-29(2026-10-20 직접 재확인, PDF 81p). [2026-10-20 편입(9-12 census 누락 재조회, 증거 J-ESR/fy2025_esr_resweep_20261020.json)] [근거 페이지: PDF p3 (社長メッセージ 202.8%), p26 (主要指標 新基準), p27 (規制ESR 202.8%), p45 (인쇄 p87 要約 単体ベース 適格資本/所要資本)] [주의: Extracted by the integrator (not in the 19-row extraction batch); the resweep verifier had independently reported the same values. | p3 also prints 202.8 for the AXA group Solvency II ratio (same number by coincidence of the letter text; the Japan ESR is the table value). | Internal model (Solvency II) is used only for economic capital management (p21); p50 states the internal-model approach is not applied to the regulatory ratio, so regulatory_standard. No preliminary, transitional or adjusted wording found. | No consolidated ratio printed.] [2026-12-24 출처 교체] 종전 1차 문서(https://www2.axa.co.jp/info/ir/annual/pdf/AL_all_2026.pdf)의 사이트가 우리 조회를 거부해, 같은 수치를 싣는 지주 アクサ・ホールディングス・ジャパン 공시 p40 의 アクサ生命 단체 요약표(適格資本 1,211,256 / 所要資本 597,114 백만엔 = 202.8%). 같은 문서의 214.7% 는 지주 연결값 로 바꿨다.",
       "value_verified": {
-        "state": "exempt",
-        "reason": "2026-12-01 の再確認では発行元サイトにアクセスできず原典を開けなかった(回線を変えた再試行でも同じ)。2026-11-03 の確認では掲載値が原典と一致しており、掲載値と出典URLはその後変えていない。2026-12-31 までの期限付き。"
+        "state": "verified",
+        "reason": null
       },
       "target_range": null
     },
@@ -1565,13 +1565,13 @@
       "preliminary": false,
       "total_assets_bn_jpy": null,
       "target_pct": null,
-      "doc_type": "ソルベンシー・マージン比率に関する別冊版 (Disclosure 2026 Ⅴ.7), 2026-10-29",
-      "doc_date": "2026-10-29",
-      "source_url": "https://www.msa-life.co.jp/company/result/assets/pdf/disclo_bessatu.pdf",
-      "notes": "자사 사이트 확인, ESR 개별 공시 미확인 [2026-10-30 편입(10월 말 재조회, 증거 J-ESR/fy2025_esr_resweep_20261030.json)] 신기준 확정 182.4% (적격자본·소요자본 구성표 포함, 증거: Opened PDF (11pp), Last-Modified 2026-10-29. The disclosure page lists it as 'ソルベンシー・マージン比率に関する別冊版 (2026年10月29日)'. p2: 適格資本 829,202 / 所要資本 454,583 (JPY mn) = 18)",
+      "doc_type": "MS&ADインシュアランスグループホールディングス ソルベンシー・マージン比率の開示(国内保険会社単体, 2026-10-30)",
+      "doc_date": "2026-10-30",
+      "source_url": "https://www.ms-ad-hd.com/ja/ir/financial/solvency/main/01111119/teaserItems1/00/linkList/0/link/20261030_j.pdf",
+      "notes": "자사 사이트 확인, ESR 개별 공시 미확인 [2026-10-30 편입(10월 말 재조회, 증거 J-ESR/fy2025_esr_resweep_20261030.json)] 신기준 확정 182.4% (적격자본·소요자본 구성표 포함, 증거: Opened PDF (11pp), Last-Modified 2026-10-29. The disclosure page lists it as 'ソルベンシー・マージン比率に関する別冊版 (2026年10月29日)'. p2: 適格資本 829,202 / 所要資本 454,583 (JPY mn) = 18) [2026-12-24 출처 교체] 종전 1차 문서(https://www.msa-life.co.jp/company/result/assets/pdf/disclo_bessatu.pdf)의 사이트가 우리 조회를 거부해, 같은 수치를 싣는 모회사 MS&AD 공시 p5 의 MSA生命 단체 표(適格資本 829,202 / 所要資本 454,583 백만엔 = 182.4%) 로 바꿨다.",
       "value_verified": {
-        "state": "exempt",
-        "reason": "2026-12-01 の再確認では発行元サイトにアクセスできず原典を開けなかった(回線を変えた再試行でも同じ)。2026-11-03 の確認では掲載値が原典と一致しており、掲載値と出典URLはその後変えていない。2026-12-31 までの期限付き。"
+        "state": "verified",
+        "reason": null
       },
       "target_range": null
     },
@@ -1819,13 +1819,13 @@
       "preliminary": false,
       "total_assets_bn_jpy": null,
       "target_pct": null,
-      "doc_type": "ディスクロージャー誌(ニッセイ・ウェルス生命 アニュアルレポート2026(2025年度決算), 2026-08-28 게시)",
-      "doc_date": "2026-08-28",
-      "source_url": "https://www.nw-life.co.jp/about/result/pdf/data_2026an.pdf",
-      "notes": "신기준(경제가치기준) 단체 ソルベンシー・マージン比率. p65(인쇄 p63) 適格資本の額(A) 834,784/所要資本の額(B) 507,842 = 164.3% (p10 하이라이트, p46 5개년 표 新基準). 전기 구기준 662.3%는 비연속. 게시일 근거는 HTTP Last-Modified 2026-08-28 (PDF 작성 2026-08-27). [2026-10-20 편입(9-12 census 누락 재조회, 증거 J-ESR/fy2025_esr_resweep_20261020.json)] [근거 페이지: p10, p46, p65 (printed p63)] [주의: Recomputed 834,784/507,842 = 164.38% (printed 164.3, truncation); within 0.2pt. | No consolidated ratio printed; no transitional measure or correction notice found. Page-1 cover is an image (title inferred from earlier census note).]",
+      "doc_type": "日本生命 統合報告書2026 資料編(子会社の支払能力の充実の状況, 2026年7月)",
+      "doc_date": "2026-07",
+      "source_url": "https://www.nissay.co.jp/assets/kaisha/annai/gyoseki/2026/disc2026_02.pdf",
+      "notes": "신기준(경제가치기준) 단체 ソルベンシー・マージン比率. p65(인쇄 p63) 適格資本の額(A) 834,784/所要資本の額(B) 507,842 = 164.3% (p10 하이라이트, p46 5개년 표 新基準). 전기 구기준 662.3%는 비연속. 게시일 근거는 HTTP Last-Modified 2026-08-28 (PDF 작성 2026-08-27). [2026-10-20 편입(9-12 census 누락 재조회, 증거 J-ESR/fy2025_esr_resweep_20261020.json)] [근거 페이지: p10, p46, p65 (printed p63)] [주의: Recomputed 834,784/507,842 = 164.38% (printed 164.3, truncation); within 0.2pt. | No consolidated ratio printed; no transitional measure or correction notice found. Page-1 cover is an image (title inferred from earlier census note).] [2026-12-24 출처 교체] 종전 1차 문서(https://www.nw-life.co.jp/about/result/pdf/data_2026an.pdf)의 사이트가 우리 조회를 거부해, 같은 수치를 싣는 모회사 日本生命 자료편 p177 의 ニッセイ・ウェルス 단체 요약표(適格資本 834,784 / 所要資本 507,842 백만엔 = 164.3%) 로 바꿨다.",
       "value_verified": {
-        "state": "exempt",
-        "reason": "2026-12-01 の再確認では発行元サイトにアクセスできず原典を開けなかった(回線を変えた再試行でも同じ)。2026-11-03 の確認では掲載値が原典と一致しており、掲載値と出典URLはその後変えていない。2026-12-31 までの期限付き。"
+        "state": "verified",
+        "reason": null
       },
       "target_range": null
     },

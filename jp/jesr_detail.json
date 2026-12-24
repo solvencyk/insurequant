@@ -2,7 +2,7 @@
   "_meta": {
     "as_of": "2026-03-31",
     "as_of_label_ja": "2026年3月31日",
-    "generated_at": "2026-12-01T11:56:15.731967Z",
+    "generated_at": "2026-12-24T14:13:38.654056Z",
     "unit": "JPY_million",
     "schema_ref": "J-ESR/esr_disclosure_schema.json",
     "rules_ref": "J-ESR/esr_aggregation_rules.json",
@@ -18082,9 +18082,9 @@
       "as_of": "2026-03-31",
       "esr_status": "posted",
       "esr_placeholder": null,
-      "source_url": "https://www.nw-life.co.jp/about/result/pdf/data_2026an.pdf",
-      "doc_type": "ディスクロージャー誌(ニッセイ・ウェルス生命 アニュアルレポート2026(2025年度決算), 2026-08-28 게시)",
-      "doc_date": "2026-08-28",
+      "source_url": "https://www.nissay.co.jp/assets/kaisha/annai/gyoseki/2026/disc2026_02.pdf",
+      "doc_type": "日本生命 統合報告書2026 資料編(子会社の支払能力の充実の状況, 2026年7月)",
+      "doc_date": "2026-07",
       "headline": {
         "eligible_capital": 834784,
         "required_capital": 507842,
@@ -18092,8 +18092,8 @@
         "preliminary": false
       },
       "value_verified": {
-        "state": "exempt",
-        "reason": "2026-12-01 の再確認では発行元サイトにアクセスできず原典を開けなかった(回線を変えた再試行でも同じ)。2026-11-03 の確認では掲載値が原典と一致しており、掲載値と出典URLはその後変えていない。2026-12-31 までの期限付き。"
+        "state": "verified",
+        "reason": null
       },
       "capital": {
         "tier1_eligible": 744955,
@@ -19097,7 +19097,7 @@
       "esr_source": {
         "source_url": "https://www.nw-life.co.jp/about/result/pdf/data_2026an.pdf",
         "doc_type": "ディスクロージャー誌(ニッセイ・ウェルス生命の現状2026, 124p; FY2025 の1列のみ)",
-        "doc_date": "2026-08-28"
+        "doc_date": null
       },
       "duration_approx": {
         "derived": true,
@@ -21212,9 +21212,9 @@
       "as_of": "2026-03-31",
       "esr_status": "posted",
       "esr_placeholder": null,
-      "source_url": "https://www2.axa.co.jp/info/ir/annual/pdf/AL_all_2026.pdf",
-      "doc_type": "ディスクロージャー誌(アクサ生命 2026 Annual Report, 2026-07-29 게시)",
-      "doc_date": "2026-07-29",
+      "source_url": "https://www.axa-direct.co.jp/assets/pdf/annual_report_holdings_2026.pdf",
+      "doc_type": "アクサ・ホールディングス・ジャパンの現状 2026(子会社アクサ生命 単体, 2026年7月)",
+      "doc_date": "2026-07",
       "headline": {
         "eligible_capital": 1211256,
         "required_capital": 597114,
@@ -21222,8 +21222,8 @@
         "preliminary": false
       },
       "value_verified": {
-        "state": "exempt",
-        "reason": "2026-12-01 の再確認では発行元サイトにアクセスできず原典を開けなかった(回線を変えた再試行でも同じ)。2026-11-03 の確認では掲載値が原典と一致しており、掲載値と出典URLはその後変えていない。2026-12-31 までの期限付き。"
+        "state": "verified",
+        "reason": null
       },
       "capital": {
         "tier1_eligible": 1209864,
@@ -22200,7 +22200,7 @@
       "esr_source": {
         "source_url": "https://www2.axa.co.jp/info/ir/annual/pdf/AL_all_2026.pdf",
         "doc_type": "ディスクロージャー誌(アクサ生命 2026 Annual Report, 81p; 印刷頁 87 = PDF頁 45)",
-        "doc_date": "2026-07-29"
+        "doc_date": null
       },
       "duration_approx": {
         "derived": true,
@@ -26322,9 +26322,9 @@
       "as_of": "2026-03-31",
       "esr_status": "posted",
       "esr_placeholder": null,
-      "source_url": "https://www.msa-life.co.jp/company/result/assets/pdf/disclo_bessatu.pdf",
-      "doc_type": "ソルベンシー・マージン比率に関する別冊版 (Disclosure 2026 Ⅴ.7), 2026-10-29",
-      "doc_date": "2026-10-29",
+      "source_url": "https://www.ms-ad-hd.com/ja/ir/financial/solvency/main/01111119/teaserItems1/00/linkList/0/link/20261030_j.pdf",
+      "doc_type": "MS&ADインシュアランスグループホールディングス ソルベンシー・マージン比率の開示(国内保険会社単体, 2026-10-30)",
+      "doc_date": "2026-10-30",
       "headline": {
         "eligible_capital": 829202,
         "required_capital": 454583,
@@ -26332,8 +26332,8 @@
         "preliminary": false
       },
       "value_verified": {
-        "state": "exempt",
-        "reason": "2026-12-01 の再確認では発行元サイトにアクセスできず原典を開けなかった(回線を変えた再試行でも同じ)。2026-11-03 の確認では掲載値が原典と一致しており、掲載値と出典URLはその後変えていない。2026-12-31 までの期限付き。"
+        "state": "verified",
+        "reason": null
       },
       "capital": {
         "tier1_eligible": 827173,
@@ -26958,7 +26958,7 @@
       "esr_source": {
         "source_url": "https://www.msa-life.co.jp/company/result/assets/pdf/disclo_bessatu.pdf",
         "doc_type": "ソルベンシー・マージン比率に関する別冊版(2026-10-29, 11p; 規制様式 単体)",
-        "doc_date": "2026-10-29"
+        "doc_date": null
       },
       "duration_approx": {
         "derived": true,
@@ -56679,13 +56679,13 @@
       "ratio_caveat": null,
       "premium_caveat": null,
       "value_verified": {
-        "state": "exempt",
-        "reason": "2026-12-01 の再確認では発行元サイトにアクセスできず原典を開けなかった(回線を変えた再試行でも同じ)。2026-11-03 の確認では掲載値が原典と一致しており、掲載値と出典URLはその後変えていない。2026-12-31 までの期限付き。"
+        "state": "verified",
+        "reason": null
       },
       "esr_source": {
         "source_url": "https://www.mitsui-direct.co.jp/download/pdf/disclosure/disclosure2026_7.pdf",
         "doc_type": "DISCLOSURE 2026 7(12p)",
-        "doc_date": "2026-10-28"
+        "doc_date": null
       },
       "duration_approx": {
         "derived": true,
