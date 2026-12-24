@@ -2,7 +2,7 @@
   "_meta": {
     "as_of": "2026-03-31",
     "as_of_label_ja": "2026年3月31日",
-    "generated_at": "2026-12-24T14:13:38.654056Z",
+    "generated_at": "2026-12-24T14:34:09.795633Z",
     "unit": "JPY_million",
     "schema_ref": "J-ESR/esr_disclosure_schema.json",
     "rules_ref": "J-ESR/esr_aggregation_rules.json",
@@ -10201,8 +10201,8 @@
         "preliminary": false
       },
       "value_verified": {
-        "state": "exempt",
-        "reason": "2026-12-01 の再確認では発行元サイトにアクセスできず原典を開けなかった(回線を変えた再試行でも同じ)。2026-11-03 の確認では掲載値が原典と一致しており、掲載値と出典URLはその後変えていない。2026-12-31 までの期限付き。"
+        "state": "verified",
+        "reason": null
       },
       "capital": {},
       "risk": {
@@ -32966,7 +32966,7 @@
       },
       "value_verified": {
         "state": "exempt",
-        "reason": "2026-12-01 の再確認では発行元サイトにアクセスできず原典を開けなかった(回線を変えた再試行でも同じ)。2026-11-03 の確認では掲載値が原典と一致しており、掲載値と出典URLはその後変えていない。2026-12-31 までの期限付き。"
+        "reason": "発行元サイトにアクセスできず原典を開けなかった(2026-12-24 に担当者のブラウザでも確認)。2026-11-03 の確認では掲載値が原典と一致しており、掲載値と出典URLはその後変えていない。2027-03-31 までの期限付き。"
       },
       "capital": {
         "tier1_eligible": 2179117,
@@ -39807,8 +39807,8 @@
         "preliminary": false
       },
       "value_verified": {
-        "state": "exempt",
-        "reason": "2026-12-01 の再確認では発行元サイトにアクセスできず原典を開けなかった(回線を変えた再試行でも同じ)。2026-11-03 の確認では掲載値が原典と一致しており、掲載値と出典URLはその後変えていない。2026-12-31 までの期限付き。"
+        "state": "verified",
+        "reason": null
       },
       "capital": {
         "tier1_eligible": 4783431,
