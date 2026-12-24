@@ -7,7 +7,7 @@
        Apps Script /exec 가 302 로 보내는 리다이렉트 목적지라 빠지면 제출이 CSP 에 막힌다. head 첫 자식 유지, CDN 태그보다 앞. -->
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://www.googletagmanager.com; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; font-src 'self' https://cdn.jsdelivr.net; img-src 'self' data: https://*.google-analytics.com https://www.googletagmanager.com; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://*.google-analytics.com https://analytics.google.com https://*.analytics.google.com https://www.googletagmanager.com; object-src 'none'; base-uri 'self'; form-action 'self'"/>
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
-  <title>保険会社 ESR ランキング｜日本 ESR ダッシュボード | InsureQuant</title>
+  <title>保険会社 ESR ランキング｜Excelダウンロード対応 | InsureQuant</title>
   <!-- Google tag (gtag.js) — GA4 G-F8NSCQZBZK. 반드시 위 CSP meta 뒤에 온다(앞에 두면 CSP가 적용되지 않는다).
        integrity(SRI)를 달지 않는다: gtag.js는 Google이 수시로 갱신하는 가변 파일이라 해시 고정이 불가능하다.
        이 저장소의 "외부 스크립트는 SRI 필수" 관례에 대한 owner 승인 예외다(2026-09-10). compute_sri.py에 등재하지 말 것.
@@ -31,14 +31,28 @@
     })();
   </script>
   <!-- SEO(2026-11-24 Search Console 지적): 1.9위 노출 쿼리 「保険会社 esr ランキング」 가 title 에 ランキング 이 없어 CTR 0% 였다. 핵심 어구를 title 맨 앞에. -->
-  <meta name="description" content="日本の生命保険・損害保険・再保険会社の経済価値ベースソルベンシー比率(ESR)をランキングで一覧。適格資本・所要資本の内訳や損害率も会社別に確認できます。公表され次第、順次更新します。"/>
-  <meta property="og:title" content="保険会社 ESR ランキング — InsureQuant"/>
-  <meta property="og:description" content="日本の生命保険・損害保険・再保険会社の経済価値ベースソルベンシー比率(ESR)をランキングで一覧。公表され次第、順次更新します。"/>
+  <meta name="description" content="会員登録不要でExcelダウンロード。日本の生命保険・損害保険・再保険会社の経済価値ベースソルベンシー比率(ESR)ランキングと適格資本・所要資本などの表データ。"/>
+  <meta property="og:title" content="保険会社 ESR ランキング｜Excelダウンロード対応 — InsureQuant"/>
+  <meta property="og:description" content="会員登録不要でExcelダウンロード。日本の生命保険・損害保険・再保険会社の経済価値ベースソルベンシー比率(ESR)ランキングと適格資本・所要資本などの表データ。"/>
   <meta property="og:type" content="website"/>
   <link rel="canonical" href="https://www.insurequant.com/jp/"/>
   <link rel="alternate" hreflang="ko" href="https://www.insurequant.com/"/>
   <link rel="alternate" hreflang="ja" href="https://www.insurequant.com/jp/"/>
   <link rel="alternate" hreflang="x-default" href="https://www.insurequant.com/"/>
+  <!-- Dataset 構造化データ(2026-12-24, 検索エンジン向け)。J-ESR/insurequant_jp_master_tables.xlsx のシートに実在する内容だけを書く。 -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Dataset",
+    "name": "日本の保険会社 経済価値ベースソルベンシー比率(ESR)データ",
+    "description": "日本の生命保険・損害保険・再保険会社の経済価値ベースソルベンシー比率(ESR)の一覧と、適格資本・所要資本の内訳、感応度、決算、貸借対照表などの表データ(Excel形式)。収録項目は会社により異なります。",
+    "url": "https://www.insurequant.com/jp/",
+    "inLanguage": "ja",
+    "isAccessibleForFree": true,
+    "creator": {"@type": "Organization", "name": "InsureQuant"},
+    "license": "https://www.insurequant.com/jp/terms.html"
+  }
+  </script>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23212529'/%3E%3Ctext x='16' y='22' font-family='Arial' font-size='14' font-weight='700' fill='%23fff' text-anchor='middle'%3EIQ%3C/text%3E%3C/svg%3E"/>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" integrity="sha384-GIdEBaqGN9mNkDkMkzMHW8EKUqtpPIe/sLj1X7DIrnc9uPtLROJgmuDlh+3rBw0j" crossorigin="anonymous"/>
   <link rel="stylesheet" href="../common.css"/>
@@ -250,7 +264,7 @@
         <a href="jgaap.html" class="tab">決算</a>
         <a href="disclosure.html" class="tab">その他開示</a>
       </div>
-      <button id="downloadMasterBtn" type="button" class="download-cta" data-state="none">⬇ <span class="dl-full">表データのダウンロード(.xlsx)</span><span class="dl-short">ダウンロード(xlsx)</span></button></div>
+      <button id="downloadMasterBtn" type="button" class="download-cta" data-state="none">⬇ <span class="dl-full">表データのダウンロード(.xlsx)</span><span class="dl-short">ダウンロード(xlsx)</span><span class="sr-only">会員登録不要・Excel形式でダウンロード</span></button></div>
   </header>
 
   <main class="container has-section-nav">
@@ -892,16 +906,20 @@
       medEl.textContent = med == null ? '—' : fmtPct(med);
       medEl.title = '公表済み' + (records || []).length + '社の規制ESR（見出し値）の中央値';
       document.getElementById('kpiCount').textContent = (c.posted != null ? c.posted : '—') + '社';
-      var nextShort = meta.next_update ? jaMonthEndShort(meta.next_update) : '';
+      // 次回更新の予告(meta.next_update)は、その日が今日以降のときだけ出す。過ぎた日付は「予定」と書かない(2026-12-24)。
+      var now = new Date();
+      var today = now.getFullYear() + '-' + ('0' + (now.getMonth() + 1)).slice(-2) + '-' + ('0' + now.getDate()).slice(-2);
+      var upcoming = !!meta.next_update && String(meta.next_update) >= today;
+      var notYetLabel = upcoming ? jaMonthEndShort(meta.next_update) + '公表予定' : '未公表';
       document.getElementById('kpiCountSub').textContent =
-        '公表済み' + (c.posted != null ? c.posted : '—') + '社・' + nextShort + '公表予定' + (c.not_yet != null ? c.not_yet : '—') + '社・未確認' + (c.not_found != null ? c.not_found : '—') + '社（全' + (c.total != null ? c.total : '—') + '社中）';
+        '公表済み' + (c.posted != null ? c.posted : '—') + '社・' + notYetLabel + (c.not_yet != null ? c.not_yet : '—') + '社・未確認' + (c.not_found != null ? c.not_found : '—') + '社（全' + (c.total != null ? c.total : '—') + '社中）';
       // 일본 회계연도 분기 표기(基準時点 2025年度 4Q). 실제 날짜(2026年3月31日)는 title 툴팁으로만.
       var perEl = document.getElementById('kpiPeriod');
       perEl.textContent = meta.as_of ? jaFiscalQuarter(meta.as_of) : '—';
       perEl.title = (meta.as_of_label_ja || (meta.as_of ? jaDateFlexible(meta.as_of) : '—')) + '（公表済み分）';
-      var nextLabel = meta.next_update ? jaMonthEnd(meta.next_update) : '順次';
-      document.getElementById('noteLine').textContent =
-        '各社の経済価値ベースのソルベンシー比率(ESR)は' + nextLabel + 'までに全社反映予定です。';
+      document.getElementById('noteLine').textContent = upcoming
+        ? '各社の経済価値ベースのソルベンシー比率(ESR)は' + jaMonthEnd(meta.next_update) + 'までに全社反映予定です。'
+        : '各社の経済価値ベースのソルベンシー比率(ESR)は、公表され次第順次反映します。';
     }
 
     // 2026-09-12: ECharts 가로막대 폐기, 루트 index.html 877~948행 renderList() 패턴으로 교체

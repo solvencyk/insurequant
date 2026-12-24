@@ -151,7 +151,7 @@
 /* ---- ダウンロード申請ゲート(jp-download.js, 2026-11-03) ----
    状態ドットとコード枠だけ。モーダル・入力・ボタンは共有 common.css の .iq-modal-* .iq-field .iq-input .iq-btn を使う。
    jp.css を読まない index.html には jp-download.js が同じ規則を注入する(--iqjp-css で判定)。 */
-:root{--iqjp-css:1}
+:root{--iqjp-css:2}
 #downloadMasterBtn .iqjp-dot{display:none;position:relative;width:12px;height:12px;margin-left:6px;vertical-align:-1px;border-radius:50%;box-sizing:border-box;border:2px solid var(--on-primary)}
 #downloadMasterBtn[data-state="pending"] .iqjp-dot{display:inline-block;background:var(--warn)}
 #downloadMasterBtn[data-state="approved"] .iqjp-dot{display:inline-block;width:15px;height:15px;background:var(--pos)}
@@ -190,6 +190,19 @@
 .iqjp-modal .iq-check-row{min-height:44px;align-items:center}
 .iqjp-modal .iqjp-link{min-height:44px;display:inline-flex;align-items:center}
 .iqjp-code{font-size:12px}
+}
+
+/* 새해 안내 카드(jp-download.js, 2026-12-24). 화면을 덮지 않는 하단 카드. z-index 1880 = 섹션 버튼(1890)·誤りを報告 버튼(1900)·
+   모달(2000) 아래. 데스크톱은 誤りを報告 버튼 위, 640px 이하는 그 버튼 위 + 섹션 버튼 왼쪽에 둔다.
+   jp-download.js 의 주입 CSS 와 같은 규칙이라 고치면 같이 고친다. */
+.iqjp-card{position:fixed;right:var(--sp-4);bottom:calc(var(--sp-4) + 56px);z-index:1880;box-sizing:border-box;width:360px;max-width:calc(100vw - 32px);padding:var(--sp-4);background:var(--bg);color:var(--text);border:1px solid var(--control-border);border-radius:var(--r-lg);box-shadow:0 8px 28px rgba(0,0,0,.22)}
+.iqjp-card-title{margin:0 0 var(--sp-2);font-size:15px;font-weight:700;line-height:1.4;text-wrap:balance}
+.iqjp-card-body{margin:0 0 var(--sp-3);font-size:13px;line-height:1.7;word-break:auto-phrase}
+.iqjp-card-actions{display:flex;flex-wrap:wrap;gap:var(--sp-2)}
+.iqjp-card-actions .iq-btn{flex:1 1 auto;width:auto;min-height:44px;padding-left:12px;padding-right:12px}
+.iqjp-card-actions .iq-btn:first-child{flex:2 1 auto}
+@media (max-width:640px){
+.iqjp-card{left:var(--sp-3);right:calc(var(--sp-3) + 44px + var(--sp-2));bottom:calc(var(--iq-fab-base) + 52px);width:auto;max-width:420px;padding:var(--sp-3)}
 }
 
 /* 詳細3ページ: ヘッダー行の並び(戻るリンクを右寄せ、モバイルではタブを1行目、戻るリンクとボタンを2行目に) */

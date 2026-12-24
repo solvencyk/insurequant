@@ -7,6 +7,7 @@
   var PAGE = (document.body && document.body.dataset.page) || 'esr';
   var PAGE_TITLE = { esr:'ESR詳細', jgaap:'決算(J-GAAP)', disclosure:'その他開示' };
   var PAGE_FILE = { esr:'jesr.html', jgaap:'jgaap.html', disclosure:'disclosure.html' };
+  var TITLE_SUFFIX = PAGE === 'esr' ? '・Excelダウンロード' : '';   // the script rewrites the static <title>, keep the download wording
   function byId(id){ return document.getElementById(id); }
   function setHidden(id, v){ var el = byId(id); if(el) el.hidden = v; }
   var PRIMARY_URL = 'jesr_detail.json';
@@ -270,7 +271,7 @@
     setHidden('noticePanelWrap', true);
     setHidden('scopeNoteWrap', true);
     TOGGLE_IDS.forEach(function(id){ setHidden(id, true); });
-    document.title = '会社別' + PAGE_TITLE[PAGE] + ' | InsureQuant';
+    document.title = '会社別' + PAGE_TITLE[PAGE] + TITLE_SUFFIX + ' | InsureQuant';
     syncTabLinks(null);
   }
   // 3페이지 탭·랭킹 복귀 링크에 현재 회사를 실어 페이지를 옮겨도 같은 회사가 열리게 한다.
@@ -294,7 +295,7 @@
       url.searchParams.set('company', e.key);
       history.replaceState(null, '', url);
     }
-    document.title = e.company_jp + ' ' + PAGE_TITLE[PAGE] + ' | InsureQuant';
+    document.title = e.company_jp + ' ' + PAGE_TITLE[PAGE] + TITLE_SUFFIX + ' | InsureQuant';
     syncTabLinks(e.key);
 
     if(e.mode === 'detail'){
