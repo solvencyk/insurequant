@@ -148,48 +148,27 @@
 /* ページ全体スクリーンショット中は一覧を隠す(韓国 theme.js と同じ。削除でなく visibility で、格子の1列目を保って幅を変えない) */
 [data-iq-shot-root] .section-nav{visibility:hidden}
 
-/* ---- ダウンロード申請ゲート(jp-download.js, 2026-11-03) ----
-   状態ドットとコード枠だけ。モーダル・入力・ボタンは共有 common.css の .iq-modal-* .iq-field .iq-input .iq-btn を使う。
+/* ---- データのダウンロードのダイアログ(jp-download.js) ----
+   モーダル・入力・ボタンは共有 common.css の .iq-modal-* .iq-field .iq-btn を使う。ここは不足分だけ。
    jp.css を読まない index.html には jp-download.js が同じ規則を注入する(--iqjp-css で判定)。 */
 :root{--iqjp-css:2}
-#downloadMasterBtn .iqjp-dot{display:none;position:relative;width:12px;height:12px;margin-left:6px;vertical-align:-1px;border-radius:50%;box-sizing:border-box;border:2px solid var(--on-primary)}
-#downloadMasterBtn[data-state="pending"] .iqjp-dot{display:inline-block;background:var(--warn)}
-#downloadMasterBtn[data-state="approved"] .iqjp-dot{display:inline-block;width:15px;height:15px;background:var(--pos)}
-#downloadMasterBtn[data-state="approved"] .iqjp-dot::after{content:"";position:absolute;left:50%;top:46%;width:3px;height:6px;border:solid var(--on-primary);border-width:0 2px 2px 0;transform:translate(-50%,-62%) rotate(45deg)}
 .iqjp-modal #iqjpdl-form{display:flex;flex-direction:column;flex:1;min-height:0}
 .iqjp-modal a{color:var(--primary)}
 .iqjp-consent{margin-bottom:var(--sp-3)}
 .iqjp-hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
-.iqjp-note{margin-top:6px;line-height:1.5}
-.iqjp-restore{margin:0 0 var(--sp-3)}
-.iqjp-restore-form{margin-top:var(--sp-2);padding:var(--sp-3);border:1px dashed var(--border);border-radius:var(--r-sm)}
-.iqjp-restore-form .iq-field{margin-bottom:var(--sp-2)}
-.iqjp-restore-form[hidden],.iqjp-forget-ask[hidden]{display:none}
-.iqjp-state{margin:0 0 var(--sp-2);font-size:14px;font-weight:700;color:var(--text)}
 .iqjp-note-line{margin:0 0 var(--sp-3)}
 .iqjp-note-line:empty{display:none}
 .iqjp-body{margin:0 0 var(--sp-3);font-size:14px;line-height:1.7;color:var(--text)}
-.iqjp-codebox{margin:0 0 var(--sp-3)}
-.iqjp-code-label{margin-bottom:var(--sp-1);font-size:13px;font-weight:600;color:var(--text)}
-.iqjp-code-row{display:flex;align-items:center;gap:var(--sp-2);flex-wrap:wrap}
-.iqjp-code{flex:1 1 220px;min-width:0;box-sizing:border-box;padding:8px 10px;border:1px solid var(--control-border);border-radius:var(--r-md);background:var(--card);color:var(--text);font-family:ui-monospace,SFMono-Regular,Consolas,Menlo,monospace;font-size:13px;letter-spacing:.02em;user-select:all;overflow-wrap:anywhere}
-.iqjp-code-big{font-size:15px;font-weight:700;border:2px solid var(--warn)}
-.iqjp-modal .iq-btn.iqjp-copy{width:auto;flex:0 0 auto;padding:8px 14px}
-.iqjp-warn{margin:0 0 var(--sp-3);padding:var(--sp-2) var(--sp-3);border-left:4px solid var(--warn);background:var(--card);color:var(--text);font-size:13px;font-weight:700}
 .iqjp-actions{display:flex;gap:var(--sp-2);flex-wrap:wrap}
 .iqjp-actions .iq-btn{flex:1 1 120px;width:auto}
 .iqjp-actions .iq-btn:first-child{flex:2 1 170px}
-.iqjp-forget{margin-top:var(--sp-3);text-align:center}
-.iqjp-forget-ask{margin-top:var(--sp-2);text-align:left}
+.iqjp-change{margin-top:var(--sp-3);text-align:center}
 @media (max-width:640px){
 #downloadMasterBtn{min-height:44px}
-#downloadMasterBtn .iqjp-dot{width:10px;height:10px;margin-left:4px}
-#downloadMasterBtn[data-state="approved"] .iqjp-dot{width:13px;height:13px}
-.iqjp-modal .iq-btn,.iqjp-modal .iq-select,.iqjp-modal .iq-input{min-height:44px}
+.iqjp-modal .iq-btn,.iqjp-modal .iq-select{min-height:44px}
 .iqjp-modal .iq-modal-close{min-width:44px;min-height:44px}
 .iqjp-modal .iq-check-row{min-height:44px;align-items:center}
 .iqjp-modal .iqjp-link{min-height:44px;display:inline-flex;align-items:center}
-.iqjp-code{font-size:12px}
 }
 
 /* 새해 안내 카드(jp-download.js, 2026-12-24). 화면을 덮지 않는 하단 카드. z-index 1880 = 섹션 버튼(1890)·誤りを報告 버튼(1900)·
