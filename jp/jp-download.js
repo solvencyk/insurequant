@@ -171,6 +171,21 @@
   var viewTok = 0;           // bumped on every view change and on close; late async results compare against it
   var dlBusy = false, dlBtnLive = null;   // dlBtnLive = the download button of the view that is on screen now
 
+  // Saves the file and sends the record. Nothing is awaited before saveFile(), so it runs inside the visitor's click
+  // (iOS Safari needs that). Resolves with the answer of the file check.
+  function download(answers, trap) {
+    dlBusy = true;
+    saveFile();
+    record(answers, trap);
+    return probeFile().then(function (res) {
+      dlBusy = false;
+      if (res === "ok") gaEvent("download_xlsx", { market: "jp", file_type: "xlsx" });   // GA4 key event; anonymous
+      // a download that outlived its view still frees the button of the view that replaced it
+      if (dlBtnLive && dlBtnLive.isConnected) { dlBtnLive.disabled = false; dlBtnLive.textContent = T.dl; }
+      return res;
+    });
+  }
+
   function isOpen() { return !!backdrop && backdrop.style.display === "flex"; }
   function ensureBackdrop() {
     if (backdrop) return;
@@ -281,14 +296,25 @@
       if (fileSeen === "missing") { showMsg(err, T.errMissing); probeFile(); return; }
       var answers = { sector: sectorSel.value, purpose: purposeSel.value };
       sSet(ANSWERS_KEY, JSON.stringify(answers));
-      showReady(answers, { auto: true, trap: honeypot.value });   // saves the file before this submit handler returns
+      if (dlBusy) return;
+      var tok = viewTok;
+      submitBtn.disabled = true;
+      submitBtn.textContent = T.dlBusy;
+      // one click: the file is saved and the dialog closes. It stays open only if the file check fails.
+      download(answers, honeypot.value).then(function (res) {
+        if (tok !== viewTok || !isOpen()) return;
+        if (res === "ok") { closeModal(); return; }
+        submitBtn.disabled = false;
+        submitBtn.textContent = T.submit;
+        // disabling the button dropped focus to <body>; hand it back
+        if (document.activeElement === document.body) submitBtn.focus();
+        showMsg(err, res === "missing" ? T.errMissing : T.errDlNet);
+      });
     });
   }
 
-  // ===== view: ready to download =====
-  // opts.auto: the form was just sent, so start the download without another click.
-  function showReady(answers, opts) {
-    opts = opts || {};
+  // ===== view: ready to download (a returning visitor: answers already stored) =====
+  function showReady(answers) {
     var tok = ++viewTok;
     var note = el("p", { class: "small-muted iqjp-note-line" });
     var err = alertBox();
@@ -310,23 +336,15 @@
     dlBtnLive = dlBtn;
     if (dlBusy) { dlBtn.disabled = true; dlBtn.textContent = T.dlBusy; }   // a download started in an earlier view is still running
 
-    // Nothing is awaited before saveFile(), so it runs inside the visitor's click (iOS Safari needs that); "started" is only
-    // shown after the check has found the file, so a missing file is never announced as started.
-    function startDownload(trap) {
+    // "started" is only shown after the check has found the file, so a missing file is never announced as started.
+    function startDownload() {
       if (dlBusy) return;
       hideMsg(err);
       note.textContent = "";
       if (fileSeen === "missing") { showMsg(err, T.errMissing); probeFile(); return; }
-      dlBusy = true;
       dlBtn.disabled = true;
       dlBtn.textContent = T.dlBusy;
-      saveFile();
-      record(answers, trap);
-      probeFile().then(function (res) {
-        dlBusy = false;
-        if (res === "ok") gaEvent("download_xlsx", { market: "jp", file_type: "xlsx" });   // GA4 key event; anonymous
-        // a download that outlived its view still frees the button of the view that replaced it
-        if (dlBtnLive && dlBtnLive.isConnected) { dlBtnLive.disabled = false; dlBtnLive.textContent = T.dl; }
+      download(answers, "").then(function (res) {
         if (tok !== viewTok || !isOpen()) return;
         // disabling the button dropped focus to <body>; hand it back
         if (document.activeElement === document.body) dlBtn.focus();
@@ -334,8 +352,7 @@
         else showMsg(err, res === "missing" ? T.errMissing : T.errDlNet);
       });
     }
-    dlBtn.addEventListener("click", function () { startDownload(""); });
-    if (opts.auto) startDownload(opts.trap);
+    dlBtn.addEventListener("click", startDownload);
   }
 
   // ===== new year card: not an overlay, never takes focus, sits below the dialog and the floating buttons =====
