@@ -186,6 +186,9 @@
 
 /* 詳細3ページ: ヘッダー行の並び(戻るリンクを右寄せ、モバイルではタブを1行目、戻るリンクとボタンを2行目に) */
 .header-row > .back-row{margin-left:auto}
+/* 숨은 ? 말풍선(.iq-help-pop)이 휴대폰에서 문서 폭을 넓혀 다운로드 창이 오른쪽으로 잘리던 것을 막는다.
+   clip 은 스크롤 상자를 만들지 않아 안쪽 sticky 와 표의 가로 스크롤은 그대로다. */
+@media (max-width:640px){ .container.has-section-nav{overflow-x:clip} }
 @media (max-width:640px){
 .header-row:has(> .back-row){flex-wrap:wrap}
 .header-row:has(> .back-row) > .tabs{flex:0 0 100%}

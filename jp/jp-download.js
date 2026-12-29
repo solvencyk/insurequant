@@ -1,8 +1,9 @@
 // InsureQuant /jp/ - xlsx download and the new year card.
 // The workbook is a public file next to this script, so the form is a guestbook, not access control (the same idea as the
 // Korean site's download-survey.js). First download in a browser: industry + purpose + consent, then the file is saved inside
-// that click and jp_dl_request is sent as the record. Later downloads skip the form and send the record again with the stored
-// answers, so every download is counted. No e-mail and no affiliation is collected, and no server answer can block a download.
+// that click and jp_dl_request is sent as the record. Later downloads have no dialog: the button saves the file at once and
+// sends the record again with the stored answers, so every download is counted. The owner's own browser (iq_internal) is not
+// recorded, as on the Korean site. No e-mail and no affiliation is collected, and no server answer can block a download.
 // New year card: a bottom card on pages with the download button, shown once per browser, never from 2027-01-16 JST.
 // Spec: docs/domains/jp_download_gate_ui.md. Backend: the collector (scripts/appsscript/insurequant_collector.gs), reached
 // through window.IQ_FORMS.submit (../forms-config.js).
@@ -36,7 +37,7 @@
     sectorLabel: "業種", required: "(必須)", choose: "選択してください",
     purposeLabel: "利用目的",
     disclaimer: "本データは各社の開示資料を自動的に収集・加工したもので、誤りを含む場合があります。投資判断の根拠としてご利用いただけません。誤りを見つけた場合は、画面右下の「誤りを報告」ボタンからお知らせください。",
-    privacyA: "ご入力いただいた業種・利用目的は、利用状況の把握にのみ使用し、第三者には提供しません。氏名・メールアドレス等の連絡先はお尋ねしません。次回の入力を省くため、この端末のブラウザに保存します(詳しくは",
+    privacyA: "ご入力いただいた業種・利用目的は、利用状況の把握にのみ使用し、第三者には提供しません。氏名・メールアドレス等の連絡先はお尋ねしません。次回の入力を省くため、この端末のブラウザに保存します。2回目以降はボタンを押すとすぐにダウンロードし、そのたびに同じ内容を記録します(詳しくは",
     privacyLink: "プライバシーポリシー",
     privacyB: "をご覧ください)。",
     termsLink: "利用規約",
@@ -45,13 +46,7 @@
     errValidate: "業種と利用目的を選択し、利用規約への同意にチェックを入れてください。",
     errMissing: "ファイルを更新中です。しばらくしてから、もう一度お試しください。",
     errDlNet: "ダウンロードに失敗しました。通信環境をご確認のうえ、もう一度お試しください。",
-    readyBody: "下のボタンからダウンロードできます。",
-    recordNote: function (sector, purpose) { return "ダウンロードのたびに、ご選択の内容(業種: " + sector + " / 利用目的: " + purpose + ")を記録します。"; },
-    change: "業種・利用目的を変更する",
-    fileInfo: function (name) { return "ファイル: " + name + "(Excel ブック1ファイル)"; },
-    termsTail: "利用条件は",
-    termsTail2: "に従います。",
-    dl: "ダウンロード(.xlsx)", dlBusy: "準備中…", dlStarted: "ダウンロードを開始しました。",
+    dlBusy: "準備中…",
     // new year card
     cardTitle: "Merry Christmas & Happy New Year",
     cardBody: "ESRデータ(Excel)を申請・承認の待ち時間なしで公開しました。業種と利用目的を選ぶだけでダウンロードできます。",
@@ -86,11 +81,12 @@
   function pad2(n) { return (n < 10 ? "0" : "") + n; }
   function fileName() { var d = new Date(); return "insurequant_jp_tables_" + d.getFullYear() + pad2(d.getMonth() + 1) + pad2(d.getDate()) + ".xlsx"; }
   function pageName() { return location.pathname.split("/").filter(Boolean).slice(-2).join("/"); }
-  // page sent with a record; "#internal" marks the owner's own tests (same flag the page <head> uses for analytics)
-  function recordPage() {
-    var p = pageName();
-    try { if (window.localStorage.getItem("iq_internal") === "1") p += "#internal"; } catch (e) { /* ignore */ }
-    return p;
+  // The owner's own browser is not recorded (same rule as the Korean site's download-survey.js): ?iq_internal=1 on this
+  // visit, or the flag a page <head> stored earlier. The form and the download work as usual.
+  function isInternalVisit() {
+    try { if (new URLSearchParams(location.search).get("iq_internal") === "1") return true; } catch (e) { /* ignore */ }
+    try { return window.localStorage.getItem("iq_internal") === "1"; } catch (e) { /* ignore */ }
+    return false;
   }
   function labelOf(list, value) {
     for (var i = 0; i < list.length; i++) if (list[i][0] === value) return list[i][1];
@@ -136,7 +132,8 @@
   }
   // One row per download. Whatever it answers, the download is not affected and nothing is shown.
   function record(answers, trap) {
-    callCollector({ sector: answers.sector, purpose: answers.purpose, page: recordPage(), consent: "1", _hp: trap || "" }).then(function (r) {
+    if (isInternalVisit()) return;
+    callCollector({ sector: answers.sector, purpose: answers.purpose, page: pageName(), consent: "1", _hp: trap || "" }).then(function (r) {
       if (r.ok === true && r.code) return;
       var reason = r.ok === true ? "no_code" : (FAIL_REASONS.indexOf(r.reason) >= 0 ? r.reason : "other");
       gaEvent("dl_request_fail", { market: "jp", reason: reason });
@@ -169,7 +166,7 @@
   // ---- dialog ----
   var btn = null, backdrop = null, opener = null;
   var viewTok = 0;           // bumped on every view change and on close; late async results compare against it
-  var dlBusy = false, dlBtnLive = null;   // dlBtnLive = the download button of the view that is on screen now
+  var dlBusy = false;
 
   // Saves the file and sends the record. Nothing is awaited before saveFile(), so it runs inside the visitor's click
   // (iOS Safari needs that). Resolves with the answer of the file check.
@@ -180,8 +177,6 @@
     return probeFile().then(function (res) {
       dlBusy = false;
       if (res === "ok") gaEvent("download_xlsx", { market: "jp", file_type: "xlsx" });   // GA4 key event; anonymous
-      // a download that outlived its view still frees the button of the view that replaced it
-      if (dlBtnLive && dlBtnLive.isConnected) { dlBtnLive.disabled = false; dlBtnLive.textContent = T.dl; }
       return res;
     });
   }
@@ -251,14 +246,13 @@
   function termsLink(text) { return el("a", { href: "terms.html", target: "_blank", rel: "noopener", text: text }); }
   function privacyLink() { return el("a", { href: "terms.html#privacy", target: "_blank", rel: "noopener", text: T.privacyLink }); }
 
-  // ===== view: the form (first download, or "change my answers") =====
-  function showForm(prefill) {
+  // ===== view: the form (first download in this browser) =====
+  function showForm() {
     viewTok++;
     var sectorSel = el("select", { class: "iq-select", id: "iqjpdl-sector", required: "required" },
       [el("option", { value: "", text: T.choose })].concat(SECTORS.map(function (o) { return el("option", { value: o[0], text: o[1] }); })));
     var purposeSel = el("select", { class: "iq-select", id: "iqjpdl-purpose", required: "required" },
       [el("option", { value: "", text: T.choose })].concat(PURPOSES.map(function (o) { return el("option", { value: o[0], text: o[1] }); })));
-    if (prefill) { sectorSel.value = prefill.sector; purposeSel.value = prefill.purpose; }
     var consent = el("input", { type: "checkbox", id: "iqjpdl-consent" });
     var honeypot = el("input", { type: "text", name: "iqjp_trap", tabindex: "-1", autocomplete: "off", "aria-hidden": "true", class: "iqjp-hp" });
     var err = alertBox(); err.id = "iqjpdl-error";
@@ -296,6 +290,7 @@
       if (fileSeen === "missing") { showMsg(err, T.errMissing); probeFile(); return; }
       var answers = { sector: sectorSel.value, purpose: purposeSel.value };
       sSet(ANSWERS_KEY, JSON.stringify(answers));
+      btn.removeAttribute("aria-haspopup");
       if (dlBusy) return;
       var tok = viewTok;
       submitBtn.disabled = true;
@@ -313,46 +308,23 @@
     });
   }
 
-  // ===== view: ready to download (a returning visitor: answers already stored) =====
-  function showReady(answers) {
-    var tok = ++viewTok;
-    var note = el("p", { class: "small-muted iqjp-note-line" });
+  // ===== a returning visitor (answers already stored): the button saves the file, no dialog =====
+  // The dialog appears only to say that the file could not be fetched.
+  function downloadNow(answers) {
+    if (dlBusy) return;
+    if (fileSeen === "missing") { showError("missing"); probeFile(); return; }
+    var tok = viewTok;
+    download(answers, "").then(function (res) {
+      if (res !== "ok" && tok === viewTok) showError(res);
+    });
+  }
+  function showError(res) {
+    viewTok++;
     var err = alertBox();
-    var dlBtn = el("button", { class: "iq-btn", type: "button", id: "iqjpdl-download", text: T.dl });
     var closeBtn = el("button", { class: "iq-btn iq-btn-ghost", type: "button", text: T.close });
-    var changeBtn = el("button", { class: "iq-anon-link iqjp-link", type: "button", text: T.change });
-    mount([
-      el("div", { class: "iqjp-status", role: "status", "aria-live": "polite" }, [note]),
-      el("p", { class: "iqjp-body", text: T.readyBody }),
-      el("p", { class: "small-muted", text: T.fileInfo(fileName()) }),
-      el("div", { class: "iq-disclaimer" }, [T.disclaimer + " ", T.termsTail, termsLink(T.termsLink), T.termsTail2]),
-      el("p", { class: "small-muted" }, [T.recordNote(labelOf(SECTORS, answers.sector), labelOf(PURPOSES, answers.purpose)) + " ", privacyLink()]),
-      err,
-      el("div", { class: "iqjp-actions" }, [dlBtn, closeBtn]),
-      el("div", { class: "iqjp-change" }, [changeBtn])
-    ], { focus: dlBtn });
+    mount([err, el("div", { class: "iqjp-actions" }, [closeBtn])], { focus: closeBtn });
     closeBtn.addEventListener("click", closeModal);
-    changeBtn.addEventListener("click", function () { showForm(answers); });
-    dlBtnLive = dlBtn;
-    if (dlBusy) { dlBtn.disabled = true; dlBtn.textContent = T.dlBusy; }   // a download started in an earlier view is still running
-
-    // "started" is only shown after the check has found the file, so a missing file is never announced as started.
-    function startDownload() {
-      if (dlBusy) return;
-      hideMsg(err);
-      note.textContent = "";
-      if (fileSeen === "missing") { showMsg(err, T.errMissing); probeFile(); return; }
-      dlBtn.disabled = true;
-      dlBtn.textContent = T.dlBusy;
-      download(answers, "").then(function (res) {
-        if (tok !== viewTok || !isOpen()) return;
-        // disabling the button dropped focus to <body>; hand it back
-        if (document.activeElement === document.body) dlBtn.focus();
-        if (res === "ok") note.textContent = T.dlStarted;
-        else showMsg(err, res === "missing" ? T.errMissing : T.errDlNet);
-      });
-    }
-    dlBtn.addEventListener("click", startDownload);
+    showMsg(err, res === "missing" ? T.errMissing : T.errDlNet);
   }
 
   // ===== new year card: not an overlay, never takes focus, sits below the dialog and the floating buttons =====
@@ -380,14 +352,15 @@
     document.body.appendChild(card);
   }
 
-  // ===== opening the dialog (source: "button" = header button, "card" = new year card) =====
+  // ===== the download button (source: "button" = header button, "card" = new year card) =====
   function openDialog(source) {
     dismissCard();
     opener = btn;
     gaEvent("dl_open", { market: "jp", source: source });
-    probeFile();   // so that a missing file is usually known before a button is pressed
     var answers = readAnswers();
-    if (answers) showReady(answers); else showForm(null);
+    if (answers) { downloadNow(answers); return; }
+    probeFile();   // so that a missing file is usually known before a button is pressed
+    showForm();
   }
 
   // ===== init =====
@@ -410,7 +383,7 @@
     if (!btn) return;
     injectFallbackCss();
     OLD_KEYS.forEach(sDel);
-    btn.setAttribute("aria-haspopup", "dialog");
+    if (!readAnswers()) btn.setAttribute("aria-haspopup", "dialog");
     btn.addEventListener("click", function () { openDialog("button"); });
     setTimeout(showCard, CARD_DELAY_MS);
   }
