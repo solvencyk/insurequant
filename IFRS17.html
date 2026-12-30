@@ -4111,15 +4111,16 @@
           onSelect();
         } else {
           const hint=document.getElementById("emptyHint");
-          if (hint) hint.textContent = "URL의 회사를 코호트에서 찾지 못했어. 위 드롭다운에서 직접 선택해줘.";
+          if (hint) hint.textContent = "주소에 적힌 회사를 찾지 못했습니다. 위 목록에서 직접 선택해 주세요.";
         }
       }
     } catch (e) { /* URL parse safe-guard */ }
   }
 
-  boot().catch(()=>{
+  boot().catch(e=>{
+    console.error(e);
     const hint=document.getElementById("emptyHint");
-    if (hint) hint.textContent="JSON 패치를 불러오지 못했습니다. http 로컬 서버로 파일을 여세요.";
+    if (hint) hint.textContent="데이터를 불러오지 못했습니다. 잠시 후 새로고침해 주세요.";
   })
 })();
 

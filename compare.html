@@ -1503,7 +1503,7 @@
   function boot(){
     fetch('data/compare/panel_compare.json').then(function(r){ if(!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
       .then(function(d){ DATA = d; init(); })
-      .catch(function(e){ var m = $('main-msg'); m.hidden = false; m.textContent = '데이터를 불러오지 못했습니다: ' + e.message; });
+      .catch(function(e){ console.error(e); var m = $('main-msg'); m.hidden = false; m.textContent = '데이터를 불러오지 못했습니다. 잠시 후 새로고침해 주세요.'; });
   }
   $('main-msg').hidden = false;
   boot();
