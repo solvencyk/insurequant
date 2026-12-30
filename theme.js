@@ -316,14 +316,14 @@
     if(_secFab || !document.body) return;
     _secFab = secEl('button', 'iq-secnav-fab');
     _secFab.type = 'button'; _secFab.id = 'iqSecFab';
-    _secFab.setAttribute('aria-label', '섹션 바로가기');
+    _secFab.setAttribute('aria-label', ja ? 'セクション一覧' : '섹션 바로가기');
     _secFab.setAttribute('aria-expanded', 'false');
     _secFab.setAttribute('aria-controls', 'iqSecSheet');
     _secFab.innerHTML = '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false">'
       + '<path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>';
     _secSheet = secEl('nav', 'iq-secnav-sheet');
     _secSheet.id = 'iqSecSheet'; _secSheet.hidden = true;
-    _secSheet.setAttribute('aria-label', '섹션 바로가기');
+    _secSheet.setAttribute('aria-label', ja ? 'セクション一覧' : '섹션 바로가기');   /* jp: 보이는 제목은 jp.css 가 바꾸지만 aria-label 은 CSS 로 못 바꾼다 */
     _secFab.addEventListener('click', function(){ if(_secOpen) closeSec(true); else openSec(); });
     _secSheet.addEventListener('click', function(e){
       var a = e.target.closest ? e.target.closest('a[data-sec]') : null;
