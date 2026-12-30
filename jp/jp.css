@@ -34,6 +34,7 @@
 
 .table-container{overflow-x:auto}
 .esr-table{min-width:520px;width:100%}
+#smrOldWrap .esr-table{min-width:0} /* 2列だけの表。520px のままだと電話幅で「値」列が画面とスクリーンショットから切れる */
 .esr-table th,.esr-table td{vertical-align:top}
 .esr-table td.subitem,.esr-table th.subitem{padding-left:22px;color:var(--muted);font-size:12px}
 .esr-table tr.total-row td{font-weight:700}
