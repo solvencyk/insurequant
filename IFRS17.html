@@ -2994,10 +2994,23 @@
       const excess = eqDetailRows(company, qtr, "부채").reduce((a,r)=> a + (r.value||0), 0) - total;
       return excess > total*0.01 && adj >= excess;
     }
-    // 화면에 보이는 분기(T자 최신 + 표의 열) 중 하나라도 해당하면 각주를 띄운다.
+    // 삼성생명 전용 주석(owner 2026-12-30): 계약자지분조정 처리 변경으로 총계 기준이 2024.3Q/4Q 사이에서
+    // 갈리는 유일한 사례. 분기와 무관하게 항상 보이고, 아래 일반 각주를 대신한다.
+    const BS_SAMSUNG_NOTE = [
+      "* 금융감독원은 2025년 12월, 감사를 받는 재무제표에는 유배당보험계약의 「계약자지분조정」(IFRS17의 예외 처리)을 쓸 수 없다고 회신했습니다.",
+      "삼성생명은 2025년 말부터 이 항목을 쓰지 않고 IFRS17 원칙대로 처리하며, 과거 값도 다시 작성했습니다.",
+      "자산·부채·자본 총계는 DART 재무제표 값으로 2024.4Q부터는 다시 작성한 기준, 2024.3Q까지는 바뀌기 전 기준이라 두 분기 사이에서 기준이 달라집니다.",
+      "세부 항목은 감독당국에 내는 경영공시 값이라 계약자지분조정이 부채에 남아 있어, 2024.4Q부터는 부채 세부 합이 부채총계보다 큽니다."
+    ].join(" ");
+    // 그 밖의 회사: 화면에 보이는 분기(T자 최신 + 표의 열) 중 하나라도 해당하면 각주를 띄운다.
     function renderBsBasisNote(host, company, shownPeriods){
       const el = q(host, "#bsBasisNote");
       if (!el) return;
+      if (shortName(codeToName[company] || company) === "삼성생명"){
+        el.style.display = "block";
+        el.textContent = BS_SAMSUNG_NOTE;
+        return;
+      }
       const show = shownPeriods.some(p => eqAdjGapAt(company, p));
       el.style.display = show ? "block" : "none";
       el.innerHTML = "";
